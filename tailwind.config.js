@@ -1,0 +1,31 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ['./app/**/*.{js,jsx,ts,tsx}', './components/**/*.{js,jsx,ts,tsx}'],
+  presets: [require('nativewind/preset')],
+  theme: {
+    extend: {
+      fontFamily: {
+        poppins: 'Poppins-Regular',
+        'poppins-medium': 'Poppins-Medium',
+        'poppins-semibold': 'Poppins-SemiBold',
+        'poppins-bold': 'Poppins-Bold',
+      },
+      colors: {
+        primary: '#3664FD',
+        'primary-light': '#E6EFFF',
+        secondary: '#22C58B',
+        'aitherapy-chat-bg': '#E6EBFF',
+        'light-base': '#F4F6FC',
+        'input-bg': '#4F80FB08',
+        'infobox-bg': '#547BFD1A',
+        'border-dark': '#09162E',
+        'dark-text': '#2B2A35',
+        'light-text': '#706E81',
+        card: '#F7F7F7',
+        'gray-link': '#B3B3B3',
+        'gray-light': '#E2E7F0',
+      },
+    },
+  },
+  plugins: [],
+};
