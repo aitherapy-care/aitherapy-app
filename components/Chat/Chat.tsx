@@ -1,11 +1,13 @@
+import { useRef } from 'react';
 import {
   ImageBackground,
   ScrollView,
   Image,
   TextInput,
-  TouchableOpacity,
   View,
   Platform,
+  TouchableOpacity,
+  KeyboardAvoidingView,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -23,9 +25,7 @@ import { ChangeEvent, useEffect, useState } from 'react';
 import { getPlaygroundInitialMessages } from '@/lib/utils';
 
 export default function Chat() {
-  const [aitMessage, setAitMessage] = useState('');
-
-  const [userInput, setUserInput] = useState('');
+  const messagesRef = useRef<ScrollView>(null);
 
   const {
     aitPlaygroundMessages,
@@ -34,35 +34,30 @@ export default function Chat() {
     receiveUserPlaygroundMessage,
   } = useUserStore();
 
-  const { messages, input, handleSubmit, setInput } = useChat({
+  const { messages, input, handleSubmit, setInput, reload } = useChat({
     api: API_ROUTES.CHAT,
     initialMessages: getPlaygroundInitialMessages(userPlaygroundMessages),
-    body: { freeMessageLength: aitPlaygroundMessages.length },
+    body: { freeMessageLength: 1 },
+    onFinish(message, options) {
+      if (!message.content.length || options.finishReason !== 'stop') return;
+
+      switch (message.role) {
+        case 'user':
+          receiveUserPlaygroundMessage(message.content);
+          break;
+        case 'assistant':
+          messagesRef.current?.scrollToEnd();
+          receiveAitPlaygroundMessage(message.content);
+          break;
+        default:
+          break;
+      }
+    },
   });
 
-  console.log('messages :>> ', messages);
-
-  // const onNewMessage = (message: MessageType) => {
-  //   if (message.content.length === 0) return;
-
-  //   switch (message.role) {
-  //     case 'user':
-  //       receiveUserPlaygroundMessage(message.content);
-  //       break;
-  //     case 'assistant':
-  //       receiveAitPlaygroundMessage(message.content);
-  //       break;
-  //     default:
-  //       break;
-  //   }
-  // };
-
-  const handleSubmitMessagePress = async () => {
-    handleSubmit();
-    setInput("");
-  }
-
-  useEffect(() => { handleSubmit({}, { allowEmptySubmit: true }) }, []);
+  useEffect(() => {
+    reload();
+  }, []);
 
   const filteredMessages = messages.filter(
     message => message.role !== 'system' && message.content.length > 0,
@@ -77,35 +72,39 @@ export default function Chat() {
     <SafeAreaView className="h-full flex-col">
       <ImageBackground
         resizeMode="cover"
-        className="flex h-screen w-screen flex-1 flex-col"
+        className="flex h-full w-screen flex-1 flex-col"
         source={bgImage}
       >
-        <ScrollView
-          className="flex flex-1 flex-col bg-transparent px-12 py-4"
-          contentContainerClassName="flex-col grow-[1] gap-4 justify-end pb-3"
-        >
-          {/* <Message role="assistant" content={aitMessage} /> */}
-          {mapMessagesToUI(filteredMessages)}
-        </ScrollView>
-        <View className="mx-12 mb-12 flex h-auto flex-row items-center justify-start gap-2 rounded-xl border-[1px] border-primary bg-white px-4 py-2">
-          <TextInput
-            className="h-auto max-h-32 flex-1 text-base"
-            placeholder="Message aitherapy..."
-            multiline
-            autoFocus
-            textAlignVertical="top"
-            value={input}
-            onChange={e => {
-              setInput(e.nativeEvent.text);
-            }}
-          />
-          <TouchableOpacity className="mt-1 self-start" onPress={async (e) => {
-            console.log('input :>> ', input);
-            handleSubmit();
-          }}>
-            <Image source={chatSendIcon} className="h-6 w-6" />
-          </TouchableOpacity>
-        </View>
+        <KeyboardAvoidingView className='flex-1 flex flex-col gap-2' behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={128}>
+          <ScrollView
+            className="flex flex-1 flex-col bg-transparent px-12 py-4"
+            contentContainerClassName="flex-col grow-[1] gap-4 justify-end pb-3"
+            ref={messagesRef}
+            >
+            {mapMessagesToUI(filteredMessages)}
+          </ScrollView>
+          <View className="mx-6 mb-6 flex h-auto flex-row items-center justify-start gap-4">
+            <TextInput
+              className="h-auto max-h-32 flex-1 rounded-xl border-[1px] border-slate-400 focus:border-primary bg-white px-4 py-2 pb-2 text-base"
+              placeholder="Message aitherapy..."
+              multiline
+              autoFocus
+              textAlignVertical="top"
+              value={input}
+              onChange={e => {
+                setInput(e.nativeEvent.text);
+              }}
+            />
+            <TouchableOpacity
+              className="h-12 w-12 self-end bg-white rounded-full flex items-center justify-center pl-1 shadow-sm shadow-slate-200"
+              onPress={async e => {
+                handleSubmit();
+              }}
+            >
+              <Image source={chatSendIcon} className="h-6 w-6" />
+            </TouchableOpacity>
+          </View>
+        </KeyboardAvoidingView>
       </ImageBackground>
     </SafeAreaView>
   );

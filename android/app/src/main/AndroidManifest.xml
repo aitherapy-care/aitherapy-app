@@ -26,6 +26,7 @@
         <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="aitherapy"/>
         <data android:scheme="com.aitherapy.aitherapy"/>
+        <data android:scheme="exp+aitherapy"/>
       </intent-filter>
     </activity>
   </application>

@@ -8,7 +8,6 @@ import * as SplashScreen from 'expo-splash-screen';
 import aitLogo from '@images/ait-logo.png';
 
 import './global.css';
-import '../globals';
 
 if (__DEV__) {
   require('../ReactotronConfig');
@@ -40,6 +39,7 @@ function HeaderRight() {
 
 // install();
 
+SplashScreen.setOptions({ fade: true, duration: 500 });
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -52,8 +52,6 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (error) throw error;
-
-    if (fontsLoaded) SplashScreen.hideAsync();
   }, [fontsLoaded, error]);
 
   if (!fontsLoaded && !error) return null;
