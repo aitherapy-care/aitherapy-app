@@ -2,7 +2,6 @@
 // @ts-nocheck
 import { Platform } from 'react-native';
 import TextEncoder from 'react-native-fast-encoder';
-
 if (Platform.OS !== 'web') {
   const setupPolyfills = async () => {
     const { polyfillGlobal } = await import(
@@ -17,7 +16,6 @@ if (Platform.OS !== 'web') {
     const { fetch, Headers, Request, Response } = await import(
       'react-native-fetch-api'
     );
-
     polyfillGlobal('TextDecoder', () => TextEncoder);
     polyfillGlobal('ReadableStream', () => ReadableStream);
     polyfillGlobal('TransformStream', () => TransformStream);
@@ -33,12 +31,9 @@ if (Platform.OS !== 'web') {
     polyfillGlobal('Request', () => Request);
     polyfillGlobal('Response', () => Response);
   };
-
   setupPolyfills();
 }
-
 import 'expo-router/entry';
-
 declare global {
   interface RequestInit {
     /**

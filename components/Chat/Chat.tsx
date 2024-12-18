@@ -1,28 +1,27 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import {
-  ImageBackground,
-  ScrollView,
   Image,
-  TextInput,
-  View,
-  Platform,
-  TouchableOpacity,
+  ImageBackground,
   KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { useChat } from 'ai/react/dist';
-import type { Message as MessageType } from 'ai/react/dist';
-
-import { API_ROUTES } from '@config';
 
 import bgImage from '@images/chat-bg.png';
 import chatSendIcon from '@images/chat-send-icon.png';
 import chatSendIconDisabled from '@images/chat-send-icon-disabled.png';
+import type { Message as MessageType } from 'ai/react/dist';
+import { useChat } from 'ai/react/dist';
+
+import { API_ROUTES } from '@config';
+
 import Message from '../Message/Message';
-import { useUserStore } from '@/store/userStore';
-import { ChangeEvent, useEffect, useState } from 'react';
 import { getPlaygroundInitialMessages } from '@/lib/utils';
+import { useUserStore } from '@/store/userStore';
 
 export default function Chat() {
   const messagesRef = useRef<ScrollView>(null);
@@ -34,7 +33,7 @@ export default function Chat() {
     receiveUserPlaygroundMessage,
   } = useUserStore();
 
-  const { messages, input, handleSubmit, setInput, reload } = useChat({
+  const { messages, input, handleSubmit, setInput } = useChat({
     api: API_ROUTES.CHAT,
     initialMessages: getPlaygroundInitialMessages(userPlaygroundMessages),
     body: { freeMessageLength: 1 },
@@ -56,8 +55,10 @@ export default function Chat() {
   });
 
   useEffect(() => {
-    reload();
+    handleSubmit({}, { allowEmptySubmit: true });
   }, []);
+
+  console.log('messages :>> ', messages);
 
   const filteredMessages = messages.filter(
     message => message.role !== 'system' && message.content.length > 0,
@@ -75,17 +76,21 @@ export default function Chat() {
         className="flex h-full w-screen flex-1 flex-col"
         source={bgImage}
       >
-        <KeyboardAvoidingView className='flex-1 flex flex-col gap-2' behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={128}>
+        <KeyboardAvoidingView
+          className="flex flex-1 flex-col gap-2"
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          keyboardVerticalOffset={128}
+        >
           <ScrollView
             className="flex flex-1 flex-col bg-transparent px-12 py-4"
             contentContainerClassName="flex-col grow-[1] gap-4 justify-end pb-3"
             ref={messagesRef}
-            >
+          >
             {mapMessagesToUI(filteredMessages)}
           </ScrollView>
           <View className="mx-6 mb-6 flex h-auto flex-row items-center justify-start gap-4">
             <TextInput
-              className="h-auto max-h-32 flex-1 rounded-xl border-[1px] border-slate-400 focus:border-primary bg-white px-4 py-2 pb-2 text-base"
+              className="h-auto max-h-32 flex-1 rounded-xl border-[1px] border-slate-400 bg-white px-4 py-2 pb-2 text-base focus:border-primary"
               placeholder="Message aitherapy..."
               multiline
               autoFocus
@@ -96,7 +101,7 @@ export default function Chat() {
               }}
             />
             <TouchableOpacity
-              className="h-12 w-12 self-end bg-white rounded-full flex items-center justify-center pl-1 shadow-sm shadow-slate-200"
+              className="flex h-12 w-12 items-center justify-center self-end rounded-full bg-white pl-1 shadow-sm shadow-slate-200"
               onPress={async e => {
                 handleSubmit();
               }}

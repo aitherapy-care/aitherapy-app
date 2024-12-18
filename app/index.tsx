@@ -8,8 +8,6 @@ export default function Index() {
   useEffect(() => {
     SplashScreen.hideAsync();
   }, []);
-  
-  return (
-    <Chat />
-  );
+
+  return <Chat />;
 }

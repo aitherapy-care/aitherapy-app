@@ -8,6 +8,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import aitLogo from '@images/ait-logo.png';
 
 import './global.css';
+import '../globals';
 
 if (__DEV__) {
   require('../ReactotronConfig');
