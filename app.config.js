@@ -1,0 +1,82 @@
+const IS_DEV = process.env.APP_VARIANT === 'development';
+const IS_PREVIEW = process.env.APP_VARIANT === 'preview';
+
+const getUniqueIdentifier = () => {
+  if (IS_DEV) {
+    return 'com.aitherapy.aitherapy.dev';
+  }
+
+  if (IS_PREVIEW) {
+    return 'com.aitherapy.aitherapy.preview';
+  }
+
+  return 'com.aitherapy.aitherapy';
+};
+
+const getAppName = () => {
+  if (IS_DEV) {
+    return 'aitherapy (Dev)';
+  }
+
+  if (IS_PREVIEW) {
+    return 'aitherapy (Preview)';
+  }
+
+  return 'aitherapy';
+};
+
+export default {
+  expo: {
+    name: getAppName(),
+    slug: 'aitherapy',
+    version: '1.0.0',
+    orientation: 'portrait',
+    icon: './assets/images/icon.png',
+    scheme: 'aitherapy',
+    userInterfaceStyle: 'automatic',
+    newArchEnabled: true,
+    ios: {
+      supportsTablet: true,
+      bundleIdentifier: getUniqueIdentifier(),
+      googleServicesFile:
+        process.env.GOOGLE_SERVICE_INFO ?? './GoogleService-Info.plist',
+    },
+    android: {
+      adaptiveIcon: {
+        foregroundImage: './assets/images/adaptive-icon.png',
+        backgroundColor: '#ffffff',
+      },
+      googleServicesFile:
+        process.env.GOOGLE_SERVICES_JSON ?? './google-services.json',
+      package: getUniqueIdentifier(),
+    },
+    web: {
+      bundler: 'metro',
+      output: 'static',
+      favicon: './assets/images/adaptive-icon.png',
+    },
+    plugins: [
+      'expo-router',
+      [
+        'expo-splash-screen',
+        {
+          image: './assets/images/splash.png',
+          resizeMode: 'contain',
+          backgroundColor: '#3664FD',
+        },
+      ],
+    ],
+    experiments: {
+      typedRoutes: true,
+    },
+    extra: {
+      router: {
+        origin: false,
+      },
+      eas: {
+        projectId: '8f55a3ee-850d-4e86-9513-6d98926cd4b6',
+      },
+    },
+    owner: 'aitherapy',
+  },
+};

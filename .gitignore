@@ -132,3 +132,8 @@ ios
 **/ios/.xcode.env.local
 
 expo-env.d.ts
+
+google-services.json
+GoogleService-Info.plist
+
+.env

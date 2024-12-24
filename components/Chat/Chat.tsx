@@ -11,6 +11,8 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import Message from '@components/Message/Message';
+
 import bgImage from '@images/chat-bg.png';
 import chatSendIcon from '@images/chat-send-icon.png';
 import chatSendIconDisabled from '@images/chat-send-icon-disabled.png';
@@ -19,7 +21,6 @@ import { useChat } from 'ai/react/dist';
 
 import { API_ROUTES } from '@config';
 
-import Message from '../Message/Message';
 import { getPlaygroundInitialMessages } from '@/lib/utils';
 import { useUserStore } from '@/store/userStore';
 
@@ -34,7 +35,7 @@ export default function Chat() {
   } = useUserStore();
 
   const { messages, input, handleSubmit, setInput } = useChat({
-    api: API_ROUTES.CHAT,
+    api: process.env.EXPO_PUBLIC_CHAT_API_URL,
     initialMessages: getPlaygroundInitialMessages(userPlaygroundMessages),
     body: { freeMessageLength: 1 },
     onFinish(message, options) {
