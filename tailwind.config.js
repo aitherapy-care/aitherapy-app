@@ -12,6 +12,7 @@ module.exports = {
       },
       colors: {
         primary: '#3664FD',
+        'primary-opaque': '#3664FD80',
         'primary-light': '#E6EFFF',
         secondary: '#22C58B',
         'aitherapy-chat-bg': '#E6EBFF',

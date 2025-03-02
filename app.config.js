@@ -3,11 +3,11 @@ const IS_PREVIEW = process.env.APP_VARIANT === 'preview';
 
 const getUniqueIdentifier = () => {
   if (IS_DEV) {
-    return 'com.aitherapy.aitherapy.dev';
+    return 'com.aitherapy.aitherapystaging';
   }
 
   if (IS_PREVIEW) {
-    return 'com.aitherapy.aitherapy.preview';
+    return 'com.aitherapy.aitherapystaging';
   }
 
   return 'com.aitherapy.aitherapy';
@@ -65,6 +65,17 @@ export default {
           backgroundColor: '#3664FD',
         },
       ],
+      [
+        'expo-build-properties',
+        {
+          ios: {
+            useFrameworks: 'static',
+          },
+        },
+      ],
+      '@react-native-firebase/app',
+      '@react-native-firebase/auth',
+      '@react-native-google-signin/google-signin',
     ],
     experiments: {
       typedRoutes: true,

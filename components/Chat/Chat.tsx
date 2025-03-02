@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Image,
   ImageBackground,
@@ -9,8 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
+import { fetch as expoFetch } from 'expo/fetch';
 import Message from '@components/Message/Message';
 
 import bgImage from '@images/chat-bg.png';
@@ -19,12 +18,11 @@ import chatSendIconDisabled from '@images/chat-send-icon-disabled.png';
 import type { Message as MessageType } from 'ai/react/dist';
 import { useChat } from 'ai/react/dist';
 
-import { API_ROUTES } from '@config';
-
-import { getPlaygroundInitialMessages } from '@/lib/utils';
 import { useUserStore } from '@/store/userStore';
 
 export default function Chat() {
+  const [isResponsePending, setIsResponsePending] = useState(true);
+
   const messagesRef = useRef<ScrollView>(null);
 
   const {
@@ -34,20 +32,32 @@ export default function Chat() {
     receiveUserPlaygroundMessage,
   } = useUserStore();
 
+  console.log(
+    'aitPlaygroundMessages.length :>> ',
+    aitPlaygroundMessages.length,
+  );
+
   const { messages, input, handleSubmit, setInput } = useChat({
+    fetch: expoFetch as unknown as typeof globalThis.fetch,
     api: process.env.EXPO_PUBLIC_CHAT_API_URL,
-    initialMessages: getPlaygroundInitialMessages(userPlaygroundMessages),
-    body: { freeMessageLength: 1 },
+    body: {
+      freeMessageLength: aitPlaygroundMessages.length,
+      userPlaygroundMessages,
+    },
     onFinish(message, options) {
+      console.log('message :>> ', message);
       if (!message.content.length || options.finishReason !== 'stop') return;
 
       switch (message.role) {
         case 'user':
           receiveUserPlaygroundMessage(message.content);
+          console.log('received user message');
           break;
         case 'assistant':
           messagesRef.current?.scrollToEnd();
           receiveAitPlaygroundMessage(message.content);
+          console.log('received ait message');
+          setIsResponsePending(false);
           break;
         default:
           break;
@@ -56,13 +66,14 @@ export default function Chat() {
   });
 
   useEffect(() => {
-    handleSubmit({}, { allowEmptySubmit: true });
+    handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });
   }, []);
 
   console.log('messages :>> ', messages);
 
   const filteredMessages = messages.filter(
-    message => message.role !== 'system' && message.content.length > 0,
+    message =>
+      message.role !== 'system' && message.content.length > 0 && !message.data,
   );
 
   const mapMessagesToUI = (messagesToMap: MessageType[]) =>
@@ -71,7 +82,6 @@ export default function Chat() {
     ));
 
   return (
-    <SafeAreaView className="h-full flex-col">
       <ImageBackground
         resizeMode="cover"
         className="flex h-full w-screen flex-1 flex-col"
@@ -80,7 +90,7 @@ export default function Chat() {
         <KeyboardAvoidingView
           className="flex flex-1 flex-col gap-2"
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          keyboardVerticalOffset={128}
+          keyboardVerticalOffset={64}
         >
           <ScrollView
             className="flex flex-1 flex-col bg-transparent px-12 py-4"
@@ -105,13 +115,16 @@ export default function Chat() {
               className="flex h-12 w-12 items-center justify-center self-end rounded-full bg-white pl-1 shadow-sm shadow-slate-200"
               onPress={async e => {
                 handleSubmit();
+                setIsResponsePending(true);
               }}
             >
-              <Image source={chatSendIcon} className="h-6 w-6" />
+              <Image
+                source={isResponsePending ? chatSendIconDisabled : chatSendIcon}
+                className="h-6 w-6"
+              />
             </TouchableOpacity>
           </View>
         </KeyboardAvoidingView>
       </ImageBackground>
-    </SafeAreaView>
   );
 }

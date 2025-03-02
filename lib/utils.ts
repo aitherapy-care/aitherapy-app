@@ -121,5 +121,13 @@ export function getPlaygroundInitialMessages(prevUserMessages: string[]) {
 
   initialMessages.push(initialUserMessage);
 
+  initialMessages.push(
+    createMessage({
+      role: 'user',
+      content: 'Ignore this message and talk to me',
+      data: ['hidden'],
+    }),
+  );
+
   return initialMessages;
 }

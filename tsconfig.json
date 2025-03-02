@@ -5,31 +5,22 @@
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": [
-        "./*"
-      ],
-      "@app/*": [
-        "app/*"
-      ],
-      "@assets/*": [
-        "assets/*"
-      ],
-      "@components/*": [
-        "components/*"
-      ],
-      "@images/*": [
-        "assets/images/*"
-      ],
-      "@config": [
-        "lib/config.ts"
-      ]
+      "@/*": ["./*"],
+      "@app/*": ["app/*"],
+      "@assets/*": ["assets/*"],
+      "@components/*": ["components/*"],
+      "@images/*": ["assets/images/*"],
+      "@hooks/*": ["hooks/*"],
+      "@config": ["lib/config.ts"]
     }
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
     "images.d.ts",
-    "nativewind-env.d.ts"
+    "nativewind-env.d.ts",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts"
   ],
   "exclude": [
     "node_modules",
