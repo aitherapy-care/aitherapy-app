@@ -196,6 +196,17 @@ export default function Chat({
           }}
           onTouchEnd={() => {
             isUserTouchingRef.current = false;
+
+            // Small delay to prevent immediate scroll after touch
+            setTimeout(() => {
+              if (
+                !isUserScrollingRef.current &&
+                messages.length > 0 &&
+                isLoading
+              ) {
+                scrollToBottom(false);
+              }
+            }, 100);
           }}
         >
           {mapMessagesToUI(filteredMessages)}
