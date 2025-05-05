@@ -78,14 +78,14 @@ export default function LoginOverlay({ toggleMode }: LoginOverlayProps) {
             </Text>
           </Pressable>
           <View className="flex flex-row items-center justify-center gap-1">
-            <Text className="font-poppins text-sm">
+            <Text className="font-poppins text-base">
               Don&apos;t have an account?
             </Text>
             <Pressable
               className="flex items-center"
               onPress={handleSignupPress}
             >
-              <Text className="font-poppins text-sm text-blue-700">
+              <Text className="font-poppins text-base text-blue-700">
                 Sign up for free
               </Text>
             </Pressable>

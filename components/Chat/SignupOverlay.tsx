@@ -1,30 +1,72 @@
-import { useState } from 'react';
-import { Image, Pressable, Text, TextInput, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import aitLogo from '@images/ait-logo.png';
 import GoogleAuthButton from '../GoogleAuthButton/GoogleAuthButton';
+import AuthTextInput, {
+  type AuthTextInputHandle,
+} from '../AuthTextInput/AuthTextInput';
+import { createUserWithEmailAndPassword } from '@/lib/firebase/auth';
+
+type SignupError = 'email-already-in-use' | 'email-already-exists';
 
 type SignupOverlayProps = {
   toggleMode: () => void;
 };
 
 export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
-  // controlled input values
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [isPending, setIsPending] = useState(false);
+
+  const nameRef = useRef<AuthTextInputHandle>(null);
+  const emailRef = useRef<AuthTextInputHandle>(null);
+  const passwordRef = useRef<AuthTextInputHandle>(null);
 
   const handleLoginPress = () => {
-    setName('');
-    setEmail('');
-    setPassword('');
+    nameRef.current?.clean();
+    emailRef.current?.clean();
+    passwordRef.current?.clean();
 
     toggleMode();
   };
 
+  const handleSignupPress = async () => {
+    const nameValue = nameRef.current?.getValue() || '';
+    const emailValue = emailRef.current?.getValue() || '';
+    const passwordValue = passwordRef.current?.getValue() || '';
+
+    const isNameValid = nameRef.current?.checkValidity();
+    const isEmailValid = emailRef.current?.checkValidity();
+    const isPasswordValid = passwordRef.current?.checkValidity();
+
+    if (!isNameValid || !isEmailValid || !isPasswordValid) {
+      return;
+    }
+
+    setIsPending(true);
+
+    try {
+      await createUserWithEmailAndPassword(nameValue, emailValue, passwordValue);
+    } catch (error: any) {
+      setIsPending(false);
+
+      const errorValue = `${error.message}`
+        .split('auth/')[1]
+        .split(']')[0] as SignupError;
+
+      if (
+        errorValue === 'email-already-in-use' ||
+        errorValue === 'email-already-exists'
+      ) {
+        emailRef.current?.setHasError(true);
+        emailRef.current?.setErrorText('This email is already in use');
+      }
+    }
+  };
+
   return (
     <SafeAreaView className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 items-center">
+      {isPending ? <ActivityIndicator size="small" className='z-50 absolute inset-0 bg-white opacity-80' /> : null}
       <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-screen w-full bg-white opacity-85" />
       <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-8 py-12">
         <View className="flex flex-row items-center gap-2">
@@ -53,48 +95,52 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
             <View className="h-[1px] flex-1 bg-black opacity-25" />
           </View>
           <View className="flex w-[70%] flex-col gap-2">
-            <TextInput
-              className="h-14 rounded-lg border-[1px] border-primary-opaque bg-input-bg px-6 py-2 font-poppins text-base"
+            <AuthTextInput
+              ref={nameRef}
+              type="name"
+              name="Preferred Name"
               placeholder="Preferrred Name"
               placeholderTextColor="#706E81"
               autoComplete="name"
               spellCheck={false}
               autoCapitalize="words"
-              value={name}
-              onChangeText={setName}
+              required
             />
-            <TextInput
-              className="h-14 rounded-lg border-[1px] border-primary-opaque bg-input-bg px-6 py-2 font-poppins text-base"
+            <AuthTextInput
+              ref={emailRef}
+              type="email"
+              name="Email address"
               placeholder="Your Email Address"
               placeholderTextColor="#706E81"
               keyboardType="email-address"
               autoComplete="email"
+              autoCapitalize='none'
               spellCheck={false}
-              value={email}
-              onChangeText={setEmail}
+              required
             />
-            <TextInput
-              className="h-14 rounded-lg border-[1px] border-primary-opaque bg-input-bg px-6 py-2 font-poppins text-base"
+            <AuthTextInput
+              ref={passwordRef}
+              type="password"
+              name="Password"
               placeholder="Password"
               placeholderTextColor="#706E81"
               autoComplete="password"
               secureTextEntry
               spellCheck={false}
-              value={password}
-              onChangeText={setPassword}
+              required
             />
           </View>
-          <Pressable className="h-14 w-[70%] rounded-lg bg-primary px-20 py-4">
-            <Text className="font-poppins-medium text-base text-white text-center">
+          <Pressable className="h-14 w-[70%] rounded-lg bg-primary px-20 py-4" onPress={handleSignupPress}>
+            <Text className="text-center font-poppins-medium text-base text-white">
               Sign Up for Free
             </Text>
           </Pressable>
           <View className="flex flex-row items-center justify-center gap-1">
-            <Text className="font-poppins text-sm">
+            <Text className="font-poppins text-base">
               Already have an account?
             </Text>
             <Pressable className="flex items-center" onPress={handleLoginPress}>
-              <Text className="font-poppins text-sm text-blue-700">Log in</Text>
+              <Text className="font-poppins text-base text-blue-700">Log in</Text>
             </Pressable>
           </View>
         </View>

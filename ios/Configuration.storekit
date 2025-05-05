@@ -1,0 +1,149 @@
+{
+  "appPolicies" : {
+    "eula" : "",
+    "policies" : [
+      {
+        "locale" : "en_US",
+        "policyText" : "",
+        "policyURL" : ""
+      }
+    ]
+  },
+  "identifier" : "99F6427A",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+
+  ],
+  "settings" : {
+    "_applicationInternalID" : "6743513194",
+    "_developerTeamID" : "67Z5MZN84H",
+    "_failTransactionsEnabled" : false,
+    "_lastSynchronizedDate" : 767790395.65228701,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Load Products"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Purchase"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Verification"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Store Sync"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Subscription Status"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "App Transaction"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Manage Subscriptions Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Refund Request Sheet"
+      },
+      {
+        "current" : null,
+        "enabled" : false,
+        "name" : "Offer Code Redeem Sheet"
+      }
+    ]
+  },
+  "subscriptionGroups" : [
+    {
+      "id" : "21653327",
+      "localizations" : [
+
+      ],
+      "name" : "Aitherapy Premium",
+      "subscriptions" : [
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "149.99",
+          "familyShareable" : false,
+          "groupNumber" : 1,
+          "internalID" : "6743513765",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Aitherapy Premium for 1 year",
+              "displayName" : "Aitherapy Premium - Annual",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "Annual149.90",
+          "recurringSubscriptionPeriod" : "P1Y",
+          "referenceName" : "Annual",
+          "subscriptionGroupID" : "21653327",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        },
+        {
+          "adHocOffers" : [
+
+          ],
+          "codeOffers" : [
+
+          ],
+          "displayPrice" : "14.99",
+          "familyShareable" : false,
+          "groupNumber" : 2,
+          "internalID" : "6743513745",
+          "introductoryOffer" : null,
+          "localizations" : [
+            {
+              "description" : "Aitherapy Premium for 1 month",
+              "displayName" : "Aitherapy Premium - Monthly",
+              "locale" : "en_US"
+            }
+          ],
+          "productID" : "Monthly14.99",
+          "recurringSubscriptionPeriod" : "P1M",
+          "referenceName" : "Monthly",
+          "subscriptionGroupID" : "21653327",
+          "type" : "RecurringSubscription",
+          "winbackOffers" : [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "subscriptionOffersKeyPair" : {
+    "id" : "7F22589F",
+    "privateKey" : "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgOx4KQa/ExqlC929n4XuMC1Cjt+hVyiIwV4K/Vy8cvTigCgYIKoZIzj0DAQehRANCAATwLCvxbmFtVU7IYor4sWmzGrCIJ4denzSCQxY5ZntLUyt7G4xiKwrO5td7djoaCHMvaxLJ8YkWS/2cYl6wNptG"
+  },
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

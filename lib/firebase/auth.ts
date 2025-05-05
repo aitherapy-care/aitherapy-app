@@ -18,6 +18,8 @@ export async function createUserWithEmailAndPassword(
       password,
     );
 
+    console.log('user :>> ', user);
+
     if (!user) return;
 
     await firestore()

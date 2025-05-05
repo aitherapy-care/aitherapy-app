@@ -1,7 +1,13 @@
 import React from 'react';
 import { Dimensions, Image, Pressable, Text, View } from 'react-native';
+
 import Modal from 'react-native-modal';
+
+import { useRouter } from 'expo-router';
+
 import aitLogo from '@images/ait-logo.png';
+
+import { useUserStore } from '@/store/userStore';
 
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { Link } from 'expo-router';
@@ -12,6 +18,8 @@ import auth from '@react-native-firebase/auth';
 
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import Purchases from 'react-native-purchases';
+
 type SidebarProps = {
   isOpen?: boolean;
   closeSidebar: () => void;
@@ -21,7 +29,11 @@ export default function Sidebar({
   isOpen = false,
   closeSidebar,
 }: SidebarProps) {
+  const router = useRouter();
+
   const currentUser = auth().currentUser;
+
+  const { clearPlaygroundMessages } = useUserStore();
 
   // const stripeCustomerPortalRoute = `${process.env.EXPO_PUBLIC_API_URL}/stripe/manage-subscription`;
 
@@ -48,7 +60,9 @@ export default function Sidebar({
     // return Linking.openURL(portalUrl);
   };
 
-  const handleLogoutPress = () => {
+  const handleLogoutPress = async () => {
+    await Purchases.logOut();
+    clearPlaygroundMessages();
     auth().signOut();
   };
 

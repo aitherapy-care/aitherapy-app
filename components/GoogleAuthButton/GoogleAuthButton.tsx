@@ -1,8 +1,6 @@
 import { Alert, Pressable, Text } from 'react-native';
 import GoogleLogoSvg from '@assets/images/google-auth.svg';
 
-import { fetch as expoFetch } from 'expo/fetch';
-
 import {
   GoogleSignin,
   statusCodes,
@@ -43,17 +41,6 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
       console.log('idToken :>> ', idToken);
 
       const googleCredential = auth.GoogleAuthProvider.credential(idToken);
-
-      const resp = await expoFetch(`http://localhost:3000/api/login`, {
-        headers: {
-          Authorization: `Bearer ${idToken}`,
-        },
-        credentials: 'include',
-      });
-      console.log('resp :>> ', resp);
-
-      const dt = await resp.json();
-      console.log('dt :>> ', dt);
 
       return auth().signInWithCredential(googleCredential);
     } catch (error) {

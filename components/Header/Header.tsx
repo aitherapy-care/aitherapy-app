@@ -14,7 +14,7 @@ import aitLogo from '@images/ait-logo.png';
 export default function Header() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
-  const { user } = useContext(AuthContext);
+  const { user, isUserSubscribed, setShowSubscribe } = useContext(AuthContext);
 
   const closeSidebar = () => {
     setIsSidebarOpen(false);
@@ -37,6 +37,16 @@ export default function Header() {
     <View className="flex flex-row items-center gap-2">
       {!!user ? (
         <>
+          {!isUserSubscribed ? (
+            <TouchableOpacity
+              onPress={() => setShowSubscribe(true)}
+              className="rounded-lg bg-primary px-4 py-2"
+            >
+              <Text className="font-poppins-semibold text-white">
+                Upgrade to Premium
+              </Text>
+            </TouchableOpacity>
+          ) : null}
           <Pressable onPress={openSidebar}>
             <Ionicons name="menu" size={32} color="#3664FD" />
           </Pressable>

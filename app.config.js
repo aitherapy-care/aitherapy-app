@@ -1,14 +1,20 @@
 const IS_DEV = process.env.APP_VARIANT === 'development';
 const IS_PREVIEW = process.env.APP_VARIANT === 'preview';
 
-const getUniqueIdentifier = () => {
+const getUniqueIdentifier = platform => {
   if (IS_DEV) {
+    if (platform === 'ios') return 'com.aitherapy.aitherapy-ios';
+
     return 'com.aitherapy.aitherapystaging';
   }
 
   if (IS_PREVIEW) {
+    if (platform === 'ios') return 'com.aitherapy.aitherapy-ios';
+
     return 'com.aitherapy.aitherapystaging';
   }
+
+  if (platform === 'ios') return 'com.aitherapy.aitherapy-ios';
 
   return 'com.aitherapy.aitherapy';
 };
@@ -37,7 +43,7 @@ export default {
     newArchEnabled: true,
     ios: {
       supportsTablet: true,
-      bundleIdentifier: getUniqueIdentifier(),
+      bundleIdentifier: getUniqueIdentifier('ios'),
       googleServicesFile:
         process.env.GOOGLE_SERVICE_INFO ?? './GoogleService-Info.plist',
     },
@@ -49,6 +55,7 @@ export default {
       googleServicesFile:
         process.env.GOOGLE_SERVICES_JSON ?? './google-services.json',
       package: getUniqueIdentifier(),
+      permissions: ['com.android.vending.BILLING'],
     },
     web: {
       bundler: 'metro',
@@ -76,6 +83,7 @@ export default {
       '@react-native-firebase/app',
       '@react-native-firebase/auth',
       '@react-native-google-signin/google-signin',
+      ['./android-manifest-plugin'],
     ],
     experiments: {
       typedRoutes: true,

@@ -4,4 +4,4 @@ export const API_ROUTES = {
 
 export const PLAYGROUND_MESSAGE_COUNT = 5;
 
-export const FREE_MESSAGE_COUNT = 25;
+export const FREE_MESSAGE_COUNT = 20;

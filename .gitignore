@@ -58,23 +58,19 @@ xcuserdata
 *.apk
 *.hprof
 ReactAndroid-temp.aar
+android/app/build/
+android/.gradle/
+android/build/
+android/local.properties
+android/.idea/
+android/*.iml
+android/app/release/
 
 # Tools
 jarjar-rules.txt
 
 # Dynamic Macros
 .kernel-ngrok-url
-
-# Template files
-/apps/bare-expo/android/app/google-services.json
-/apps/bare-expo/ios/BareExpo/GoogleService-Info.plist
-
-# Template projects
-templates/**/android/**/generated/*
-templates/**/android/app/build
-templates/**/Pods/**
-templates/**/Podfile.lock
-templates/**/yarn.lock
 
 # Codemod
 .codemod.bookmark
@@ -125,11 +121,15 @@ docs/pages/versions/*/react-native/*.diff
 /packages/**/*.spec.json
 /packages/**/Info-generated.plist
 !crsqlite.xcframework
-android
-ios
 
 # iOS
 **/ios/.xcode.env.local
+ios/build/
+ios/Pods/
+ios/*.xcworkspace
+ios/*.xcuserdatad
+ios/.xcode.env.local
+ios/Podfile.lock
 
 expo-env.d.ts
 

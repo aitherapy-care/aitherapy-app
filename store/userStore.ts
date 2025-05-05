@@ -14,17 +14,10 @@ export type UserActions = {
   receiveAitPlaygroundMessage: (message: string) => void;
   receiveUserPlaygroundMessage: (message: string) => void;
   clearPlaygroundMessages: () => void;
+  initializeStore: (messageCount: number) => void;
 };
 
 export type UserStore = UserState & UserActions;
-
-export const initUserStore = (messageCount?: number): UserState => {
-  return {
-    todaysMessages: messageCount || 0,
-    aitPlaygroundMessages: [],
-    userPlaygroundMessages: [],
-  };
-};
 
 export const initialState: UserState = {
   todaysMessages: 0,
@@ -50,6 +43,10 @@ export const useUserStore = create<UserStore>()(
         set(() => ({
           aitPlaygroundMessages: [],
           userPlaygroundMessages: [],
+        })),
+      initializeStore: (messageCount: number) =>
+        set(() => ({
+          todaysMessages: messageCount,
         })),
     }),
     { name: 'user-storage', storage: createJSONStorage(() => mmkvStorage) },

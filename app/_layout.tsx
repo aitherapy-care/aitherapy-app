@@ -5,6 +5,8 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 
+import Toast from 'react-native-toast-message';
+
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -41,23 +43,26 @@ export default function RootLayout() {
   if (!fontsLoaded && !error) return null;
 
   return (
-    <GestureHandlerRootView>
-      <AuthProvider>
-        <SafeAreaProvider>
-          <StatusBar style="dark" backgroundColor="#fff" />
-          <Stack>
-            <Stack.Screen
-              options={{
-                header: () => <Header />,
-                headerTitle: '',
-                orientation: 'all',
-              }}
-              name="index"
-            />
-            <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-          </Stack>
-        </SafeAreaProvider>
-      </AuthProvider>
-    </GestureHandlerRootView>
+    <>
+      <GestureHandlerRootView>
+        <AuthProvider>
+          <SafeAreaProvider>
+            <StatusBar style="dark" backgroundColor="#fff" />
+            <Stack>
+              <Stack.Screen
+                options={{
+                  header: () => <Header />,
+                  headerTitle: '',
+                  orientation: 'all',
+                }}
+                name="index"
+              />
+              <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+            </Stack>
+          </SafeAreaProvider>
+        </AuthProvider>
+      </GestureHandlerRootView>
+      <Toast />
+    </>
   );
 }
