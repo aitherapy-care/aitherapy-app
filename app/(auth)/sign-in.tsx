@@ -40,7 +40,8 @@ export default function Signin() {
     } catch (error: any) {
       console.log('error :>> ', error.message);
       const errorValue = `${error.message}`
-        .split(" ")[0].split('auth/')[1]
+        .split(' ')[0]
+        .split('auth/')[1]
         .replace(']', '') as LoginError;
 
       if (errorValue === 'wrong-password') {
@@ -89,6 +90,7 @@ export default function Signin() {
             ref={emailRef}
             name="Email"
             type="email"
+            textContentType="emailAddress"
             selectionColor="white"
             autoComplete="email"
             autoCapitalize="none"
@@ -105,6 +107,7 @@ export default function Signin() {
             type="password"
             selectionColor="white"
             autoComplete="password"
+            textContentType="password"
             autoCapitalize="none"
             secureTextEntry
             required

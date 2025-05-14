@@ -111,19 +111,24 @@ export default function LoginOverlay({ toggleMode }: LoginOverlayProps) {
               placeholderTextColor="#706E81"
               keyboardType="email-address"
               autoComplete="email"
+              textContentType="emailAddress"
               spellCheck={false}
+              autoCorrect={false}
+              autoCapitalize="none"
               type="email"
               name="Email address"
               required
             />
             <AuthTextInput
               ref={passwordRef}
-              className="h-14 rounded-lg border-[1px] border-primary-opaque bg-input-bg px-6 py-2 font-poppins text-base"
               placeholder="Password"
               placeholderTextColor="#706E81"
               autoComplete="password"
+              autoCapitalize="none"
+              textContentType="password"
               secureTextEntry
               spellCheck={false}
+              autoCorrect={false}
               type="password"
               name="Password"
               required

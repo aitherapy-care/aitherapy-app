@@ -119,8 +119,10 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
               placeholder="Preferrred Name"
               placeholderTextColor="#706E81"
               autoComplete="name"
-              spellCheck={false}
+              textContentType="name"
               autoCapitalize="words"
+              spellCheck={false}
+              autoCorrect={false}
               required
             />
             <AuthTextInput
@@ -131,8 +133,10 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
               placeholderTextColor="#706E81"
               keyboardType="email-address"
               autoComplete="email"
+              textContentType="emailAddress"
               autoCapitalize="none"
               spellCheck={false}
+              autoCorrect={false}
               required
             />
             <AuthTextInput
@@ -142,8 +146,11 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
               placeholder="Password"
               placeholderTextColor="#706E81"
               autoComplete="password"
+              textContentType="newPassword"
+              passwordRules="minLength: 8;"
               secureTextEntry
               spellCheck={false}
+              autoCorrect={false}
               required
             />
           </View>

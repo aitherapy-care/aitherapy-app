@@ -110,6 +110,7 @@ export default function Signup() {
             type="email"
             name="Email address"
             keyboardType="email-address"
+            textContentType="emailAddress"
             spellCheck={false}
             required
             lightMode
@@ -126,6 +127,8 @@ export default function Signup() {
             ref={passwordRef}
             type="password"
             name="Password"
+            textContentType="newPassword"
+            passwordRules="minLength: 8;"
             spellCheck={false}
             required
             lightMode
