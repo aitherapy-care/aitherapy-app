@@ -38,8 +38,6 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
         throw new Error('No ID token found');
       }
 
-      console.log('idToken :>> ', idToken);
-
       const googleCredential = auth.GoogleAuthProvider.credential(idToken);
 
       return auth().signInWithCredential(googleCredential);
@@ -64,10 +62,10 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
   return (
     <Pressable
-      className={`flex flex-row items-center gap-2 rounded-2xl ${whiteText ? 'bg-primary active:opacity-90' : 'bg-white active:bg-slate-200'} px-8 py-2`}
+      className={`flex flex-row w-full h-10 items-center justify-center gap-2 rounded-full ${whiteText ? 'bg-primary active:opacity-90' : 'bg-white active:bg-slate-200'} px-8 py-2`}
       onPress={handlePress}
     >
-      <GoogleLogoSvg />
+      <GoogleLogoSvg width={14} height={14} />
       <Text
         className={`font-poppins-semibold text-base ${whiteText ? 'text-white' : 'text-primary'}`}
       >

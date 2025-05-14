@@ -136,7 +136,7 @@ export default function Index() {
             userHistory={userHistory}
           />
         ) : (
-          <Chat isPlayground />
+          <Chat isSignupRequired={showSignupOverlay} isPlayground />
         )}
       </SafeAreaView>
     </>

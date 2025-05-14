@@ -44,11 +44,6 @@ export default function AuthProvider({ children }: PropsWithChildren) {
     try {
       const customerInfo = await Purchases.getCustomerInfo();
 
-      console.log(
-        `customerInfo.entitlements.active['Premium'] :>> `,
-        customerInfo.entitlements.active['Premium'],
-      );
-
       if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {
         setIsUserSubscribed(true);
       } else {

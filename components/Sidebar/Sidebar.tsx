@@ -35,29 +35,9 @@ export default function Sidebar({
 
   const { clearPlaygroundMessages } = useUserStore();
 
-  // const stripeCustomerPortalRoute = `${process.env.EXPO_PUBLIC_API_URL}/stripe/manage-subscription`;
-
   const handleManageSubscriptionPress = async () => {
     console.log('here');
-    // const portalResponse = await expoFetch(stripeCustomerPortalRoute, {
-    //   method: 'POST',
-    //   headers: {
-    //     'Content-Type': 'application/json',
-    //   },
-    //   body: JSON.stringify({ email: userEmail }),
-    // });
-
-    // console.log('portalResponse :>> ', portalResponse);
-
-    // const body = await portalResponse.json();
-    // const portalUrl = body.portalUrl;
-
-    // console.log('portalUrl :>> ', portalUrl);
-
-    // const canOpen = await Linking.canOpenURL(portalUrl);
-    // console.log('canOpen :>> ', canOpen);
-
-    // return Linking.openURL(portalUrl);
+    
   };
 
   const handleLogoutPress = async () => {

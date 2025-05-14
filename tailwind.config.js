@@ -26,6 +26,15 @@ module.exports = {
         'gray-link': '#B3B3B3',
         'gray-light': '#E2E7F0',
       },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+      },
+      animation: {
+        fadeIn: 'fadeIn 0.5s ease-in-out',
+      },
     },
   },
   plugins: [],

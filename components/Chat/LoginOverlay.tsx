@@ -1,28 +1,81 @@
-import { useState } from 'react';
-import { Image, Pressable, Text, TextInput, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import aitLogo from '@images/ait-logo.png';
 import GoogleAuthButton from '../GoogleAuthButton/GoogleAuthButton';
+import AppleAuthButton from '../AppleAuthButton/AppleAuthButton';
+import AuthTextInput, {
+  type AuthTextInputHandle,
+} from '../AuthTextInput/AuthTextInput';
+import { signInUserWithEmailAndPassword } from '@/lib/firebase/auth';
+import { LoginError } from '@/types/types';
 
 type LoginOverlayProps = {
   toggleMode: () => void;
 };
 
+const AnimatedSafeAreaView = Animated.createAnimatedComponent(SafeAreaView);
+
 export default function LoginOverlay({ toggleMode }: LoginOverlayProps) {
-  // controlled input values
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [isPending, setIsPending] = useState(false);
+
+  const emailRef = useRef<AuthTextInputHandle>(null);
+  const passwordRef = useRef<AuthTextInputHandle>(null);
 
   const handleSignupPress = () => {
-    setEmail('');
-    setPassword('');
+    emailRef.current?.clean();
+    passwordRef.current?.clean();
 
     toggleMode();
   };
 
+  const handleLoginPress = async () => {
+    const emailValue = emailRef.current?.getValue() || '';
+    const passwordValue = passwordRef.current?.getValue() || '';
+
+    const isEmailValid = emailRef.current?.checkValidity();
+    const isPasswordValid = passwordRef.current?.checkValidity();
+
+    if (!isEmailValid || !isPasswordValid) {
+      return;
+    }
+
+    setIsPending(true);
+
+    try {
+      await signInUserWithEmailAndPassword(emailValue, passwordValue);
+    } catch (error: any) {
+      setIsPending(false);
+
+      const errorValue = `${error.message}`
+        .split('auth/')[1]
+        .split(']')[0] as LoginError;
+
+      if (errorValue === 'user-not-found') {
+        emailRef.current?.setHasError(true);
+        emailRef.current?.setErrorText('No user found with this email address');
+      } else if (errorValue === 'wrong-password') {
+        emailRef.current?.setHasError(true);
+        passwordRef.current?.setHasError(true);
+        passwordRef.current?.setErrorText('Username or password is incorrect');
+      }
+    }
+  };
+
   return (
-    <SafeAreaView className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 items-center">
+    <AnimatedSafeAreaView
+      entering={FadeIn.duration(300)}
+      exiting={FadeOut.duration(300)}
+      className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 items-center"
+    >
+      {isPending ? (
+        <ActivityIndicator
+          size="small"
+          className="absolute inset-0 z-50 bg-white opacity-80"
+        />
+      ) : null}
       <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-screen w-full bg-white opacity-85" />
       <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-8 py-12">
         <View className="flex flex-row items-center gap-2">
@@ -39,9 +92,10 @@ export default function LoginOverlay({ toggleMode }: LoginOverlayProps) {
             Welcome back
           </Text>
         </View>
-        <View className="flex w-full flex-col items-center gap-4">
+        <View className="flex w-[80%] flex-col items-center gap-4">
+          <AppleAuthButton />
           <GoogleAuthButton whiteText />
-          <View className="w-[70%] flex-row items-center">
+          <View className="w-[90%] flex-row items-center">
             <View className="h-[1px] flex-1 bg-black opacity-25" />
             <View>
               <Text className="mx-2 text-center font-poppins text-base text-black">
@@ -50,30 +104,36 @@ export default function LoginOverlay({ toggleMode }: LoginOverlayProps) {
             </View>
             <View className="h-[1px] flex-1 bg-black opacity-25" />
           </View>
-          <View className="flex w-[70%] flex-col gap-2">
-            <TextInput
-              className="h-14 rounded-lg border-[1px] border-primary-opaque bg-input-bg px-6 py-2 font-poppins text-base"
+          <View className="flex w-[90%] flex-col gap-2">
+            <AuthTextInput
+              ref={emailRef}
               placeholder="Your Email Address"
               placeholderTextColor="#706E81"
               keyboardType="email-address"
               autoComplete="email"
               spellCheck={false}
-              value={email}
-              onChangeText={setEmail}
+              type="email"
+              name="Email address"
+              required
             />
-            <TextInput
+            <AuthTextInput
+              ref={passwordRef}
               className="h-14 rounded-lg border-[1px] border-primary-opaque bg-input-bg px-6 py-2 font-poppins text-base"
               placeholder="Password"
               placeholderTextColor="#706E81"
               autoComplete="password"
               secureTextEntry
               spellCheck={false}
-              value={password}
-              onChangeText={setPassword}
+              type="password"
+              name="Password"
+              required
             />
           </View>
-          <Pressable className="h-14 w-[70%] rounded-lg bg-primary px-20 py-4">
-            <Text className="font-poppins-medium text-base text-white text-center">
+          <Pressable
+            className="h-14 w-[90%] rounded-lg bg-primary px-20 py-4"
+            onPress={handleLoginPress}
+          >
+            <Text className="text-center font-poppins-medium text-base text-white">
               Log In
             </Text>
           </Pressable>
@@ -92,6 +152,6 @@ export default function LoginOverlay({ toggleMode }: LoginOverlayProps) {
           </View>
         </View>
       </View>
-    </SafeAreaView>
+    </AnimatedSafeAreaView>
   );
 }

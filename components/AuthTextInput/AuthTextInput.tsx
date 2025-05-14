@@ -10,7 +10,7 @@ import {
 
 import { Text, TextInput, View } from 'react-native';
 
-type InputType = 'name' | 'email' | 'password';
+export type InputType = 'name' | 'email' | 'password';
 
 type AuthTextInputProps = React.ComponentPropsWithoutRef<typeof TextInput> & {
   mustBeSameWith?: RefObject<AuthTextInputHandle>;
@@ -18,6 +18,7 @@ type AuthTextInputProps = React.ComponentPropsWithoutRef<typeof TextInput> & {
   name: string;
   required?: boolean;
   type: InputType;
+  lightMode?: boolean;
 };
 
 export type AuthTextInputHandle = {
@@ -41,6 +42,7 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
       fullWidth = false,
       name = 'This field',
       type,
+      lightMode = false,
       ...props
     },
     ref,
@@ -66,7 +68,7 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
         setErrorText('');
         setHasError(false);
         setTouched(false);
-      }
+      },
     }));
 
     const handleValidity = useCallback(() => {
@@ -110,7 +112,11 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
     }, [handleValidity, touched]);
 
     const errorElement = hasError && (
-      <Text className="mt-2 max-w-xs text-sm text-red-500">{errorText}</Text>
+      <Text
+        className={`mt-2 max-w-xs text-sm ${lightMode ? 'font-poppins-semibold text-white' : 'text-red-500'} text-red-500`}
+      >
+        {errorText}
+      </Text>
     );
 
     return (
@@ -118,7 +124,7 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
         <TextInput
           ref={inputRef}
           placeholder={placeholder}
-          className={`h-14 rounded-lg border-[1px] ${hasError ? 'border-red-500' : 'border-primary-opaque'} bg-input-bg px-6 py-2 font-poppins text-base`}
+          className={`border-[1px] font-poppins text-base ${lightMode ? 'rounded-xl bg-white/15 p-6 text-white' : 'h-14 rounded-lg bg-input-bg px-6 py-2'} ${hasError ? (lightMode ? 'border-white' : 'border-red-500') : lightMode ? 'border-white' : 'border-primary-opaque'}`}
           value={inputValue}
           onChangeText={setInputValue}
           {...props}

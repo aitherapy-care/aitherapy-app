@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useRef } from 'react';
 import { Image, Pressable, Text, TextInput, View } from 'react-native';
 
 import aitLogoWhite from '@assets/images/ait-logo-white.png';
@@ -6,18 +6,51 @@ import GoogleAuthButton from '@/components/GoogleAuthButton/GoogleAuthButton';
 import { Link } from 'expo-router';
 import { fetch as expoFetch } from 'expo/fetch';
 import { signInUserWithEmailAndPassword } from '@/lib/firebase/auth';
+import AuthTextInput, {
+  type AuthTextInputHandle,
+} from '@components/AuthTextInput/AuthTextInput';
+import type { LoginError } from '@ait-types/types';
+import AppleAuthButton from '@/components/AppleAuthButton/AppleAuthButton';
 
 export default function Signin() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const emailRef = useRef<AuthTextInputHandle>(null);
+  const passwordRef = useRef<AuthTextInputHandle>(null);
 
   const handleSigninPress = async () => {
-    const idToken = await signInUserWithEmailAndPassword(email, password);
-    expoFetch(`${process.env.EXPO_PUBLIC_API_URL}/login`, {
-      headers: {
-        Authorization: `Bearer ${idToken}`,
-      },
-    });
+    const emailValue = emailRef.current?.getValue() || '';
+    const passwordValue = passwordRef.current?.getValue() || '';
+
+    const isEmailValid = emailRef.current?.checkValidity();
+    const isPasswordValid = passwordRef.current?.checkValidity();
+
+    if (!isEmailValid || !isPasswordValid) {
+      return;
+    }
+
+    try {
+      const idToken = await signInUserWithEmailAndPassword(
+        emailValue,
+        passwordValue,
+      );
+      expoFetch(`${process.env.EXPO_PUBLIC_API_URL}/login`, {
+        headers: {
+          Authorization: `Bearer ${idToken}`,
+        },
+      });
+    } catch (error: any) {
+      console.log('error :>> ', error.message);
+      const errorValue = `${error.message}`
+        .split(" ")[0].split('auth/')[1]
+        .replace(']', '') as LoginError;
+
+      if (errorValue === 'wrong-password') {
+        passwordRef.current?.setHasError(true);
+        passwordRef.current?.setErrorText('Username or password is incorrect');
+      } else if (errorValue === 'user-not-found') {
+        emailRef.current?.setHasError(true);
+        emailRef.current?.setErrorText('No user found with this email address');
+      }
+    }
   };
 
   return (
@@ -34,6 +67,7 @@ export default function Signin() {
             </Text>
           </View>
         </View>
+        <AppleAuthButton whiteMode />
         <GoogleAuthButton />
       </View>
       <View className="flex-row items-center">
@@ -47,31 +81,33 @@ export default function Signin() {
       </View>
       <View className="w-full flex-col gap-2">
         <View>
-          <View className="absolute bottom-0 left-0 right-0 top-0 rounded-xl bg-white opacity-15" />
-          <TextInput
-            className="rounded-xl border-[1px] border-white p-6 font-poppins text-base text-white"
+          <AuthTextInput
+            lightMode
             placeholder="Your Email Address"
             keyboardType="email-address"
             placeholderTextColor="#fff"
+            ref={emailRef}
+            name="Email"
+            type="email"
             selectionColor="white"
             autoComplete="email"
-            autoCapitalize='none'
-            value={email}
-            onChangeText={setEmail}
+            autoCapitalize="none"
+            required
           />
         </View>
         <View>
-          <View className="absolute bottom-0 left-0 right-0 top-0 rounded-xl bg-white opacity-15" />
-          <TextInput
-            className="rounded-xl border-[1px] border-white p-6 font-poppins text-base text-white"
+          <AuthTextInput
+            ref={passwordRef}
+            lightMode
             placeholder="Password"
             placeholderTextColor="#fff"
+            name="Password"
+            type="password"
             selectionColor="white"
             autoComplete="password"
-            autoCapitalize='none'
+            autoCapitalize="none"
             secureTextEntry
-            value={password}
-            onChangeText={setPassword}
+            required
           />
         </View>
       </View>
@@ -80,13 +116,19 @@ export default function Signin() {
         onPress={handleSigninPress}
       >
         <Text className="font-poppins-medium text-base text-primary">
-          Sign Up
+          Login
         </Text>
       </Pressable>
-      <Text className="self-center font-poppins text-base text-white">
-        Already have an account?{' '}
+      <Link
+        href="/(auth)/reset-password"
+        className="mt-2 self-center font-poppins text-sm text-white underline"
+      >
+        Forgot password?
+      </Link>
+      <Text className="mt-4 self-center font-poppins text-base text-white">
+        Don't have an account?{' '}
         <Link className="underline" href={{ pathname: '/(auth)/sign-up' }}>
-          Log in
+          Sign Up
         </Link>
       </Text>
     </>

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import aitLogo from '@images/ait-logo.png';
 import GoogleAuthButton from '../GoogleAuthButton/GoogleAuthButton';
@@ -8,12 +9,14 @@ import AuthTextInput, {
   type AuthTextInputHandle,
 } from '../AuthTextInput/AuthTextInput';
 import { createUserWithEmailAndPassword } from '@/lib/firebase/auth';
-
-type SignupError = 'email-already-in-use' | 'email-already-exists';
+import type { SignupError } from '@ait-types/types';
+import AppleAuthButton from '../AppleAuthButton/AppleAuthButton';
 
 type SignupOverlayProps = {
   toggleMode: () => void;
 };
+
+const AnimatedSafeAreaView = Animated.createAnimatedComponent(SafeAreaView);
 
 export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
   const [isPending, setIsPending] = useState(false);
@@ -46,7 +49,11 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
     setIsPending(true);
 
     try {
-      await createUserWithEmailAndPassword(nameValue, emailValue, passwordValue);
+      await createUserWithEmailAndPassword(
+        nameValue,
+        emailValue,
+        passwordValue,
+      );
     } catch (error: any) {
       setIsPending(false);
 
@@ -65,8 +72,17 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
   };
 
   return (
-    <SafeAreaView className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 items-center">
-      {isPending ? <ActivityIndicator size="small" className='z-50 absolute inset-0 bg-white opacity-80' /> : null}
+    <AnimatedSafeAreaView
+      entering={FadeIn.duration(300)}
+      exiting={FadeOut.duration(300)}
+      className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 items-center"
+    >
+      {isPending ? (
+        <ActivityIndicator
+          size="small"
+          className="absolute inset-0 z-50 bg-white opacity-80"
+        />
+      ) : null}
       <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-screen w-full bg-white opacity-85" />
       <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-8 py-12">
         <View className="flex flex-row items-center gap-2">
@@ -83,9 +99,10 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
             Improve your mental health just in 7 days for free
           </Text>
         </View>
-        <View className="flex w-full flex-col items-center gap-4">
+        <View className="flex w-[80%] flex-col items-center gap-4">
+          <AppleAuthButton />
           <GoogleAuthButton whiteText />
-          <View className="w-[70%] flex-row items-center">
+          <View className="w-full flex-row items-center">
             <View className="h-[1px] flex-1 bg-black opacity-25" />
             <View>
               <Text className="mx-2 text-center font-poppins text-base text-black">
@@ -94,7 +111,7 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
             </View>
             <View className="h-[1px] flex-1 bg-black opacity-25" />
           </View>
-          <View className="flex w-[70%] flex-col gap-2">
+          <View className="flex w-[90%] flex-col gap-2">
             <AuthTextInput
               ref={nameRef}
               type="name"
@@ -114,7 +131,7 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
               placeholderTextColor="#706E81"
               keyboardType="email-address"
               autoComplete="email"
-              autoCapitalize='none'
+              autoCapitalize="none"
               spellCheck={false}
               required
             />
@@ -130,7 +147,10 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
               required
             />
           </View>
-          <Pressable className="h-14 w-[70%] rounded-lg bg-primary px-20 py-4" onPress={handleSignupPress}>
+          <Pressable
+            className="h-14 w-[90%] rounded-lg bg-primary px-20 py-4"
+            onPress={handleSignupPress}
+          >
             <Text className="text-center font-poppins-medium text-base text-white">
               Sign Up for Free
             </Text>
@@ -140,11 +160,13 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
               Already have an account?
             </Text>
             <Pressable className="flex items-center" onPress={handleLoginPress}>
-              <Text className="font-poppins text-base text-blue-700">Log in</Text>
+              <Text className="font-poppins text-base text-blue-700">
+                Log in
+              </Text>
             </Pressable>
           </View>
         </View>
       </View>
-    </SafeAreaView>
+    </AnimatedSafeAreaView>
   );
 }

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Image, Pressable, Text, TextInput, View } from 'react-native';
 
 import { Link } from 'expo-router';
@@ -7,19 +7,54 @@ import { fetch as expoFetch } from 'expo/fetch';
 import aitLogoWhite from '@images/ait-logo-white.png';
 import GoogleAuthButton from '@components/GoogleAuthButton/GoogleAuthButton';
 import { createUserWithEmailAndPassword } from '@/lib/firebase/auth';
+import AuthTextInput, {
+  type AuthTextInputHandle,
+} from '@/components/AuthTextInput/AuthTextInput';
+import type { SignupError } from '@ait-types/types';
+import AppleAuthButton from '@components/AppleAuthButton/AppleAuthButton';
 
 export default function Signup() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const nameRef = useRef<AuthTextInputHandle>(null);
+  const emailRef = useRef<AuthTextInputHandle>(null);
+  const passwordRef = useRef<AuthTextInputHandle>(null);
 
   const handleSignupPress = async () => {
-    const idToken = await createUserWithEmailAndPassword(name, email, password);
-    expoFetch(`${process.env.EXPO_PUBLIC_API_URL}/login`, {
-      headers: {
-        Authorization: `Bearer ${idToken}`,
-      },
-    });
+    const nameValue = nameRef.current?.getValue() || '';
+    const emailValue = emailRef.current?.getValue() || '';
+    const passwordValue = passwordRef.current?.getValue() || '';
+
+    const isNameValid = nameRef.current?.checkValidity();
+    const isEmailValid = emailRef.current?.checkValidity();
+    const isPasswordValid = passwordRef.current?.checkValidity();
+
+    if (!isNameValid || !isEmailValid || !isPasswordValid) {
+      return;
+    }
+
+    try {
+      const idToken = await createUserWithEmailAndPassword(
+        nameValue,
+        emailValue,
+        passwordValue,
+      );
+      expoFetch(`${process.env.EXPO_PUBLIC_API_URL}/login`, {
+        headers: {
+          Authorization: `Bearer ${idToken}`,
+        },
+      });
+    } catch (error: any) {
+      const errorValue = `${error.message}`
+        .split('auth/')[1]
+        .split(']')[0] as SignupError;
+
+      if (
+        errorValue === 'email-already-in-use' ||
+        errorValue === 'email-already-exists'
+      ) {
+        emailRef.current?.setHasError(true);
+        emailRef.current?.setErrorText('This email is already in use');
+      }
+    }
   };
 
   return (
@@ -36,6 +71,7 @@ export default function Signup() {
             </Text>
           </View>
         </View>
+        <AppleAuthButton whiteMode />
         <GoogleAuthButton />
       </View>
       <View className="flex-row items-center">
@@ -49,43 +85,50 @@ export default function Signup() {
       </View>
       <View className="w-full flex-col gap-2">
         <View>
-          <View className="absolute bottom-0 left-0 right-0 top-0 rounded-xl bg-white opacity-15" />
-          <TextInput
-            className="rounded-xl border-[1px] border-white p-6 font-poppins text-base text-white"
+          <AuthTextInput
             placeholder="Preferrred Name"
             placeholderTextColor="#fff"
             selectionColor="white"
             autoComplete="name"
-            autoCapitalize='words'
-            value={name}
-            onChangeText={setName}
+            ref={nameRef}
+            type="name"
+            name="Preferred Name"
+            spellCheck={false}
+            autoCapitalize="words"
+            required
+            lightMode
           />
         </View>
         <View>
-          <View className="absolute bottom-0 left-0 right-0 top-0 rounded-xl bg-white opacity-15" />
-          <TextInput
-            className="rounded-xl border-[1px] border-white p-6 font-poppins text-base text-white"
+          <AuthTextInput
             placeholder="Your Email Address"
             placeholderTextColor="#fff"
             selectionColor="white"
             autoComplete="email"
-            autoCapitalize='none'
-            value={email}
-            onChangeText={setEmail}
+            autoCapitalize="none"
+            ref={emailRef}
+            type="email"
+            name="Email address"
+            keyboardType="email-address"
+            spellCheck={false}
+            required
+            lightMode
           />
         </View>
         <View>
-          <View className="absolute bottom-0 left-0 right-0 top-0 rounded-xl bg-white opacity-15" />
-          <TextInput
-            className="rounded-xl border-[1px] border-white p-6 font-poppins text-base text-white"
+          <AuthTextInput
             placeholder="Password"
             secureTextEntry
             placeholderTextColor="#fff"
             selectionColor="white"
             autoComplete="password"
-            autoCapitalize='none'
-            value={password}
-            onChangeText={setPassword}
+            autoCapitalize="none"
+            ref={passwordRef}
+            type="password"
+            name="Password"
+            spellCheck={false}
+            required
+            lightMode
           />
         </View>
       </View>

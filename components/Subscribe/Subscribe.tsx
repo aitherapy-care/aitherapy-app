@@ -1,9 +1,7 @@
-import { Dispatch, SetStateAction, useEffect } from 'react';
+import { Dispatch, SetStateAction } from 'react';
 import { Dimensions, Image, Pressable, Text, View } from 'react-native';
 
-import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
-import { faClose } from '@fortawesome/free-solid-svg-icons';
-
+import { X } from "lucide-react-native";
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Carousel from 'react-native-reanimated-carousel';
 
@@ -44,14 +42,16 @@ export default function Subscribe({
   subscriptionRequired,
 }: SubscribeProps) {
   return (
-    <SafeAreaView className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 items-center">
+    <SafeAreaView className="animate-fadeIn absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 items-center">
       <Pressable
         className="absolute right-6 top-24 z-50 text-gray-500"
         onPress={() => setShowSubscribe(false)}
       >
-        <FontAwesomeIcon icon={faClose} size={24} />
+        <X size={24} />
       </Pressable>
+      {/* Background View */}
       <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-screen w-full bg-white opacity-100" />
+      {/* Content Container */}
       <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-10 py-12">
         <View className="flex flex-row items-center gap-2">
           <Image source={aitLogo} className="h-[24px] w-[30px]" />
@@ -87,7 +87,7 @@ export default function Subscribe({
             >
               <View className="flex flex-row">{stars}</View>
               <Text className="px-6 text-center font-poppins-medium text-[10px] leading-7">
-                &quot;{reviewer.quote}&quot;
+                "{reviewer.quote}"
               </Text>
               <View className="flex items-center justify-self-end">
                 <Image

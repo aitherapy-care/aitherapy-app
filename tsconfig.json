@@ -12,7 +12,8 @@
       "@components/*": ["components/*"],
       "@images/*": ["assets/images/*"],
       "@hooks/*": ["hooks/*"],
-      "@config": ["lib/config.ts"]
+      "@config": ["lib/config.ts"],
+      "@ait-types/*": ["types/*"],
     }
   },
   "include": [
@@ -21,8 +22,10 @@
     "images.d.ts",
     "nativewind-env.d.ts",
     ".expo/types/**/*.ts",
-    "expo-env.d.ts"
-, "android-manifest-plugin.js"  ],
+    "expo-env.d.ts",
+    "types/types.ts",
+    "android-manifest-plugin.js"
+  ],
   "exclude": [
     "node_modules",
     "babel.config.js",

@@ -20,12 +20,10 @@ export default function TypingIndicator({
   containerStyle = {},
   dotStyle = {},
 }) {
-  // Shared animated values for each dot
   const dot1Offset = useSharedValue(0);
   const dot2Offset = useSharedValue(0);
   const dot3Offset = useSharedValue(0);
 
-  // Create a jump animation sequence for a dot
   const createJumpAnimation = (animatedValue: SharedValue<number>) => {
     animatedValue.value = withRepeat(
       withSequence(
@@ -33,37 +31,31 @@ export default function TypingIndicator({
           duration: animationDuration / 4,
           easing: Easing.bezier(0.33, 0.66, 0.66, 1),
         }),
-        // Jump up
         withTiming(-jumpHeight, {
           duration: animationDuration / 3,
           easing: Easing.bezier(0.33, 0, 0.66, 0.33),
         }),
         withTiming(0, {
-          duration: 5 * animationDuration / 12,
+          duration: (5 * animationDuration) / 12,
           easing: Easing.bezier(0.33, 0.66, 0.66, 1),
         }),
       ),
-      -1, // Infinite repetition
-      false, // Don't reverse animation
+      -1,
+      false,
     );
   };
 
-  // Start animations with staggered timing
   useEffect(() => {
     createJumpAnimation(dot1Offset);
 
-    // Delay the second dot animation
     setTimeout(() => {
       createJumpAnimation(dot2Offset);
     }, delayBetweenDots);
 
-    // Delay the third dot animation
     setTimeout(() => {
       createJumpAnimation(dot3Offset);
     }, delayBetweenDots * 2);
 
-    // Cleanup not strictly needed for infinite animations
-    // but good practice for component unmounting
     return () => {
       dot1Offset.value = 0;
       dot2Offset.value = 0;
@@ -71,7 +63,6 @@ export default function TypingIndicator({
     };
   }, []);
 
-  // Create animated styles for each dot
   const dot1Style = useAnimatedStyle(() => {
     return {
       transform: [{ translateY: dot1Offset.value }],
@@ -91,7 +82,7 @@ export default function TypingIndicator({
   });
 
   return (
-    <View className='mx-6' style={[styles.container, containerStyle]}>
+    <View className="mx-6" style={[styles.container, containerStyle]}>
       <Animated.View
         style={[
           styles.dot,

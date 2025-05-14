@@ -46,6 +46,7 @@ export default {
       bundleIdentifier: getUniqueIdentifier('ios'),
       googleServicesFile:
         process.env.GOOGLE_SERVICE_INFO ?? './GoogleService-Info.plist',
+      usesAppleSignIn: true,
     },
     android: {
       adaptiveIcon: {

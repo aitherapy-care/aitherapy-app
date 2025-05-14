@@ -29,13 +29,15 @@ type ChatProps =
       userName: string;
       userHistory: string | null;
       isPlayground?: never;
+      isSignupRequired?: never;
     }
-  | { isPlayground: boolean; userName?: never; userHistory?: never };
+  | { isPlayground: boolean; isSignupRequired: boolean; userName?: never; userHistory?: never };
 
 export default function Chat({
   userName,
   userHistory,
   isPlayground,
+  isSignupRequired,
 }: ChatProps) {
   const messagesRef = useRef<ScrollView>(null);
   const isUserScrollingRef = useRef(false); // used to prevent automatical scrolling when the user is scrolling
@@ -172,7 +174,7 @@ export default function Chat({
     setTimeout(() => scrollToBottom(true), 100);
   };
 
-  const isSendButtonDisabled = isLoading || !input.trim().length;
+  const isSendButtonDisabled = isLoading || !input.trim().length || isSignupRequired;
 
   return (
     <ImageBackground
@@ -219,6 +221,7 @@ export default function Chat({
             multiline
             autoFocus
             textAlignVertical="top"
+            editable={!isSendButtonDisabled}
             value={input}
             onChange={e => {
               setInput(e.nativeEvent.text);

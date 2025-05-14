@@ -4,9 +4,13 @@ import {
   ImageBackground,
   KeyboardAvoidingView,
   Platform,
+  Pressable,
+  Text,
 } from 'react-native';
+import { Link } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, Slot } from 'expo-router';
+import { ChevronLeft } from 'lucide-react-native';
 
 import bgImage from '@assets/images/auth-bg.png';
 
@@ -39,6 +43,13 @@ export default function AuthLayout() {
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           keyboardVerticalOffset={128}
         >
+          <Link href="/" asChild>
+            <Pressable className="flex flex-row items-center justify-center absolute top-10 left-6">
+              <ChevronLeft color="white" size={16} />
+              <Text className="font-poppins text-white">Back</Text>
+            </Pressable>
+          </Link>
+
           <Slot />
         </KeyboardAvoidingView>
       </ImageBackground>
