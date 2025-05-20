@@ -80,10 +80,10 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
       {isPending ? (
         <ActivityIndicator
           size="small"
-          className="absolute inset-0 z-50 bg-white opacity-80"
+          className="absolute inset-0 z-50 bg-white opacity-80 text-primary"
         />
       ) : null}
-      <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-screen w-full bg-white opacity-85" />
+      <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-screen w-full bg-white opacity-90" />
       <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-8 py-12">
         <View className="flex flex-row items-center gap-2">
           <Image source={aitLogo} className="h-[24px] w-[30px]" />
@@ -123,6 +123,9 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
               autoCapitalize="words"
               spellCheck={false}
               autoCorrect={false}
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => emailRef.current?.focus()}
               required
             />
             <AuthTextInput
@@ -137,6 +140,9 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
               autoCapitalize="none"
               spellCheck={false}
               autoCorrect={false}
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => passwordRef.current?.focus()}
               required
             />
             <AuthTextInput
@@ -151,6 +157,8 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
               secureTextEntry
               spellCheck={false}
               autoCorrect={false}
+              returnKeyType="done"
+              onSubmitEditing={handleSignupPress}
               required
             />
           </View>

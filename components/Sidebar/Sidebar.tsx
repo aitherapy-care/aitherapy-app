@@ -35,13 +35,12 @@ export default function Sidebar({
 
   const { clearPlaygroundMessages } = useUserStore();
 
-  const handleManageSubscriptionPress = async () => {
-    console.log('here');
-    
-  };
+  const handleManageSubscriptionPress = async () => {};
 
   const handleLogoutPress = async () => {
-    await Purchases.logOut();
+    if (!Purchases.isAnonymous()) {
+      await Purchases.logOut();
+    }
     clearPlaygroundMessages();
     auth().signOut();
   };
@@ -60,10 +59,10 @@ export default function Sidebar({
       deviceWidth={Dimensions.get('screen').width}
       statusBarTranslucent
     >
-      <SafeAreaView className={`absolute right-0 top-0 m-0 flex flex-col items-start justify-start h-screen w-[70vw] bg-white`}>
-        <View
-          className={`flex-1 w-full flex-col gap-4 bg-transparent`}
-        >
+      <SafeAreaView
+        className={`absolute right-0 top-0 m-0 flex h-screen w-[70vw] flex-col items-start justify-start bg-white`}
+      >
+        <View className={`w-full flex-1 flex-col gap-4 bg-transparent`}>
           <Image source={aitLogo} className="h-[41px] w-[51px] self-center" />
           <Text className="self-center font-poppins-medium text-base text-black">
             {currentUser?.email}

@@ -12,6 +12,7 @@ import AuthTextInput, {
 } from '@/components/AuthTextInput/AuthTextInput';
 import type { SignupError } from '@ait-types/types';
 import AppleAuthButton from '@components/AppleAuthButton/AppleAuthButton';
+import { ChevronLeft } from 'lucide-react-native';
 
 export default function Signup() {
   const nameRef = useRef<AuthTextInputHandle>(null);
@@ -59,6 +60,12 @@ export default function Signup() {
 
   return (
     <>
+      <Link href="/" asChild>
+        <Pressable className="absolute left-4 top-10 flex flex-row items-center justify-center">
+          <ChevronLeft color="white" size={16} />
+          <Text className="font-poppins text-white">Back</Text>
+        </Pressable>
+      </Link>
       <View className="ml-4 flex w-[80%] flex-col gap-5 self-center">
         <View className="flex flex-row items-center justify-start gap-5">
           <Image source={aitLogoWhite} className="h-10 w-[45px]" />
@@ -96,6 +103,9 @@ export default function Signup() {
             spellCheck={false}
             autoCapitalize="words"
             required
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => emailRef.current?.focus()}
             lightMode
           />
         </View>
@@ -113,6 +123,9 @@ export default function Signup() {
             textContentType="emailAddress"
             spellCheck={false}
             required
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => passwordRef.current?.focus()}
             lightMode
           />
         </View>
@@ -131,6 +144,8 @@ export default function Signup() {
             passwordRules="minLength: 8;"
             spellCheck={false}
             required
+            returnKeyType="done"
+            onSubmitEditing={handleSignupPress}
             lightMode
           />
         </View>

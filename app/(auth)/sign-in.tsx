@@ -1,9 +1,9 @@
-import { useRef } from 'react';
-import { Image, Pressable, Text, TextInput, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Image, Pressable, Text, View } from 'react-native';
 
 import aitLogoWhite from '@assets/images/ait-logo-white.png';
 import GoogleAuthButton from '@/components/GoogleAuthButton/GoogleAuthButton';
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 import { fetch as expoFetch } from 'expo/fetch';
 import { signInUserWithEmailAndPassword } from '@/lib/firebase/auth';
 import AuthTextInput, {
@@ -11,10 +11,14 @@ import AuthTextInput, {
 } from '@components/AuthTextInput/AuthTextInput';
 import type { LoginError } from '@ait-types/types';
 import AppleAuthButton from '@/components/AppleAuthButton/AppleAuthButton';
+import { ChevronLeft } from 'lucide-react-native';
 
 export default function Signin() {
+  const [triedEmail, setTriedEmail] = useState('');
   const emailRef = useRef<AuthTextInputHandle>(null);
   const passwordRef = useRef<AuthTextInputHandle>(null);
+
+  const router = useRouter();
 
   const handleSigninPress = async () => {
     const emailValue = emailRef.current?.getValue() || '';
@@ -38,7 +42,6 @@ export default function Signin() {
         },
       });
     } catch (error: any) {
-      console.log('error :>> ', error.message);
       const errorValue = `${error.message}`
         .split(' ')[0]
         .split('auth/')[1]
@@ -47,6 +50,7 @@ export default function Signin() {
       if (errorValue === 'wrong-password') {
         passwordRef.current?.setHasError(true);
         passwordRef.current?.setErrorText('Username or password is incorrect');
+        setTriedEmail(emailRef.current?.getValue() || '');
       } else if (errorValue === 'user-not-found') {
         emailRef.current?.setHasError(true);
         emailRef.current?.setErrorText('No user found with this email address');
@@ -56,6 +60,12 @@ export default function Signin() {
 
   return (
     <>
+      <Link href="/" asChild>
+        <Pressable className="absolute left-4 top-10 flex flex-row items-center justify-center">
+          <ChevronLeft color="white" size={16} />
+          <Text className="font-poppins text-white">Back</Text>
+        </Pressable>
+      </Link>
       <View className="ml-4 flex w-[80%] flex-col gap-5 self-center">
         <View className="flex flex-row items-center justify-start gap-5">
           <Image source={aitLogoWhite} className="h-10 w-[45px]" />
@@ -94,6 +104,9 @@ export default function Signin() {
             selectionColor="white"
             autoComplete="email"
             autoCapitalize="none"
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => passwordRef.current?.focus()}
             required
           />
         </View>
@@ -110,6 +123,8 @@ export default function Signin() {
             textContentType="password"
             autoCapitalize="none"
             secureTextEntry
+            returnKeyType="done"
+            onSubmitEditing={handleSigninPress}
             required
           />
         </View>
@@ -123,7 +138,11 @@ export default function Signin() {
         </Text>
       </Pressable>
       <Link
-        href="/(auth)/reset-password"
+        href={
+          triedEmail.length
+            ? `/(auth)/reset-password?email=${triedEmail}`
+            : '/(auth)/reset-password'
+        }
         className="mt-2 self-center font-poppins text-sm text-white underline"
       >
         Forgot password?

@@ -78,7 +78,7 @@ export default function PlanSelect() {
 
   if (isInitializing) {
     return (
-      <ActivityIndicator className="flex flex-1 items-center" size={'large'} />
+      <ActivityIndicator className="flex flex-1 items-center text-primary" size={'large'} />
     );
   }
 

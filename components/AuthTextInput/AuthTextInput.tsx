@@ -28,6 +28,8 @@ export type AuthTextInputHandle = {
   setHasError: (value: boolean) => void;
   setErrorText: (value: string) => void;
   clean: () => void;
+  focus: () => void;
+  blur: () => void;
 };
 
 const emailPattern = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/;
@@ -52,7 +54,7 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
     const [errorText, setErrorText] = useState('');
     const [touched, setTouched] = useState(false);
 
-    const inputRef = useRef(null);
+    const inputRef = useRef<TextInput>(null);
 
     useImperativeHandle(ref, () => ({
       checkValidity: () => {
@@ -68,6 +70,12 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
         setErrorText('');
         setHasError(false);
         setTouched(false);
+      },
+      focus: () => {
+        inputRef.current?.focus();
+      },
+      blur: () => {
+        inputRef.current?.blur();
       },
     }));
 

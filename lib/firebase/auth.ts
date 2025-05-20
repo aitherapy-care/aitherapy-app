@@ -18,8 +18,6 @@ export async function createUserWithEmailAndPassword(
       password,
     );
 
-    console.log('user :>> ', user);
-
     if (!user) return;
 
     await firestore()
@@ -68,4 +66,31 @@ export async function signInUserWithEmailAndPassword(
   } catch (error) {
     throw error;
   }
+}
+
+export async function sendPasswordResetEmailTo(email: string) {
+  try {
+    await auth().sendPasswordResetEmail(email);
+  } catch (error) {
+    console.error('Error sending password reset email', error);
+  }
+}
+
+export async function verifyResetPassword(actionCode: string) {
+  return auth().verifyPasswordResetCode(actionCode);
+}
+
+export async function confirmResetPassword(
+  actionCode: string,
+  newPassword: string,
+) {
+  try {
+    await auth().confirmPasswordReset(actionCode, newPassword);
+  } catch (error) {
+    console.error(`New password couldn't be set`, error);
+  }
+}
+
+export async function fetchSignInMethods(email: string) {
+  return auth().fetchSignInMethodsForEmail(email);
 }

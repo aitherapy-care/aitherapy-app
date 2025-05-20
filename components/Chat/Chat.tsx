@@ -93,7 +93,10 @@ export default function Chat({
       },
     });
 
+  console.log('messages :>> ', messages);
+
   useEffect(() => {
+    console.log('username :>> ', userName);
     handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });
     console.log('submitted');
   }, [userName]);

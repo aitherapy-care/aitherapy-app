@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
@@ -25,6 +25,8 @@ SplashScreen.setOptions({ fade: true, duration: 500 });
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  const [isInitializing, setIsInitializing] = useState(true);
+
   const [fontsLoaded, error] = useFonts({
     'Poppins-Bold': require('../assets/fonts/Poppins-Bold.ttf'),
     'Poppins-Medium': require('../assets/fonts/Poppins-Medium.ttf'),
@@ -35,17 +37,20 @@ export default function RootLayout() {
   useEffect(() => {
     if (error) throw error;
 
-    if (fontsLoaded) {
+    if (fontsLoaded && !isInitializing) {
       SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, error]);
+  }, [fontsLoaded, error, isInitializing]);
 
   if (!fontsLoaded && !error) return null;
 
   return (
     <>
       <GestureHandlerRootView>
-        <AuthProvider>
+        <AuthProvider
+          isInitializing={isInitializing}
+          setIsInitializing={setIsInitializing}
+        >
           <SafeAreaProvider>
             <StatusBar style="dark" backgroundColor="#fff" />
             <Stack>
