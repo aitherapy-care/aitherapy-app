@@ -1,7 +1,9 @@
+import type { AppJSONConfig } from "expo/config";
+
 const IS_DEV = process.env.APP_VARIANT === 'development';
 const IS_PREVIEW = process.env.APP_VARIANT === 'preview';
 
-const getUniqueIdentifier = platform => {
+const getUniqueIdentifier = (platform?: string) => {
   if (IS_DEV) {
     if (platform === 'ios') return 'com.aitherapy.aitherapy-ios';
 
@@ -31,7 +33,7 @@ const getAppName = () => {
   return 'aitherapy';
 };
 
-export default {
+const config: AppJSONConfig = {
   expo: {
     name: getAppName(),
     slug: 'aitherapy',
@@ -47,6 +49,8 @@ export default {
       googleServicesFile:
         process.env.GOOGLE_SERVICE_INFO ?? './GoogleService-Info.plist',
       usesAppleSignIn: true,
+      associatedDomains: ["applinks:aitherapy.care", "applinks:staging.aitherapy.care"],
+      appleTeamId: "67Z5MZN84H"
     },
     android: {
       adaptiveIcon: {
@@ -55,6 +59,19 @@ export default {
       },
       googleServicesFile:
         process.env.GOOGLE_SERVICES_JSON ?? './google-services.json',
+        intentFilters: [
+          {
+            action: 'VIEW',
+            autoVerify: true,
+            data: [
+              {
+                scheme: 'https',
+                host: "*.aitherapy.care",
+              }
+            ],
+            category: ["BROWSABLE", "DEFAULT"]
+          }
+        ],
       package: getUniqueIdentifier(),
       permissions: ['com.android.vending.BILLING'],
     },
@@ -100,3 +117,6 @@ export default {
     owner: 'aitherapy',
   },
 };
+
+
+export default config;
