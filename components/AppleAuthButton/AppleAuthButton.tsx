@@ -2,11 +2,13 @@ import auth, {
   getAuth,
   signInWithCredential,
 } from '@react-native-firebase/auth';
+import { fetch as expoFetch } from 'expo/fetch';
 import {
   appleAuth,
   AppleButton,
 } from '@invertase/react-native-apple-authentication';
 import { View } from 'react-native';
+import { storeCookies } from '@utils';
 
 type AppleAuthButtonProps = {
   whiteMode?: boolean;
@@ -21,6 +23,8 @@ export default function AppleAuthButton({
       requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
     });
 
+    console.log('appleAuthRequestResponse :>> ', appleAuthRequestResponse);
+
     if (!appleAuthRequestResponse.identityToken) {
       throw new Error('Apple Sign-In failed - no identify token returned');
     }
@@ -30,6 +34,17 @@ export default function AppleAuthButton({
       identityToken,
       nonce,
     );
+
+    const response = await expoFetch(
+      `${process.env.EXPO_PUBLIC_API_URL}/login`,
+      {
+        headers: {
+          Authorization: `Bearer ${identityToken}`,
+        },
+      },
+    );
+
+    storeCookies(response);
 
     return signInWithCredential(getAuth(), appleCredential);
   };

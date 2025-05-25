@@ -16,7 +16,8 @@
       "@ait-types/*": ["types/*"],
       "@context/*": ["context/*"],
       "@store/*": ["store/*"],
-      "@lib/*": ["lib/*"]
+      "@lib/*": ["lib/*"],
+      "@utils": ["lib/utils.ts"]
     }
   },
   "include": [

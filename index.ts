@@ -16,6 +16,7 @@ if (Platform.OS !== 'web') {
     const { fetch, Headers, Request, Response } = await import(
       'react-native-fetch-api'
     );
+
     polyfillGlobal('TextDecoder', () => TextEncoder);
     polyfillGlobal('ReadableStream', () => ReadableStream);
     polyfillGlobal('TransformStream', () => TransformStream);

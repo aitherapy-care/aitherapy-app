@@ -50,7 +50,8 @@ const config: AppJSONConfig = {
         process.env.GOOGLE_SERVICE_INFO ?? './GoogleService-Info.plist',
       usesAppleSignIn: true,
       associatedDomains: ["applinks:aitherapy.care", "applinks:staging.aitherapy.care"],
-      appleTeamId: "67Z5MZN84H"
+      appleTeamId: "67Z5MZN84H",
+
     },
     android: {
       adaptiveIcon: {
@@ -82,6 +83,7 @@ const config: AppJSONConfig = {
     },
     plugins: [
       'expo-router',
+      'expo-notifications',
       [
         'expo-splash-screen',
         {

@@ -24,7 +24,10 @@ export default function Index() {
     setShowSubscribe,
     chatHistory,
     nameInDb,
+    isInitializing,
   } = useContext(AuthContext);
+
+  console.log('isInitializing :>> ', isInitializing);
 
   const [mode, setMode] = useState<Mode>('signup');
 
@@ -39,7 +42,10 @@ export default function Index() {
     Purchases.setEmail(user.email);
 
     if (Platform.OS === 'ios') {
-      console.log('process.env.EXPO_PUBLIC_REVENUECAT_APPLE_PUBLIC_API_KEY :>> ', process.env.EXPO_PUBLIC_REVENUECAT_APPLE_PUBLIC_API_KEY);
+      console.log(
+        'process.env.EXPO_PUBLIC_REVENUECAT_APPLE_PUBLIC_API_KEY :>> ',
+        process.env.EXPO_PUBLIC_REVENUECAT_APPLE_PUBLIC_API_KEY,
+      );
       Purchases.configure({
         apiKey: process.env.EXPO_PUBLIC_REVENUECAT_APPLE_PUBLIC_API_KEY!,
       });
@@ -51,7 +57,8 @@ export default function Index() {
   }, [user]);
 
   useEffect(() => {
-    if (!user || isUserSubscribed || todaysMessages < 5) return;
+    if (!user || isUserSubscribed || todaysMessages < FREE_MESSAGE_COUNT)
+      return;
 
     setShowSubscribe(true);
     setSubscriptionRequired(true);
@@ -65,8 +72,6 @@ export default function Index() {
 
     setMode('login');
   };
-
-  console.log('index render');
 
   const showSignupOverlay =
     !user && aitPlaygroundMessages.length >= PLAYGROUND_MESSAGE_COUNT;
@@ -91,6 +96,7 @@ export default function Index() {
           <Chat
             userName={(nameInDb || user?.displayName) as string}
             userHistory={chatHistory}
+            uid={user.uid}
           />
         ) : (
           <Chat isSignupRequired={showSignupOverlay} isPlayground />

@@ -33,7 +33,9 @@ export default function Sidebar({
 
   const currentUser = auth().currentUser;
 
-  const { clearPlaygroundMessages } = useUserStore();
+  const { clearTodaysMessages, todaysMessages } = useUserStore();
+
+  console.log('todaysMessages :>> ', todaysMessages);
 
   const handleManageSubscriptionPress = async () => {};
 
@@ -41,7 +43,7 @@ export default function Sidebar({
     if (!Purchases.isAnonymous()) {
       await Purchases.logOut();
     }
-    clearPlaygroundMessages();
+    clearTodaysMessages();
     auth().signOut();
   };
 

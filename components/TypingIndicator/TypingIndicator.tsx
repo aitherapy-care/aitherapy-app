@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -10,16 +10,12 @@ import Animated, {
   SharedValue,
 } from 'react-native-reanimated';
 
-export default function TypingIndicator({
-  dotSize = 6,
-  dotColor = '#3664FD',
-  dotGap = 4,
-  jumpHeight = 6,
-  animationDuration = 1050,
-  delayBetweenDots = 100,
-  containerStyle = {},
-  dotStyle = {},
-}) {
+import { TypingIndicatorConfig } from './config';
+
+const { animationDuration, delayBetweenDots, jumpHeight } =
+  TypingIndicatorConfig;
+
+export default function TypingIndicator() {
   const dot1Offset = useSharedValue(0);
   const dot2Offset = useSharedValue(0);
   const dot3Offset = useSharedValue(0);
@@ -82,57 +78,19 @@ export default function TypingIndicator({
   });
 
   return (
-    <View className="mx-6" style={[styles.container, containerStyle]}>
+    <View className="mx-6 flex flex-row items-center justify-center self-start rounded-2xl bg-[#F1F5F9] px-3 py-2">
       <Animated.View
-        style={[
-          styles.dot,
-          {
-            width: dotSize,
-            height: dotSize,
-            backgroundColor: dotColor,
-            marginRight: dotGap,
-          },
-          dotStyle,
-          dot1Style,
-        ]}
+        className="mr-1 h-1.5 w-1.5 rounded-full bg-primary"
+        style={dot1Style}
       />
       <Animated.View
-        style={[
-          styles.dot,
-          {
-            width: dotSize,
-            height: dotSize,
-            backgroundColor: dotColor,
-            marginRight: dotGap,
-          },
-          dotStyle,
-          dot2Style,
-        ]}
+        className="mr-1 h-1.5 w-1.5 rounded-full bg-primary"
+        style={dot2Style}
       />
       <Animated.View
-        style={[
-          styles.dot,
-          { width: dotSize, height: dotSize, backgroundColor: dotColor },
-          dotStyle,
-          dot3Style,
-        ]}
+        className="h-1.5 w-1.5 rounded-full bg-primary"
+        style={dot3Style}
       />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignSelf: 'flex-start',
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    backgroundColor: '#f1f5f9',
-    borderRadius: 16,
-  },
-  dot: {
-    borderRadius: 50,
-  },
-});

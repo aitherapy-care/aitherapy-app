@@ -19,6 +19,7 @@ import firestore from '@react-native-firebase/firestore';
 
 import Purchases, { PurchasesError } from 'react-native-purchases';
 import Toast from 'react-native-toast-message';
+import { storeCookies } from '@utils';
 
 type AuthContextProps = {
   isInitializing: boolean;
@@ -91,6 +92,17 @@ export default function AuthProvider({
 
     const idToken = await user.getIdToken();
 
+    const response = await expoFetch(
+      `${process.env.EXPO_PUBLIC_API_URL}/login`,
+      {
+        headers: {
+          Authorization: `Bearer ${idToken}`,
+        },
+      },
+    );
+
+    storeCookies(response);
+
     const ref = await firestore().collection('users').doc(user.uid).get();
     const name = ref.data()?.name;
     setNameInDb(name);
@@ -100,6 +112,7 @@ export default function AuthProvider({
       { headers: { Authorization: `Bearer ${idToken}` } },
     );
     const historyData = await historyResponse.json();
+    console.log('historyData :>> ', historyData);
     setChatHistory(historyData?.userHistory);
 
     const usageResponse = await expoFetch(
@@ -115,6 +128,8 @@ export default function AuthProvider({
     FirebaseAuthTypes.AuthListenerCallback
   > = async user => {
     setUser(user);
+
+    console.log('user before get details :>> ', user);
 
     await getUserDetails(user);
 

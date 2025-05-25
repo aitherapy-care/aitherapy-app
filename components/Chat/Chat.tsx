@@ -13,32 +13,55 @@ import {
   View,
 } from 'react-native';
 import { fetch as expoFetch } from 'expo/fetch';
+import * as Crypto from 'expo-crypto';
 import Message from '@components/Message/Message';
 import TypingIndicator from '@components/TypingIndicator/TypingIndicator';
 
 import bgImage from '@images/chat-bg.png';
 import chatSendIcon from '@images/chat-send-icon.png';
 import chatSendIconDisabled from '@images/chat-send-icon-disabled.png';
-import type { Message as MessageType } from 'ai/react/dist';
-import { useChat } from 'ai/react/dist';
+import { useChat, type Message as MessageType } from 'ai/react/dist';
 
 import { useUserStore } from '@/store/userStore';
+import { fetchWithCookies } from '@utils';
 
 type ChatProps =
   | {
       userName: string;
       userHistory: string | null;
+      uid: string;
       isPlayground?: never;
       isSignupRequired?: never;
     }
-  | { isPlayground: boolean; isSignupRequired: boolean; userName?: never; userHistory?: never };
+  | {
+      isPlayground: boolean;
+      isSignupRequired: boolean;
+      userName?: never;
+      userHistory?: never;
+      uid?: never;
+    };
+
+type CreateMessageProps = Pick<MessageType, 'role' | 'data' | 'content'>;
+
+export const createMessage = ({
+  role,
+  content,
+  data,
+}: CreateMessageProps): MessageType => ({
+  role,
+  content,
+  data,
+  id: Crypto.randomUUID(),
+});
 
 export default function Chat({
   userName,
   userHistory,
   isPlayground,
   isSignupRequired,
+  uid,
 }: ChatProps) {
+  console.log('userHistory :>> ', userHistory);
   const messagesRef = useRef<ScrollView>(null);
   const isUserScrollingRef = useRef(false); // used to prevent automatical scrolling when the user is scrolling
   const isUserTouchingRef = useRef(false); // used to prevent automatical scrolling when the user is touching and holding
@@ -50,6 +73,43 @@ export default function Chat({
     messagesRef.current.scrollToEnd({ animated });
   };
 
+  const handleSetNewHistory = async (message: MessageType) => {
+    if (!uid) return;
+
+    console.log('uid :>> ', uid);
+    console.log('new history');
+    console.log('message :>> ', message);
+
+    const setHistoryEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${uid}/set-history`;
+    await fetchWithCookies(setHistoryEndpoint, {
+      method: 'POST',
+      body: JSON.stringify({
+        message,
+      }),
+    });
+  };
+
+  const handleSetHistoryFromPlayground = async (messages: MessageType[]) => {
+    if (!uid) return;
+
+    const setHistoryEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${uid}/set-history`;
+    await fetchWithCookies(setHistoryEndpoint, {
+      method: 'POST',
+      body: JSON.stringify({
+        messages,
+      }),
+    });
+  };
+
+  const updateUserStats = async () => {
+    if (!uid) return;
+
+    const updateStatsEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${uid}/update-stats`;
+    await fetchWithCookies(updateStatsEndpoint, {
+      method: 'POST',
+    });
+  };
+
   const {
     aitPlaygroundMessages,
     userPlaygroundMessages,
@@ -57,6 +117,31 @@ export default function Chat({
     receiveAitPlaygroundMessage,
     receiveUserPlaygroundMessage,
   } = useUserStore();
+
+  const onFinish = (
+    message: MessageType,
+    options: { finishReason: string },
+  ) => {
+    if (!message.content.length || options.finishReason !== 'stop') return;
+
+    if (!isPlayground && message.role === 'assistant') {
+      receiveAitMessage();
+      updateUserStats();
+
+      return;
+    }
+
+    switch (message.role) {
+      case 'user':
+        receiveUserPlaygroundMessage(message.content);
+        break;
+      case 'assistant':
+        receiveAitPlaygroundMessage(message.content);
+        break;
+      default:
+        break;
+    }
+  };
 
   const body = isPlayground
     ? {
@@ -70,36 +155,21 @@ export default function Chat({
       fetch: expoFetch as unknown as typeof globalThis.fetch,
       api: process.env.EXPO_PUBLIC_CHAT_API_URL,
       body,
-      onFinish(message, options) {
-        if (!message.content.length || options.finishReason !== 'stop') return;
-
-        switch (message.role) {
-          case 'user':
-            if (isPlayground) {
-              receiveUserPlaygroundMessage(message.content);
-            }
-            break;
-          case 'assistant':
-            if (isPlayground) {
-              receiveAitPlaygroundMessage(message.content);
-            } else {
-              console.log('receive ait message');
-              receiveAitMessage();
-            }
-            break;
-          default:
-            break;
-        }
-      },
+      onFinish,
     });
 
-  console.log('messages :>> ', messages);
-
   useEffect(() => {
-    console.log('username :>> ', userName);
+    if (userPlaygroundMessages.length || aitPlaygroundMessages.length) {
+      scrollToBottom(false);
+      handleSetHistoryFromPlayground(
+        userPlaygroundMessages.map(message =>
+          createMessage({ role: 'user', content: message }),
+        ),
+      );
+    }
+
     handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });
-    console.log('submitted');
-  }, [userName]);
+  }, []);
 
   useEffect(() => {
     if (!isPlayground) return;
@@ -167,17 +237,19 @@ export default function Chat({
     }
   };
 
-  const handleMessageSubmit = (event: GestureResponderEvent) => {
+  const handleMessageSubmit = async (event: GestureResponderEvent) => {
     event.preventDefault();
 
     if (isSendButtonDisabled) return;
 
     handleSubmit(event);
+    handleSetNewHistory(createMessage({ content: input, role: 'user' }));
 
     setTimeout(() => scrollToBottom(true), 100);
   };
 
-  const isSendButtonDisabled = isLoading || !input.trim().length || isSignupRequired;
+  const isSendButtonDisabled =
+    isLoading || !input.trim().length || isSignupRequired;
 
   return (
     <ImageBackground
@@ -224,7 +296,7 @@ export default function Chat({
             multiline
             autoFocus
             textAlignVertical="top"
-            editable={!isSendButtonDisabled}
+            editable={!isLoading}
             value={input}
             onChange={e => {
               setInput(e.nativeEvent.text);

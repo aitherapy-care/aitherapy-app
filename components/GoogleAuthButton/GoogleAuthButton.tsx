@@ -1,5 +1,6 @@
 import { Alert, Pressable, Text } from 'react-native';
 import GoogleLogoSvg from '@assets/images/google-auth.svg';
+import { fetch as expoFetch } from 'expo/fetch';
 
 import {
   GoogleSignin,
@@ -9,6 +10,7 @@ import {
 } from '@react-native-google-signin/google-signin';
 
 import auth from '@react-native-firebase/auth';
+import { storeCookies } from '@utils';
 
 type GoogleAuthButtonProps = {
   whiteText?: boolean;
@@ -40,6 +42,17 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
       const googleCredential = auth.GoogleAuthProvider.credential(idToken);
 
+      const response = await expoFetch(
+        `${process.env.EXPO_PUBLIC_API_URL}/login`,
+        {
+          headers: {
+            Authorization: `Bearer ${idToken}`,
+          },
+        },
+      );
+
+      storeCookies(response);
+
       return auth().signInWithCredential(googleCredential);
     } catch (error) {
       if (isErrorWithCode(error)) {
@@ -62,7 +75,7 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
   return (
     <Pressable
-      className={`flex flex-row w-full h-10 items-center justify-center gap-2 rounded-full ${whiteText ? 'bg-primary active:opacity-90' : 'bg-white active:bg-slate-200'} px-8 py-2`}
+      className={`flex h-10 w-full flex-row items-center justify-center gap-2 rounded-full ${whiteText ? 'bg-primary active:opacity-90' : 'bg-white active:bg-slate-200'} px-8 py-2`}
       onPress={handlePress}
     >
       <GoogleLogoSvg width={14} height={14} />

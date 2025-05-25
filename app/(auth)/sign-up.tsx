@@ -13,6 +13,7 @@ import AuthTextInput, {
 import type { SignupError } from '@ait-types/types';
 import AppleAuthButton from '@components/AppleAuthButton/AppleAuthButton';
 import { ChevronLeft } from 'lucide-react-native';
+import { storeCookies } from '@utils';
 
 export default function Signup() {
   const nameRef = useRef<AuthTextInputHandle>(null);
@@ -38,11 +39,17 @@ export default function Signup() {
         emailValue,
         passwordValue,
       );
-      expoFetch(`${process.env.EXPO_PUBLIC_API_URL}/login`, {
-        headers: {
-          Authorization: `Bearer ${idToken}`,
+
+      const response = await expoFetch(
+        `${process.env.EXPO_PUBLIC_API_URL}/login`,
+        {
+          headers: {
+            Authorization: `Bearer ${idToken}`,
+          },
         },
-      });
+      );
+
+      storeCookies(response);
     } catch (error: any) {
       const errorValue = `${error.message}`
         .split('auth/')[1]
