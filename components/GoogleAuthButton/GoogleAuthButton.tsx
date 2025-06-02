@@ -1,16 +1,17 @@
 import { Alert, Pressable, Text } from 'react-native';
-import GoogleLogoSvg from '@assets/images/google-auth.svg';
+
 import { fetch as expoFetch } from 'expo/fetch';
 
+import auth from '@react-native-firebase/auth';
 import {
   GoogleSignin,
-  statusCodes,
-  isErrorWithCode,
   isCancelledResponse,
+  isErrorWithCode,
+  statusCodes,
 } from '@react-native-google-signin/google-signin';
-
-import auth from '@react-native-firebase/auth';
 import { storeCookies } from '@utils';
+
+import GoogleLogoSvg from '@assets/images/google-auth.svg';
 
 type GoogleAuthButtonProps = {
   whiteText?: boolean;

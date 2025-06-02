@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
 import Toast from 'react-native-toast-message';
+
 import { useGlobalSearchParams, useRouter } from 'expo-router';
+
+import { confirmResetPassword, verifyResetPassword } from '@lib/firebase/auth';
+
 import AuthTextInput, {
   type AuthTextInputHandle,
-} from '@/components/AuthTextInput/AuthTextInput';
-import { confirmResetPassword, verifyResetPassword } from '@lib/firebase/auth';
+} from '@components/AuthTextInput/AuthTextInput';
 
 import aitLogoWhite from '@assets/images/ait-logo-white.png';
 

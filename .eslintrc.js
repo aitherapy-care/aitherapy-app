@@ -1,15 +1,10 @@
-import babelParser from '@babel/eslint-parser';
-
 // https://docs.expo.dev/guides/using-eslint/
 module.exports = {
   extends: ['expo', 'prettier'],
-  files: ['**/*.ts', '**/*.tsx'],
-  languageOptions: {
-    parser: babelParser,
-  },
   ignorePatterns: ['/dist/*'],
   plugins: ['simple-import-sort', 'prettier'],
   rules: {
+    'react-hooks/exhaustive-deps': 'off',
     'prettier/prettier': 'error',
     'simple-import-sort/imports': [
       'error',

@@ -1,23 +1,21 @@
 import { Dispatch, SetStateAction } from 'react';
 import { Dimensions, Image, Pressable, Text, View } from 'react-native';
-
-import { X } from "lucide-react-native";
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Carousel from 'react-native-reanimated-carousel';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import aitLogo from '@assets/images/ait-logo.png';
-import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@/constants/freemium';
-
-import quotes from './userReviews.json';
-
+import starImage from '@images/star.png';
 import avatarOne from '@images/userReviews/avatar-1.png';
 import avatarTwo from '@images/userReviews/avatar-2.png';
 import avatarThree from '@images/userReviews/avatar-3.png';
 import avatarFour from '@images/userReviews/avatar-4.png';
 import avatarFive from '@images/userReviews/avatar-5.png';
+import { X } from 'lucide-react-native';
 
-import starImage from '@images/star.png';
+import aitLogo from '@assets/images/ait-logo.png';
+
 import PlanSelect from './PlanSelect';
+import quotes from './userReviews.json';
+import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@/constants/freemium';
 
 type SubscribeProps = {
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
@@ -42,7 +40,7 @@ export default function Subscribe({
   subscriptionRequired,
 }: SubscribeProps) {
   return (
-    <SafeAreaView className="animate-fadeIn absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 items-center">
+    <SafeAreaView className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 animate-fadeIn items-center">
       <Pressable
         className="absolute right-6 top-24 z-50 text-gray-500"
         onPress={() => setShowSubscribe(false)}

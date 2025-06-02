@@ -6,11 +6,12 @@ import {
   Platform,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+
 import { router, Slot } from 'expo-router';
 
-import bgImage from '@assets/images/auth-bg.png';
+import { AuthContext } from '@context/authContext';
 
-import { AuthContext } from '@/context/authContext';
+import bgImage from '@assets/images/auth-bg.png';
 
 export default function AuthLayout() {
   const { isUserLoggedIn, isInitializing } = useContext(AuthContext);
@@ -23,7 +24,10 @@ export default function AuthLayout() {
 
   if (isInitializing) {
     return (
-      <ActivityIndicator className="flex flex-1 items-center text-primary" size={'large'} />
+      <ActivityIndicator
+        className="flex flex-1 items-center text-primary"
+        size={'large'}
+      />
     );
   }
 

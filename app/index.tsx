@@ -1,18 +1,18 @@
-import Chat from '@components/Chat/Chat';
-import React, { useEffect, useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
-
 import Purchases from 'react-native-purchases';
-
-import { FREE_MESSAGE_COUNT, PLAYGROUND_MESSAGE_COUNT } from '@config';
-import LoginOverlay from '@components/Chat/LoginOverlay';
-import SignupOverlay from '@components/Chat/SignupOverlay';
-
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthContext } from '@context/authContext';
+
 import { useUserStore } from '@store/userStore';
+
+import Chat from '@components/Chat/Chat';
+import LoginOverlay from '@components/Chat/LoginOverlay';
+import SignupOverlay from '@components/Chat/SignupOverlay';
 import Subscribe from '@components/Subscribe/Subscribe';
+
+import { FREE_MESSAGE_COUNT, PLAYGROUND_MESSAGE_COUNT } from '@config';
 
 type Mode = 'signup' | 'login';
 

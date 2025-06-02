@@ -3,13 +3,12 @@ import { Image, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Link } from 'expo-router';
-import Ionicons from '@expo/vector-icons/Ionicons';
 
-import { AuthContext } from '@/context/authContext';
+import { AuthContext } from '@context/authContext';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import aitLogo from '@images/ait-logo.png';
 
 import Sidebar from '../Sidebar/Sidebar';
-
-import aitLogo from '@images/ait-logo.png';
 
 export default function Header() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);

@@ -1,4 +1,4 @@
-import type { AppJSONConfig } from "expo/config";
+import type { AppJSONConfig } from 'expo/config';
 
 const IS_DEV = process.env.APP_VARIANT === 'development';
 const IS_PREVIEW = process.env.APP_VARIANT === 'preview';
@@ -49,9 +49,11 @@ const config: AppJSONConfig = {
       googleServicesFile:
         process.env.GOOGLE_SERVICE_INFO ?? './GoogleService-Info.plist',
       usesAppleSignIn: true,
-      associatedDomains: ["applinks:aitherapy.care", "applinks:staging.aitherapy.care"],
-      appleTeamId: "67Z5MZN84H",
-
+      associatedDomains: [
+        'applinks:aitherapy.care',
+        'applinks:staging.aitherapy.care',
+      ],
+      appleTeamId: '67Z5MZN84H',
     },
     android: {
       adaptiveIcon: {
@@ -60,21 +62,24 @@ const config: AppJSONConfig = {
       },
       googleServicesFile:
         process.env.GOOGLE_SERVICES_JSON ?? './google-services.json',
-        intentFilters: [
-          {
-            action: 'VIEW',
-            autoVerify: true,
-            data: [
-              {
-                scheme: 'https',
-                host: "*.aitherapy.care",
-              }
-            ],
-            category: ["BROWSABLE", "DEFAULT"]
-          }
-        ],
+      intentFilters: [
+        {
+          action: 'VIEW',
+          autoVerify: true,
+          data: [
+            {
+              scheme: 'https',
+              host: '*.aitherapy.care',
+            },
+          ],
+          category: ['BROWSABLE', 'DEFAULT'],
+        },
+      ],
       package: getUniqueIdentifier(),
-      permissions: ['com.android.vending.BILLING'],
+      permissions: [
+        'com.android.vending.BILLING',
+        'android.permission.SCHEDULE_EXACT_ALARM',
+      ],
     },
     web: {
       bundler: 'metro',
@@ -83,7 +88,15 @@ const config: AppJSONConfig = {
     },
     plugins: [
       'expo-router',
-      'expo-notifications',
+      [
+        'expo-notifications',
+        {
+          icon: './assets/images/android-notification-icon.png',
+          color: '#ffffff',
+          defaultChannel: 'activity',
+          sounds: ['./assets/sounds/notification-sound.wav'],
+        },
+      ],
       [
         'expo-splash-screen',
         {
@@ -119,6 +132,5 @@ const config: AppJSONConfig = {
     owner: 'aitherapy',
   },
 };
-
 
 export default config;

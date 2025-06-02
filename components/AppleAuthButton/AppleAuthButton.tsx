@@ -1,13 +1,15 @@
-import auth, {
-  getAuth,
-  signInWithCredential,
-} from '@react-native-firebase/auth';
+import { View } from 'react-native';
+
 import { fetch as expoFetch } from 'expo/fetch';
+
 import {
   appleAuth,
   AppleButton,
 } from '@invertase/react-native-apple-authentication';
-import { View } from 'react-native';
+import auth, {
+  getAuth,
+  signInWithCredential,
+} from '@react-native-firebase/auth';
 import { storeCookies } from '@utils';
 
 type AppleAuthButtonProps = {

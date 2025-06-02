@@ -7,7 +7,6 @@ import {
   useRef,
   useState,
 } from 'react';
-
 import { Text, TextInput, View } from 'react-native';
 
 export type InputType = 'name' | 'email' | 'password';
@@ -142,5 +141,7 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
     );
   },
 );
+
+AuthTextInput.displayName = 'AuthTextInput';
 
 export default AuthTextInput;

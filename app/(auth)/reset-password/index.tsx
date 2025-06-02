@@ -1,16 +1,20 @@
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
 
-import aitLogoWhite from '@assets/images/ait-logo-white.png';
 import { Link, useGlobalSearchParams } from 'expo-router';
-import AuthTextInput, {
-  type AuthTextInputHandle,
-} from '@/components/AuthTextInput/AuthTextInput';
+
+import { ChevronLeft } from 'lucide-react-native';
+
 import {
   fetchSignInMethods,
   sendPasswordResetEmailTo,
-} from '@/lib/firebase/auth';
-import { ChevronLeft } from 'lucide-react-native';
+} from '@lib/firebase/auth';
+
+import AuthTextInput, {
+  type AuthTextInputHandle,
+} from '@components/AuthTextInput/AuthTextInput';
+
+import aitLogoWhite from '@assets/images/ait-logo-white.png';
 
 export default function ResetPassword() {
   const [isEmailSent, setIsEmailSent] = useState(false);

@@ -1,19 +1,22 @@
 import React, { useRef, useState } from 'react';
 import { Image, Pressable, Text, TextInput, View } from 'react-native';
 
-import { Link } from 'expo-router';
 import { fetch as expoFetch } from 'expo/fetch';
+import { Link } from 'expo-router';
 
 import aitLogoWhite from '@images/ait-logo-white.png';
-import GoogleAuthButton from '@components/GoogleAuthButton/GoogleAuthButton';
-import { createUserWithEmailAndPassword } from '@/lib/firebase/auth';
+import { storeCookies } from '@utils';
+import { ChevronLeft } from 'lucide-react-native';
+
+import type { SignupError } from '@ait-types/types';
+
+import { createUserWithEmailAndPassword } from '@lib/firebase/auth';
+
+import AppleAuthButton from '@components/AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
   type AuthTextInputHandle,
-} from '@/components/AuthTextInput/AuthTextInput';
-import type { SignupError } from '@ait-types/types';
-import AppleAuthButton from '@components/AppleAuthButton/AppleAuthButton';
-import { ChevronLeft } from 'lucide-react-native';
-import { storeCookies } from '@utils';
+} from '@components/AuthTextInput/AuthTextInput';
+import GoogleAuthButton from '@components/GoogleAuthButton/GoogleAuthButton';
 
 export default function Signup() {
   const nameRef = useRef<AuthTextInputHandle>(null);

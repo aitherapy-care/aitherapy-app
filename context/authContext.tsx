@@ -1,7 +1,3 @@
-import auth, {
-  type CallbackOrObserver,
-  type FirebaseAuthTypes,
-} from '@react-native-firebase/auth';
 import {
   createContext,
   type Dispatch,
@@ -10,16 +6,19 @@ import {
   useEffect,
   useState,
 } from 'react';
+import Purchases, { PurchasesError } from 'react-native-purchases';
+import Toast from 'react-native-toast-message';
 
 import { fetch as expoFetch } from 'expo/fetch';
 
-import { useUserStore } from '@store/userStore';
-
+import auth, {
+  type CallbackOrObserver,
+  type FirebaseAuthTypes,
+} from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
-
-import Purchases, { PurchasesError } from 'react-native-purchases';
-import Toast from 'react-native-toast-message';
 import { storeCookies } from '@utils';
+
+import { useUserStore } from '@store/userStore';
 
 type AuthContextProps = {
   isInitializing: boolean;

@@ -1,6 +1,7 @@
-import { secureStorage } from '@store/mmkvStorage';
 import { FetchResponse } from 'expo/build/winter/fetch/FetchResponse';
 import { fetch as expoFetch, FetchRequestInit } from 'expo/fetch';
+
+import { secureStorage } from '@store/mmkvStorage';
 
 export const storeCookies = async (response: FetchResponse) => {
   const setCookie = response.headers.get('set-cookie');

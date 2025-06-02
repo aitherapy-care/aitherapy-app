@@ -1,18 +1,17 @@
 import { useEffect, useState } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import Toast from 'react-native-toast-message';
 
 import { useFonts } from 'expo-font';
+import * as Notifications from 'expo-notifications';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 
-import Toast from 'react-native-toast-message';
+import AuthProvider from '@context/authContext';
 
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-
-import AuthProvider from '@/context/authContext';
-
-import Header from '@/components/Header/Header';
+import Header from '@components/Header/Header';
 
 import './global.css';
 import '../globals';
@@ -23,6 +22,17 @@ if (__DEV__) {
 
 SplashScreen.setOptions({ fade: true, duration: 500 });
 SplashScreen.preventAutoHideAsync();
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldPlaySound: true,
+    shouldSetBadge: true,
+    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
+    priority: Notifications.AndroidNotificationPriority.MAX,
+  }),
+});
 
 export default function RootLayout() {
   const [isInitializing, setIsInitializing] = useState(true);

@@ -1,24 +1,19 @@
 import React from 'react';
 import { Dimensions, Image, Pressable, Text, View } from 'react-native';
-
 import Modal from 'react-native-modal';
-
-import { useRouter } from 'expo-router';
-
-import aitLogo from '@images/ait-logo.png';
-
-import { useUserStore } from '@/store/userStore';
-
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { Link } from 'expo-router';
-import { fetch as expoFetch } from 'expo/fetch';
-import * as Linking from 'expo-linking';
-
-import auth from '@react-native-firebase/auth';
-
+import Purchases from 'react-native-purchases';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import Purchases from 'react-native-purchases';
+import { fetch as expoFetch } from 'expo/fetch';
+import * as Linking from 'expo-linking';
+import { useRouter } from 'expo-router';
+import { Link } from 'expo-router';
+
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import aitLogo from '@images/ait-logo.png';
+import auth from '@react-native-firebase/auth';
+
+import { useUserStore } from '@store/userStore';
 
 type SidebarProps = {
   isOpen?: boolean;

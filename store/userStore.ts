@@ -7,6 +7,7 @@ export type UserState = {
   todaysMessages: number;
   aitPlaygroundMessages: string[];
   userPlaygroundMessages: string[];
+  askedNotificationPermission: boolean;
 };
 
 export type UserActions = {
@@ -16,6 +17,7 @@ export type UserActions = {
   clearPlaygroundMessages: () => void;
   clearTodaysMessages: () => void;
   initializeStore: (messageCount: number) => void;
+  setAskedNotificationStatus: (asked: boolean) => void;
 };
 
 export type UserStore = UserState & UserActions;
@@ -24,6 +26,7 @@ export const initialState: UserState = {
   todaysMessages: 0,
   aitPlaygroundMessages: [],
   userPlaygroundMessages: [],
+  askedNotificationPermission: false,
 };
 
 export const useUserStore = create<UserStore>()(
@@ -53,6 +56,8 @@ export const useUserStore = create<UserStore>()(
         set(() => ({
           todaysMessages: messageCount,
         })),
+      setAskedNotificationStatus: (asked: boolean) =>
+        set({ askedNotificationPermission: asked }),
     }),
     { name: 'user-storage', storage: createJSONStorage(() => mmkvStorage) },
   ),

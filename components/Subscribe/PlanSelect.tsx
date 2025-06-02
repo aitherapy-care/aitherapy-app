@@ -1,18 +1,18 @@
 import { useContext, useEffect, useState } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
-import { useRouter } from 'expo-router';
-
 import Purchases, {
   PURCHASES_ERROR_CODE,
   PurchasesError,
-  PurchasesPackage,
   type PurchasesOffering,
+  PurchasesPackage,
 } from 'react-native-purchases';
-
 import Toast from 'react-native-toast-message';
 
+import { useRouter } from 'expo-router';
+
+import { AuthContext } from '@context/authContext';
+
 import RadioButton from '../RadioButton/RadioButton';
-import { AuthContext } from '@/context/authContext';
 
 type PlanType = 'annual' | 'monthly';
 
@@ -78,7 +78,10 @@ export default function PlanSelect() {
 
   if (isInitializing) {
     return (
-      <ActivityIndicator className="flex flex-1 items-center text-primary" size={'large'} />
+      <ActivityIndicator
+        className="flex flex-1 items-center text-primary"
+        size={'large'}
+      />
     );
   }
 

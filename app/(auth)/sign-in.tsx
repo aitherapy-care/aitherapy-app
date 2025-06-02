@@ -1,25 +1,28 @@
 import { useRef, useState } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 
-import aitLogoWhite from '@assets/images/ait-logo-white.png';
-import GoogleAuthButton from '@/components/GoogleAuthButton/GoogleAuthButton';
-import { Link, useRouter } from 'expo-router';
 import { fetch as expoFetch } from 'expo/fetch';
-import { signInUserWithEmailAndPassword } from '@/lib/firebase/auth';
+import { Link } from 'expo-router';
+
+import { storeCookies } from '@utils';
+import { ChevronLeft } from 'lucide-react-native';
+
+import type { LoginError } from '@ait-types/types';
+
+import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
+
+import AppleAuthButton from '@components/AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
   type AuthTextInputHandle,
 } from '@components/AuthTextInput/AuthTextInput';
-import type { LoginError } from '@ait-types/types';
-import AppleAuthButton from '@/components/AppleAuthButton/AppleAuthButton';
-import { ChevronLeft } from 'lucide-react-native';
-import { storeCookies } from '@utils';
+import GoogleAuthButton from '@components/GoogleAuthButton/GoogleAuthButton';
+
+import aitLogoWhite from '@assets/images/ait-logo-white.png';
 
 export default function Signin() {
   const [triedEmail, setTriedEmail] = useState('');
   const emailRef = useRef<AuthTextInputHandle>(null);
   const passwordRef = useRef<AuthTextInputHandle>(null);
-
-  const router = useRouter();
 
   const handleSigninPress = async () => {
     const emailValue = emailRef.current?.getValue() || '';

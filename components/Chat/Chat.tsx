@@ -12,18 +12,22 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+
 import { fetch as expoFetch } from 'expo/fetch';
 import * as Crypto from 'expo-crypto';
-import Message from '@components/Message/Message';
-import TypingIndicator from '@components/TypingIndicator/TypingIndicator';
 
 import bgImage from '@images/chat-bg.png';
 import chatSendIcon from '@images/chat-send-icon.png';
 import chatSendIconDisabled from '@images/chat-send-icon-disabled.png';
-import { useChat, type Message as MessageType } from 'ai/react/dist';
-
-import { useUserStore } from '@/store/userStore';
 import { fetchWithCookies } from '@utils';
+import { type Message as MessageType, useChat } from 'ai/react/dist';
+
+import { useUserStore } from '@store/userStore';
+
+import useNotifications from '@hooks/useNotifications';
+
+import Message from '@components/Message/Message';
+import TypingIndicator from '@components/TypingIndicator/TypingIndicator';
 
 type ChatProps =
   | {
@@ -67,6 +71,9 @@ export default function Chat({
   const isUserTouchingRef = useRef(false); // used to prevent automatical scrolling when the user is touching and holding
   const lastContentLength = useRef(0);
 
+  const { scheduleInactivityNotification, cancelAllScheduledNotifications } =
+    useNotifications();
+
   const scrollToBottom = (animated: boolean = false) => {
     if (!messagesRef.current) return;
 
@@ -75,10 +82,6 @@ export default function Chat({
 
   const handleSetNewHistory = async (message: MessageType) => {
     if (!uid) return;
-
-    console.log('uid :>> ', uid);
-    console.log('new history');
-    console.log('message :>> ', message);
 
     const setHistoryEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${uid}/set-history`;
     await fetchWithCookies(setHistoryEndpoint, {
@@ -237,13 +240,28 @@ export default function Chat({
     }
   };
 
-  const handleMessageSubmit = async (event: GestureResponderEvent) => {
+  const handleMessageSubmit = (event: GestureResponderEvent) => {
     event.preventDefault();
 
     if (isSendButtonDisabled) return;
 
+    cancelAllScheduledNotifications();
+
     handleSubmit(event);
     handleSetNewHistory(createMessage({ content: input, role: 'user' }));
+
+    scheduleInactivityNotification(
+      3,
+      "Remember, I'm always here when you need to talk.",
+    );
+    scheduleInactivityNotification(
+      5,
+      "Haven't checked in for a while. Let's chat whenever you're ready.",
+    );
+    scheduleInactivityNotification(
+      15,
+      "It's been a while. If you ever need to talk, I'm just one tap away.",
+    );
 
     setTimeout(() => scrollToBottom(true), 100);
   };

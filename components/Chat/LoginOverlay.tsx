@@ -1,16 +1,19 @@
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import aitLogo from '@images/ait-logo.png';
-import GoogleAuthButton from '../GoogleAuthButton/GoogleAuthButton';
+
+import { LoginError } from '@ait-types/types';
+
+import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
+
 import AppleAuthButton from '../AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
   type AuthTextInputHandle,
 } from '../AuthTextInput/AuthTextInput';
-import { signInUserWithEmailAndPassword } from '@/lib/firebase/auth';
-import { LoginError } from '@/types/types';
+import GoogleAuthButton from '../GoogleAuthButton/GoogleAuthButton';
 
 type LoginOverlayProps = {
   toggleMode: () => void;
@@ -73,7 +76,7 @@ export default function LoginOverlay({ toggleMode }: LoginOverlayProps) {
       {isPending ? (
         <ActivityIndicator
           size="small"
-          className="absolute inset-0 z-50 text-primary bg-white opacity-80"
+          className="absolute inset-0 z-50 bg-white text-primary opacity-80"
         />
       ) : null}
       <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-screen w-full bg-white opacity-90" />
