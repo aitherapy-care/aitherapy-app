@@ -42,10 +42,6 @@ export default function Index() {
     Purchases.setEmail(user.email);
 
     if (Platform.OS === 'ios') {
-      console.log(
-        'process.env.EXPO_PUBLIC_REVENUECAT_APPLE_PUBLIC_API_KEY :>> ',
-        process.env.EXPO_PUBLIC_REVENUECAT_APPLE_PUBLIC_API_KEY,
-      );
       Purchases.configure({
         apiKey: process.env.EXPO_PUBLIC_REVENUECAT_APPLE_PUBLIC_API_KEY!,
       });
@@ -73,8 +69,12 @@ export default function Index() {
     setMode('login');
   };
 
+  console.log('user :>> ', user);
+
   const showSignupOverlay =
-    !user && aitPlaygroundMessages.length >= PLAYGROUND_MESSAGE_COUNT;
+    !isInitializing &&
+    !user &&
+    aitPlaygroundMessages.length >= PLAYGROUND_MESSAGE_COUNT;
 
   return (
     <>
@@ -97,6 +97,7 @@ export default function Index() {
             userName={(nameInDb || user?.displayName) as string}
             userHistory={chatHistory}
             uid={user.uid}
+            isSubscriptionRequired={subscriptionRequired}
           />
         ) : (
           <Chat isSignupRequired={showSignupOverlay} isPlayground />

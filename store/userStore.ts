@@ -8,6 +8,8 @@ export type UserState = {
   aitPlaygroundMessages: string[];
   userPlaygroundMessages: string[];
   askedNotificationPermission: boolean;
+  lastUsed: Date;
+  subscriptionManagementURL: string;
 };
 
 export type UserActions = {
@@ -16,8 +18,10 @@ export type UserActions = {
   receiveUserPlaygroundMessage: (message: string) => void;
   clearPlaygroundMessages: () => void;
   clearTodaysMessages: () => void;
-  initializeStore: (messageCount: number) => void;
+  initializeStore: () => void;
   setAskedNotificationStatus: (asked: boolean) => void;
+  setLastUsed: (lastUsedDate: Date) => void;
+  setSubscriptionManagementURL: (subscriptionManagementURL: string) => void;
 };
 
 export type UserStore = UserState & UserActions;
@@ -27,6 +31,8 @@ export const initialState: UserState = {
   aitPlaygroundMessages: [],
   userPlaygroundMessages: [],
   askedNotificationPermission: false,
+  lastUsed: new Date(),
+  subscriptionManagementURL: '',
 };
 
 export const useUserStore = create<UserStore>()(
@@ -52,12 +58,26 @@ export const useUserStore = create<UserStore>()(
         set(() => ({
           todaysMessages: 0,
         })),
-      initializeStore: (messageCount: number) =>
-        set(() => ({
-          todaysMessages: messageCount,
-        })),
+      initializeStore: () =>
+        set(state => {
+          const nextDate = new Date(state.lastUsed);
+          nextDate.setDate(nextDate.getDate() + 1);
+          const dateNow = new Date();
+
+          if (nextDate > dateNow) {
+            return {};
+          }
+
+          return {
+            todaysMessages: 0,
+            lastUsed: new Date(),
+          };
+        }),
       setAskedNotificationStatus: (asked: boolean) =>
-        set({ askedNotificationPermission: asked }),
+        set(() => ({ askedNotificationPermission: asked })),
+      setLastUsed: (lastUsed: Date) => set(() => ({ lastUsed })),
+      setSubscriptionManagementURL: (subscriptionManagementURL: string) =>
+        set(() => ({ subscriptionManagementURL })),
     }),
     { name: 'user-storage', storage: createJSONStorage(() => mmkvStorage) },
   ),

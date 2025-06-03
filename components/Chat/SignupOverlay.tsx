@@ -118,6 +118,7 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
             <AuthTextInput
               ref={nameRef}
               type="name"
+              autoFocus
               name="Preferred Name"
               placeholder="Preferrred Name"
               placeholderTextColor="#706E81"

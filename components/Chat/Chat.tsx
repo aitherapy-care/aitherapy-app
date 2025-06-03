@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useContext, useEffect, useRef } from 'react';
 import {
   type GestureResponderEvent,
   Image,
@@ -8,6 +8,7 @@ import {
   type NativeSyntheticEvent,
   Platform,
   ScrollView,
+  Text,
   TextInput,
   TouchableOpacity,
   View,
@@ -21,6 +22,7 @@ import chatSendIcon from '@images/chat-send-icon.png';
 import chatSendIconDisabled from '@images/chat-send-icon-disabled.png';
 import { fetchWithCookies } from '@utils';
 import { type Message as MessageType, useChat } from 'ai/react/dist';
+import { AuthContext } from 'context/authContext';
 
 import { useUserStore } from '@store/userStore';
 
@@ -36,6 +38,7 @@ type ChatProps =
       uid: string;
       isPlayground?: never;
       isSignupRequired?: never;
+      isSubscriptionRequired?: boolean;
     }
   | {
       isPlayground: boolean;
@@ -43,6 +46,7 @@ type ChatProps =
       userName?: never;
       userHistory?: never;
       uid?: never;
+      isSubscriptionRequired?: never;
     };
 
 type CreateMessageProps = Pick<MessageType, 'role' | 'data' | 'content'>;
@@ -63,6 +67,7 @@ export default function Chat({
   userHistory,
   isPlayground,
   isSignupRequired,
+  isSubscriptionRequired,
   uid,
 }: ChatProps) {
   console.log('userHistory :>> ', userHistory);
@@ -70,6 +75,8 @@ export default function Chat({
   const isUserScrollingRef = useRef(false); // used to prevent automatical scrolling when the user is scrolling
   const isUserTouchingRef = useRef(false); // used to prevent automatical scrolling when the user is touching and holding
   const lastContentLength = useRef(0);
+
+  const { isInitializing, setShowSubscribe } = useContext(AuthContext);
 
   const { scheduleInactivityNotification, cancelAllScheduledNotifications } =
     useNotifications();
@@ -170,9 +177,13 @@ export default function Chat({
         ),
       );
     }
+  }, []);
+
+  useEffect(() => {
+    if (isInitializing || isSignupRequired || isSubscriptionRequired) return;
 
     handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });
-  }, []);
+  }, [isInitializing, isSignupRequired, isSubscriptionRequired]);
 
   useEffect(() => {
     if (!isPlayground) return;
@@ -307,31 +318,48 @@ export default function Chat({
           {mapMessagesToUI(filteredMessages)}
         </ScrollView>
         {isLoading ? <TypingIndicator /> : null}
-        <View className="mx-6 mb-6 flex h-auto flex-row items-center justify-start gap-4">
-          <TextInput
-            className="h-auto max-h-32 flex-1 rounded-xl border-[1px] border-slate-400 bg-white px-4 py-2 pb-2 text-base focus:border-primary"
-            placeholder="Message aitherapy..."
-            multiline
-            autoFocus
-            textAlignVertical="top"
-            editable={!isLoading}
-            value={input}
-            onChange={e => {
-              setInput(e.nativeEvent.text);
-            }}
-          />
-          <TouchableOpacity
-            className="flex h-12 w-12 items-center justify-center self-end rounded-full bg-white pl-1 shadow-sm shadow-slate-200"
-            disabled={isSendButtonDisabled}
-            onPress={handleMessageSubmit}
-          >
-            <Image
-              source={
-                isSendButtonDisabled ? chatSendIconDisabled : chatSendIcon
-              }
-              className="h-6 w-6"
-            />
-          </TouchableOpacity>
+        <View
+          className={`mx-6 mb-6 flex h-auto flex-row items-center ${isSubscriptionRequired ? 'justify-center' : 'justify-start'} gap-4`}
+        >
+          {!isSubscriptionRequired ? (
+            <>
+              <TextInput
+                className="h-auto max-h-32 flex-1 rounded-xl border-[1px] border-slate-400 bg-white px-4 py-2 pb-2 text-base focus:border-primary"
+                placeholder="Message aitherapy..."
+                multiline
+                autoFocus
+                textAlignVertical="top"
+                editable={
+                  !isLoading && !isSignupRequired && isSubscriptionRequired
+                }
+                value={input}
+                onChange={e => {
+                  setInput(e.nativeEvent.text);
+                }}
+              />
+              <TouchableOpacity
+                className="flex h-12 w-12 items-center justify-center self-end rounded-full bg-white pl-1 shadow-sm shadow-slate-200"
+                disabled={isSendButtonDisabled}
+                onPress={handleMessageSubmit}
+              >
+                <Image
+                  source={
+                    isSendButtonDisabled ? chatSendIconDisabled : chatSendIcon
+                  }
+                  className="h-6 w-6"
+                />
+              </TouchableOpacity>
+            </>
+          ) : (
+            <TouchableOpacity
+              onPress={() => setShowSubscribe(true)}
+              className="rounded-lg bg-primary px-4 py-2"
+            >
+              <Text className="font-poppins-semibold text-white">
+                Get Unlimited Messaging!
+              </Text>
+            </TouchableOpacity>
+          )}
         </View>
       </KeyboardAvoidingView>
     </ImageBackground>

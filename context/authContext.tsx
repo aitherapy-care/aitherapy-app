@@ -60,7 +60,7 @@ export default function AuthProvider({
   const [chatHistory, setChatHistory] = useState('');
   const [nameInDb, setNameInDb] = useState('');
 
-  const { initializeStore } = useUserStore();
+  const { initializeStore, setSubscriptionManagementURL } = useUserStore();
 
   const refreshUserSubscribed = async () => {
     try {
@@ -68,6 +68,7 @@ export default function AuthProvider({
 
       if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {
         setIsUserSubscribed(true);
+        setSubscriptionManagementURL(customerInfo.managementURL!);
       } else {
         setIsUserSubscribed(false);
       }
@@ -84,10 +85,7 @@ export default function AuthProvider({
   const getUserDetails = async (user: FirebaseAuthTypes.User | null) => {
     if (!user) return;
 
-    const { created, customerInfo } = await Purchases.logIn(user.uid);
-
-    console.log('created :>> ', created);
-    console.log('customerInfo :>> ', customerInfo);
+    const { customerInfo } = await Purchases.logIn(user.uid);
 
     const idToken = await user.getIdToken();
 
@@ -111,29 +109,28 @@ export default function AuthProvider({
       { headers: { Authorization: `Bearer ${idToken}` } },
     );
     const historyData = await historyResponse.json();
-    console.log('historyData :>> ', historyData);
     setChatHistory(historyData?.userHistory);
 
-    const usageResponse = await expoFetch(
-      `${process.env.EXPO_PUBLIC_API_URL}/user/${user.uid}/get-stats`,
-      { headers: { Authorization: `Bearer ${idToken}` } },
-    );
-    const usageData = await usageResponse.json();
+    if (customerInfo.managementURL) {
+      setSubscriptionManagementURL(customerInfo.managementURL);
+    }
 
-    initializeStore(usageData?.lastDayMessages);
+    initializeStore();
   };
 
   const handleAuthStateChanged: CallbackOrObserver<
     FirebaseAuthTypes.AuthListenerCallback
   > = async user => {
+    console.log('user in auth state changed :>> ', user);
     setUser(user);
 
     console.log('user before get details :>> ', user);
 
     await getUserDetails(user);
 
-    console.log('user :>> ', user);
-    console.log('isInitializing :>> ', isInitializing);
+    if (user) {
+      await refreshUserSubscribed();
+    }
 
     if (isInitializing) {
       setIsInitializing(false);
@@ -145,12 +142,6 @@ export default function AuthProvider({
 
     return subscriber;
   }, []);
-
-  useEffect(() => {
-    if (!user) return;
-
-    refreshUserSubscribed();
-  }, [user]);
 
   return (
     <AuthContext.Provider

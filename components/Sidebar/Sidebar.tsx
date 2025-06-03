@@ -1,17 +1,16 @@
-import React from 'react';
+import React, { useContext } from 'react';
 import { Dimensions, Image, Pressable, Text, View } from 'react-native';
 import Modal from 'react-native-modal';
 import Purchases from 'react-native-purchases';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { fetch as expoFetch } from 'expo/fetch';
 import * as Linking from 'expo-linking';
-import { useRouter } from 'expo-router';
 import { Link } from 'expo-router';
 
-import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { AuthContext } from '@context/authContext';
 import aitLogo from '@images/ait-logo.png';
 import auth from '@react-native-firebase/auth';
+import { MessageSquareHeart, UserCog } from 'lucide-react-native';
 
 import { useUserStore } from '@store/userStore';
 
@@ -24,15 +23,18 @@ export default function Sidebar({
   isOpen = false,
   closeSidebar,
 }: SidebarProps) {
-  const router = useRouter();
+  const { isUserSubscribed } = useContext(AuthContext);
 
   const currentUser = auth().currentUser;
 
-  const { clearTodaysMessages, todaysMessages } = useUserStore();
+  const { clearTodaysMessages, subscriptionManagementURL, todaysMessages } =
+    useUserStore();
 
   console.log('todaysMessages :>> ', todaysMessages);
 
-  const handleManageSubscriptionPress = async () => {};
+  const handleManageSubscriptionPress = async () => {
+    await Linking.openURL(subscriptionManagementURL);
+  };
 
   const handleLogoutPress = async () => {
     if (!Purchases.isAnonymous()) {
@@ -65,21 +67,24 @@ export default function Sidebar({
             {currentUser?.email}
           </Text>
           <View>
-            <Pressable
-              className="flex flex-row items-center justify-start gap-2 p-4 active:bg-slate-200"
-              onPress={handleManageSubscriptionPress}
-            >
-              <MaterialIcons name="manage-accounts" size={24} color="#3664FD" />
-              <Text className="font-poppins-medium text-base text-black">
-                Manage My Subscription
-              </Text>
-            </Pressable>
+            {isUserSubscribed ? (
+              <Pressable
+                className="flex flex-row items-center justify-start gap-2 p-4 active:bg-slate-200"
+                onPress={handleManageSubscriptionPress}
+              >
+                <UserCog size={24} color="#3664FD" />
+                <Text className="font-poppins-medium text-base text-black">
+                  Manage My Subscription
+                </Text>
+              </Pressable>
+            ) : null}
+
             <Link
               href={`https://form.jotform.com/242607579855168?name=${currentUser?.displayName || ''}&email=${currentUser?.email}`}
               asChild
             >
               <Pressable className="flex flex-row items-center justify-start gap-2 p-4 active:bg-slate-200">
-                <MaterialIcons name="feedback" size={24} color="#3664FD" />
+                <MessageSquareHeart size={24} color="#3664FD" />
                 <Text className="font-poppins-medium text-base text-black">
                   Give Feedback
                 </Text>

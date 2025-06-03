@@ -115,6 +115,7 @@ export default function LoginOverlay({ toggleMode }: LoginOverlayProps) {
               keyboardType="email-address"
               autoComplete="email"
               textContentType="emailAddress"
+              autoFocus
               spellCheck={false}
               autoCorrect={false}
               autoCapitalize="none"

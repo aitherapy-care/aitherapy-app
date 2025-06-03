@@ -2,7 +2,10 @@ import { Alert, Pressable, Text } from 'react-native';
 
 import { fetch as expoFetch } from 'expo/fetch';
 
-import auth from '@react-native-firebase/auth';
+import auth, {
+  getAuth,
+  signInWithCredential,
+} from '@react-native-firebase/auth';
 import {
   GoogleSignin,
   isCancelledResponse,
@@ -43,6 +46,9 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
       const googleCredential = auth.GoogleAuthProvider.credential(idToken);
 
+      console.log('googleCredential :>> ', googleCredential);
+      console.log('idToken :>> ', idToken);
+
       const response = await expoFetch(
         `${process.env.EXPO_PUBLIC_API_URL}/login`,
         {
@@ -52,9 +58,11 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
         },
       );
 
+      console.log('response :>> ', response);
+
       storeCookies(response);
 
-      return auth().signInWithCredential(googleCredential);
+      return signInWithCredential(getAuth(), googleCredential);
     } catch (error) {
       if (isErrorWithCode(error)) {
         switch (error.code) {
