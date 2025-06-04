@@ -62,5 +62,57 @@ target 'aitherapyDev' do
         end
       end
     end
+    pod_target_name_to_fix = 'react-native-fast-encoder'
+    header_file_to_fix = 'libencoder_bridge.h'
+
+    # Iterate through all targets in the Pods project
+    installer.pods_project.targets.each do |target|
+      are_names_equal = target.name == pod_target_name_to_fix
+      puts "[Podfile Post-Install] Target name: #{target.name}, searched target: #{are_names_equal}"
+      if target.name == pod_target_name_to_fix
+        puts "[Podfile Post-Install] Inspecting target: #{target.name} for duplicate header: #{header_file_to_fix}"
+
+        headers_phase = target.headers_build_phase
+        unless headers_phase
+          puts "[Podfile Post-Install] No Headers Build Phase found for target #{target.name}."
+          next # Skip to the next target
+        end
+
+        found_header_build_files = []
+
+        headers_phase.files.each do |pbx_build_file|
+          if pbx_build_file.file_ref&.display_name == header_file_to_fix
+            found_header_build_files << pbx_build_file
+            # Optional: More detailed logging during local pod install for debugging
+            # puts "[Podfile Post-Install Debug] Found entry for #{header_file_to_fix}: #{pbx_build_file.file_ref.path}, settings: #{pbx_build_file.settings}, UUID: #{pbx_build_file.uuid}"
+          end
+        end
+
+        if found_header_build_files.length > 1
+          puts "[Podfile Post-Install] Found #{found_header_build_files.length} entries for #{header_file_to_fix}. Removing duplicates."
+          
+          # Strategy: Keep the first one encountered, remove subsequent ones.
+          # This is a common approach for simple duplications.
+          files_to_remove = found_header_build_files[1..-1] # Get all elements except the first
+
+          files_to_remove.each do |bf_to_remove|
+            puts "[Podfile Post-Install] Removing duplicate PBXBuildFile for #{bf_to_remove.file_ref&.display_name} (UUID: #{bf_to_remove.uuid}) from Headers phase of #{target.name}."
+            headers_phase.remove_build_file(bf_to_remove)
+          end
+          puts "[Podfile Post-Install] Successfully removed #{files_to_remove.length} duplicate header entries for #{header_file_to_fix} in target #{target.name}."
+        elsif found_header_build_files.length == 1
+          puts "[Podfile Post-Install] Found 1 entry for #{header_file_to_fix} in target #{target.name}. No duplicates detected in this phase by name."
+        else
+          puts "[Podfile Post-Install] Header #{header_file_to_fix} not found in Headers phase of target #{target.name}."
+        end
+      end
+    end
+    # --- END: Fix for react_native_fast_encoder duplicate header ---
+
+    # It's good practice to save the Pods project once after all modifications if possible.
+    # The react_native_post_install might also save. Multiple saves are generally okay.
+    # If you want to ensure it's saved after your custom script:
+    installer.pods_project.save()
+    puts "[Podfile Post-Install] Pods project saved after all modifications."
   end
 end
