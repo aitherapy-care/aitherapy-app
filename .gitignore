@@ -133,7 +133,4 @@ ios/Podfile.lock
 
 expo-env.d.ts
 
-google-services.json
-GoogleService-Info.plist
-
 .env
