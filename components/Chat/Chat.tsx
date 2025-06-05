@@ -70,7 +70,6 @@ export default function Chat({
   isSubscriptionRequired,
   uid,
 }: ChatProps) {
-  console.log('userHistory :>> ', userHistory);
   const messagesRef = useRef<ScrollView>(null);
   const isUserScrollingRef = useRef(false); // used to prevent automatical scrolling when the user is scrolling
   const isUserTouchingRef = useRef(false); // used to prevent automatical scrolling when the user is touching and holding

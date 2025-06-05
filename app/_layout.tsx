@@ -48,7 +48,6 @@ export default function RootLayout() {
     if (error) throw error;
 
     if (fontsLoaded && !isInitializing) {
-      console.log('isInitializing :>> ', isInitializing);
       SplashScreen.hideAsync();
     }
   }, [fontsLoaded, error, isInitializing]);

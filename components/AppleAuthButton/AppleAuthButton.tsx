@@ -25,8 +25,6 @@ export default function AppleAuthButton({
       requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
     });
 
-    console.log('appleAuthRequestResponse :>> ', appleAuthRequestResponse);
-
     if (!appleAuthRequestResponse.identityToken) {
       throw new Error('Apple Sign-In failed - no identify token returned');
     }
@@ -37,18 +35,20 @@ export default function AppleAuthButton({
       nonce,
     );
 
+    const signInResult = await signInWithCredential(getAuth(), appleCredential);
+
+    const signInIdToken = await signInResult.user.getIdToken();
+
     const response = await expoFetch(
       `${process.env.EXPO_PUBLIC_API_URL}/login`,
       {
         headers: {
-          Authorization: `Bearer ${identityToken}`,
+          Authorization: `Bearer ${signInIdToken}`,
         },
       },
     );
 
     storeCookies(response);
-
-    return signInWithCredential(getAuth(), appleCredential);
   };
 
   return (

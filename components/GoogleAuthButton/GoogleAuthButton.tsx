@@ -21,8 +21,7 @@ type GoogleAuthButtonProps = {
 };
 
 GoogleSignin.configure({
-  webClientId:
-    '762372011562-qa7t5ea1tbvn5fe0stlfj06e67la62a5.apps.googleusercontent.com',
+  webClientId: process.env.FIREBASE_WEB_CLIENT_ID,
 });
 
 export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
@@ -40,29 +39,25 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
       const idToken = signinResult.data?.idToken;
 
-      if (!idToken) {
-        throw new Error('No ID token found');
-      }
-
       const googleCredential = auth.GoogleAuthProvider.credential(idToken);
 
-      console.log('googleCredential :>> ', googleCredential);
-      console.log('idToken :>> ', idToken);
+      const signInResult = await signInWithCredential(
+        getAuth(),
+        googleCredential,
+      );
+
+      const signInIdToken = await signInResult.user.getIdToken();
 
       const response = await expoFetch(
         `${process.env.EXPO_PUBLIC_API_URL}/login`,
         {
           headers: {
-            Authorization: `Bearer ${idToken}`,
+            Authorization: `Bearer ${signInIdToken}`,
           },
         },
       );
 
-      console.log('response :>> ', response);
-
       storeCookies(response);
-
-      return signInWithCredential(getAuth(), googleCredential);
     } catch (error) {
       if (isErrorWithCode(error)) {
         switch (error.code) {

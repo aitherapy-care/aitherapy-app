@@ -30,8 +30,6 @@ export default function Sidebar({
   const { clearTodaysMessages, subscriptionManagementURL, todaysMessages } =
     useUserStore();
 
-  console.log('todaysMessages :>> ', todaysMessages);
-
   const handleManageSubscriptionPress = async () => {
     await Linking.openURL(subscriptionManagementURL);
   };

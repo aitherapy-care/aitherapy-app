@@ -121,10 +121,7 @@ export default function AuthProvider({
   const handleAuthStateChanged: CallbackOrObserver<
     FirebaseAuthTypes.AuthListenerCallback
   > = async user => {
-    console.log('user in auth state changed :>> ', user);
     setUser(user);
-
-    console.log('user before get details :>> ', user);
 
     await getUserDetails(user);
 

@@ -27,8 +27,6 @@ export default function Index() {
     isInitializing,
   } = useContext(AuthContext);
 
-  console.log('isInitializing :>> ', isInitializing);
-
   const [mode, setMode] = useState<Mode>('signup');
 
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
@@ -68,8 +66,6 @@ export default function Index() {
 
     setMode('login');
   };
-
-  console.log('user :>> ', user);
 
   const showSignupOverlay =
     !isInitializing &&
