@@ -329,7 +329,7 @@ export default function Chat({
                 autoFocus
                 textAlignVertical="top"
                 editable={
-                  !isLoading && !isSignupRequired && isSubscriptionRequired
+                  !isLoading && !isSignupRequired && !isSubscriptionRequired
                 }
                 value={input}
                 onChange={e => {
