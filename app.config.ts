@@ -96,7 +96,7 @@ const config: AppJSONConfig = {
           icon: './assets/images/android-notification-icon.png',
           color: '#ffffff',
           defaultChannel: 'activity',
-          sounds: ['./assets/sounds/notification-sound.wav'],
+          sounds: ['./assets/sounds/notification_sound.wav'],
         },
       ],
       [

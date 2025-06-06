@@ -62,7 +62,7 @@ async function registerForNotifications(
       importance: Notifications.AndroidImportance.MAX,
       showBadge: true,
       enableVibrate: false,
-      sound: 'notification-sound.wav',
+      sound: 'notification_sound.wav',
     });
 
     permissionGranted = await getAndroidNotificationPermission(hasAskedBefore);
@@ -99,7 +99,7 @@ async function scheduleInactivityNotification(days: number, message: string) {
     content: {
       title: 'Aitherapy',
       body: message,
-      sound: 'notification-sound.wav',
+      sound: 'notification_sound.wav',
     },
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,
