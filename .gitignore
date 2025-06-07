@@ -134,6 +134,3 @@ ios/Podfile.lock
 expo-env.d.ts
 
 .env
-
-android
-ios

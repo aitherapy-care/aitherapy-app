@@ -42,7 +42,7 @@ const config: AppJSONConfig = {
     icon: './assets/images/icon.png',
     scheme: 'aitherapy',
     userInterfaceStyle: 'automatic',
-    newArchEnabled: true,
+    newArchEnabled: false,
     ios: {
       buildNumber: '1001',
       supportsTablet: true,
