@@ -17,7 +17,8 @@
       "@context/*": ["context/*"],
       "@store/*": ["store/*"],
       "@lib/*": ["lib/*"],
-      "@utils": ["lib/utils.ts"]
+      "@utils": ["lib/utils.ts"],
+      "@firebase/auth": ["./node_modules/@firebase/auth/dist/index.rn.d.ts"]
     }
   },
   "include": [

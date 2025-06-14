@@ -42,7 +42,7 @@ const config: AppJSONConfig = {
     icon: './assets/images/icon.png',
     scheme: 'aitherapy',
     userInterfaceStyle: 'automatic',
-    newArchEnabled: false,
+    newArchEnabled: true,
     ios: {
       buildNumber: '1001',
       supportsTablet: true,
@@ -91,6 +91,13 @@ const config: AppJSONConfig = {
     plugins: [
       'expo-router',
       [
+        '@heartbot/expo-google-authentication',
+        {
+          iosUrlScheme:
+            'com.googleusercontent.apps.762372011562-887vg4d0uo81s0ga3qnbk46h7a3869ld',
+        },
+      ],
+      [
         'expo-notifications',
         {
           icon: './assets/images/android-notification-icon.png',
@@ -115,9 +122,6 @@ const config: AppJSONConfig = {
           },
         },
       ],
-      '@react-native-firebase/app',
-      '@react-native-firebase/auth',
-      '@react-native-google-signin/google-signin',
       ['./android-manifest-plugin'],
     ],
     experiments: {

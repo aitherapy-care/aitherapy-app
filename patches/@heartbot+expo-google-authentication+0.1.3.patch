@@ -1,0 +1,24 @@
+diff --git a/node_modules/@heartbot/expo-google-authentication/ios/ExpoGoogleAuthentication.podspec b/node_modules/@heartbot/expo-google-authentication/ios/ExpoGoogleAuthentication.podspec
+index b26ed51..983ec19 100644
+--- a/node_modules/@heartbot/expo-google-authentication/ios/ExpoGoogleAuthentication.podspec
++++ b/node_modules/@heartbot/expo-google-authentication/ios/ExpoGoogleAuthentication.podspec
+@@ -18,6 +18,7 @@ Pod::Spec.new do |s|
+   s.dependency 'ExpoModulesCore'
+   s.dependency 'GoogleSignIn'
+   s.dependency 'GoogleSignInSwiftSupport'
++  s.dependency 'React-Core'
+ 
+   # Swift/Objective-C compatibility
+   s.pod_target_xcconfig = {
+diff --git a/node_modules/@heartbot/expo-google-authentication/ios/ExpoGoogleAuthenticationModule.swift b/node_modules/@heartbot/expo-google-authentication/ios/ExpoGoogleAuthenticationModule.swift
+index e214e50..5ddb1e4 100644
+--- a/node_modules/@heartbot/expo-google-authentication/ios/ExpoGoogleAuthenticationModule.swift
++++ b/node_modules/@heartbot/expo-google-authentication/ios/ExpoGoogleAuthenticationModule.swift
+@@ -1,6 +1,6 @@
+ import GoogleSignIn
+ import ExpoModulesCore
+-import React.RCTUtils
++import React
+ 
+ public class ExpoGoogleAuthenticationModule: Module {
+   var profileImageSize: UInt = 120

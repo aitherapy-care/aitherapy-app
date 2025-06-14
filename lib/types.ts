@@ -1,4 +1,4 @@
-import type { FieldValue } from '@react-native-firebase/firestore';
+import type { FieldValue } from 'firebase/firestore';
 
 type SignupMethod = 'emailAndPassword' | 'google' | 'apple';
 

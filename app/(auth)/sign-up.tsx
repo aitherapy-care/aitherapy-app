@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { Image, Pressable, Text, TextInput, View } from 'react-native';
+import React, { useRef } from 'react';
+import { Image, Pressable, Text, View } from 'react-native';
 
 import { fetch as expoFetch } from 'expo/fetch';
 import { Link } from 'expo-router';
@@ -10,7 +10,7 @@ import { ChevronLeft } from 'lucide-react-native';
 
 import type { SignupError } from '@ait-types/types';
 
-import { createUserWithEmailAndPassword } from '@lib/firebase/auth';
+import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 
 import AppleAuthButton from '@components/AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
@@ -37,10 +37,10 @@ export default function Signup() {
     }
 
     try {
-      const idToken = await createUserWithEmailAndPassword(
-        nameValue,
+      const idToken = await signUpUserWithEmailAndPassword(
         emailValue,
         passwordValue,
+        nameValue,
       );
 
       const response = await expoFetch(

@@ -1,7 +1,6 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-nocheck
 import { Platform } from 'react-native';
-import TextEncoder from 'react-native-fast-encoder';
 
 import 'expo-router/entry';
 
@@ -22,7 +21,6 @@ if (Platform.OS !== 'web') {
 
     const { Buffer } = await import('buffer');
 
-    polyfillGlobal('TextDecoder', () => TextEncoder);
     polyfillGlobal('ReadableStream', () => ReadableStream);
     polyfillGlobal('TransformStream', () => TransformStream);
     polyfillGlobal('TextEncoderStream', () => TextEncoderStream);

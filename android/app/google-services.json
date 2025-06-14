@@ -23,6 +23,14 @@
           }
         },
         {
+          "client_id": "762372011562-j5n65rpm3vah6k9dt20nskkat0ge0jce.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aitherapy.aitherapystaging",
+            "certificate_hash": "53d9ccf8b3cb48691851d50307696beb5a0ff209"
+          }
+        },
+        {
           "client_id": "762372011562-qa7t5ea1tbvn5fe0stlfj06e67la62a5.apps.googleusercontent.com",
           "client_type": 3
         }

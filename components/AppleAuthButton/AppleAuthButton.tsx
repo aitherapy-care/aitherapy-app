@@ -1,15 +1,13 @@
 import { View } from 'react-native';
+import Toast from 'react-native-toast-message';
 
 import { fetch as expoFetch } from 'expo/fetch';
 
 import {
   appleAuth,
   AppleButton,
+  AppleCredentialState,
 } from '@invertase/react-native-apple-authentication';
-import auth, {
-  getAuth,
-  signInWithCredential,
-} from '@react-native-firebase/auth';
 import { storeCookies } from '@utils';
 
 type AppleAuthButtonProps = {
@@ -29,21 +27,32 @@ export default function AppleAuthButton({
       throw new Error('Apple Sign-In failed - no identify token returned');
     }
 
-    const { identityToken, nonce } = appleAuthRequestResponse;
-    const appleCredential = auth.AppleAuthProvider.credential(
-      identityToken,
-      nonce,
-    );
+    const { identityToken, user } = appleAuthRequestResponse;
+    // const appleCredential = auth.AppleAuthProvider.credential(
+    //   identityToken,
+    //   nonce,
+    // );
+    const credentialState = await appleAuth.getCredentialStateForUser(user);
 
-    const signInResult = await signInWithCredential(getAuth(), appleCredential);
+    if (credentialState !== AppleCredentialState.AUTHORIZED) {
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: 'Login not successful. Please try another method',
+      });
 
-    const signInIdToken = await signInResult.user.getIdToken();
+      return;
+    }
+
+    // const signInResult = await signInWithCredential(getAuth(), appleCredential);
+
+    // const signInIdToken = await signInResult.user.getIdToken();
 
     const response = await expoFetch(
       `${process.env.EXPO_PUBLIC_API_URL}/login`,
       {
         headers: {
-          Authorization: `Bearer ${signInIdToken}`,
+          Authorization: `Bearer ${identityToken}`,
         },
       },
     );

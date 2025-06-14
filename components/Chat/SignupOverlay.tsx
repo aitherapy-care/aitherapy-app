@@ -7,7 +7,7 @@ import aitLogo from '@images/ait-logo.png';
 
 import type { SignupError } from '@ait-types/types';
 
-import { createUserWithEmailAndPassword } from '@lib/firebase/auth';
+import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 
 import AppleAuthButton from '../AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
@@ -52,10 +52,10 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
     setIsPending(true);
 
     try {
-      await createUserWithEmailAndPassword(
-        nameValue,
+      await signUpUserWithEmailAndPassword(
         emailValue,
         passwordValue,
+        nameValue,
       );
     } catch (error: any) {
       setIsPending(false);
@@ -78,7 +78,7 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
     <AnimatedSafeAreaView
       entering={FadeIn.duration(300)}
       exiting={FadeOut.duration(300)}
-      className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 items-center"
+      className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-full w-full flex-1 items-center"
     >
       {isPending ? (
         <ActivityIndicator
@@ -167,7 +167,7 @@ export default function SignupOverlay({ toggleMode }: SignupOverlayProps) {
             />
           </View>
           <Pressable
-            className="h-14 w-[90%] rounded-lg bg-primary px-20 py-4"
+            className="h-14 w-[90%] rounded-lg bg-primary px-10 py-4"
             onPress={handleSignupPress}
           >
             <Text className="text-center font-poppins-medium text-base text-white">

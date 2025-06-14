@@ -1,50 +1,31 @@
-import { Alert, Pressable, Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 
 import { fetch as expoFetch } from 'expo/fetch';
 
-import auth, {
-  getAuth,
-  signInWithCredential,
-} from '@react-native-firebase/auth';
-import {
-  GoogleSignin,
-  isCancelledResponse,
-  isErrorWithCode,
-  statusCodes,
-} from '@react-native-google-signin/google-signin';
-import { storeCookies } from '@utils';
+import * as ExpoGoogleAuthentication from '@heartbot/expo-google-authentication';
+import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth';
 
 import GoogleLogoSvg from '@assets/images/google-auth.svg';
+
+import { auth } from '@/lib/firebase/auth';
+import { storeCookies } from '@/lib/utils';
 
 type GoogleAuthButtonProps = {
   whiteText?: boolean;
 };
 
-GoogleSignin.configure({
-  webClientId: process.env.FIREBASE_WEB_CLIENT_ID,
-});
-
 export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
+  ExpoGoogleAuthentication.configure({
+    webClientId: process.env.WEB_CLIENT_ID!,
+    iOSClientId: process.env.IOS_CLIENT_ID!,
+  });
+
   const handlePress = async () => {
     try {
-      await GoogleSignin.hasPlayServices({
-        showPlayServicesUpdateDialog: true,
-      });
+      const user = await ExpoGoogleAuthentication.login();
+      const googleCredential = GoogleAuthProvider.credential(user.idToken);
 
-      const signinResult = await GoogleSignin.signIn();
-
-      if (isCancelledResponse(signinResult)) {
-        return;
-      }
-
-      const idToken = signinResult.data?.idToken;
-
-      const googleCredential = auth.GoogleAuthProvider.credential(idToken);
-
-      const signInResult = await signInWithCredential(
-        getAuth(),
-        googleCredential,
-      );
+      const signInResult = await signInWithCredential(auth, googleCredential);
 
       const signInIdToken = await signInResult.user.getIdToken();
 
@@ -57,23 +38,26 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
         },
       );
 
+      console.log('response :>> ', response);
+
       storeCookies(response);
     } catch (error) {
-      if (isErrorWithCode(error)) {
-        switch (error.code) {
-          case statusCodes.IN_PROGRESS:
-            Alert.alert('Please Wait', 'Signing in is already in progress');
-            break;
-          case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
-            Alert.alert(
-              'Error',
-              'Google Play Services not available or outdated.',
-            );
-            break;
-          default:
-            break;
-        }
-      }
+      console.log('error :>> ', error);
+      // if (isErrorWithCode(error)) {
+      //   switch (error.code) {
+      //     case statusCodes.IN_PROGRESS:
+      //       Alert.alert('Please Wait', 'Signing in is already in progress');
+      //       break;
+      //     case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
+      //       Alert.alert(
+      //         'Error',
+      //         'Google Play Services not available or outdated.',
+      //       );
+      //       break;
+      //     default:
+      //       break;
+      //   }
+      // }
     }
   };
 

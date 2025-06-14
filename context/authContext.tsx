@@ -11,14 +11,13 @@ import Toast from 'react-native-toast-message';
 
 import { fetch as expoFetch } from 'expo/fetch';
 
-import auth, {
-  type CallbackOrObserver,
-  type FirebaseAuthTypes,
-} from '@react-native-firebase/auth';
-import firestore from '@react-native-firebase/firestore';
 import { storeCookies } from '@utils';
+import type { NextOrObserver, User } from 'firebase/auth';
 
 import { useUserStore } from '@store/userStore';
+
+import { onUserAuthStateChanged } from '@/lib/firebase/auth';
+import { getUserDocumentByUserId } from '@/lib/firebase/firestore';
 
 type AuthContextProps = {
   isInitializing: boolean;
@@ -26,7 +25,7 @@ type AuthContextProps = {
 } & PropsWithChildren;
 
 export type AuthContextType = {
-  user: FirebaseAuthTypes.User | null;
+  user: User | null;
   isUserLoggedIn: boolean;
   isInitializing: boolean;
   isUserSubscribed: boolean;
@@ -54,7 +53,7 @@ export default function AuthProvider({
   isInitializing,
   setIsInitializing,
 }: AuthContextProps) {
-  const [user, setUser] = useState<FirebaseAuthTypes.User | null>(null);
+  const [user, setUser] = useState<User | null>(null);
   const [isUserSubscribed, setIsUserSubscribed] = useState(false);
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [chatHistory, setChatHistory] = useState('');
@@ -82,7 +81,7 @@ export default function AuthProvider({
     }
   };
 
-  const getUserDetails = async (user: FirebaseAuthTypes.User | null) => {
+  const getUserDetails = async (user: User | null) => {
     if (!user) return;
 
     const { customerInfo } = await Purchases.logIn(user.uid);
@@ -100,9 +99,9 @@ export default function AuthProvider({
 
     storeCookies(response);
 
-    const ref = await firestore().collection('users').doc(user.uid).get();
-    const name = ref.data()?.name;
-    setNameInDb(name);
+    const userSnapshot = await getUserDocumentByUserId(user.uid);
+    const name = userSnapshot.data()?.name;
+    setNameInDb(name || '');
 
     const historyResponse = await expoFetch(
       `${process.env.EXPO_PUBLIC_API_URL}/user/${user.uid}/get-history`,
@@ -118,9 +117,7 @@ export default function AuthProvider({
     initializeStore();
   };
 
-  const handleAuthStateChanged: CallbackOrObserver<
-    FirebaseAuthTypes.AuthListenerCallback
-  > = async user => {
+  const handleAuthStateChanged: NextOrObserver<User> = async user => {
     setUser(user);
 
     await getUserDetails(user);
@@ -135,7 +132,7 @@ export default function AuthProvider({
   };
 
   useEffect(() => {
-    const subscriber = auth().onAuthStateChanged(handleAuthStateChanged);
+    const subscriber = onUserAuthStateChanged(handleAuthStateChanged);
 
     return subscriber;
   }, []);

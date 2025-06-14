@@ -14,7 +14,7 @@ import Subscribe from '@components/Subscribe/Subscribe';
 
 import { FREE_MESSAGE_COUNT, PLAYGROUND_MESSAGE_COUNT } from '@config';
 
-type Mode = 'signup' | 'login';
+type Mode = 'signup' | 'login' | 'forgot-password';
 
 export default function Index() {
   const {
@@ -45,7 +45,7 @@ export default function Index() {
       });
     } else if (Platform.OS === 'android') {
       Purchases.configure({
-        apiKey: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_PUBLIC_API_KEY!,
+        apiKey: process.env.EXPO_PUBLIC_REVENUECAT_GOOGLE_PUBLIC_API_KEY!,
       });
     }
   }, [user]);

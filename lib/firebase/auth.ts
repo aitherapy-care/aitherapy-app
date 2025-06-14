@@ -1,38 +1,43 @@
-import auth from '@react-native-firebase/auth';
-import firestore from '@react-native-firebase/firestore';
+import ReactNativeAsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  confirmPasswordReset,
+  createUserWithEmailAndPassword,
+  fetchSignInMethodsForEmail,
+  NextOrObserver,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  signInWithCustomToken,
+  signInWithEmailAndPassword,
+  signOut,
+  User,
+  verifyPasswordResetCode,
+} from 'firebase/auth';
+import { getReactNativePersistence, initializeAuth } from 'firebase/auth';
+import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
-import type { FirebaseUser } from '../types';
+import { fetchWithCookies } from '../utils';
+import { firebaseApp } from './firebase';
+import { setUserDocument } from './firestore';
 
-export async function createUserWithEmailAndPassword(
-  name: string,
-  email: string,
-  password: string,
-) {
-  if (!email || !name || !password) {
-    throw new Error('Missing data');
-  }
+export const auth = initializeAuth(firebaseApp, {
+  persistence: getReactNativePersistence(ReactNativeAsyncStorage),
+});
 
+export async function signInUserWithCustomToken(customToken: string) {
   try {
-    const { user } = await auth().createUserWithEmailAndPassword(
-      email,
-      password,
-    );
+    const res = await signInWithCustomToken(auth, customToken);
+    console.log('res :>> ', res);
 
-    if (!user) return;
+    console.log('auth.currentUser :>> ', auth.currentUser);
 
-    await firestore()
-      .collection('users')
-      .doc(user.uid)
-      .set({
-        name,
-        email,
-        signupDate: firestore.FieldValue.serverTimestamp(),
-        lastLogin: firestore.FieldValue.serverTimestamp(),
-        signupMethods: firestore.FieldValue.arrayUnion('emailAndPassword'),
-        isSubscriptionActive: false,
-      } as FirebaseUser);
+    if (!auth.currentUser) return;
 
-    const idToken = await auth().currentUser?.getIdToken();
+    const { uid } = auth.currentUser;
+    const idToken = await auth.currentUser?.getIdToken();
+
+    await setUserDocument(uid, {
+      lastLogin: new Date(),
+    });
 
     return idToken;
   } catch (error) {
@@ -44,23 +49,46 @@ export async function signInUserWithEmailAndPassword(
   email: string,
   password: string,
 ) {
-  if (!email || !password) {
-    throw new Error('Missing email or password');
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+
+    if (!auth.currentUser) return;
+
+    const { uid } = auth.currentUser;
+    const idToken = await auth.currentUser?.getIdToken();
+
+    await setUserDocument(uid, {
+      lastLogin: new Date(),
+    });
+
+    return idToken;
+  } catch (error) {
+    throw error;
   }
+}
+
+export async function signUpUserWithEmailAndPassword(
+  email: string,
+  password: string,
+  name: string,
+) {
+  if (!email || !password) throw new Error('Email and password are required');
 
   try {
-    const { user } = await auth().signInWithEmailAndPassword(email, password);
+    const { user } = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password,
+    );
+    const idToken = await user.getIdToken();
 
-    if (!user) return;
-
-    await firestore()
-      .collection('users')
-      .doc(user.uid)
-      .set({
-        lastLogin: firestore.FieldValue.serverTimestamp(),
-      } as FirebaseUser);
-
-    const idToken = auth().currentUser?.getIdToken();
+    await setUserDocument(user.uid, {
+      email,
+      name,
+      isSubscriptionActive: false,
+      signupDate: serverTimestamp(),
+      signupMethods: arrayUnion('emailAndPassword'),
+    });
 
     return idToken;
   } catch (error) {
@@ -70,14 +98,14 @@ export async function signInUserWithEmailAndPassword(
 
 export async function sendPasswordResetEmailTo(email: string) {
   try {
-    await auth().sendPasswordResetEmail(email);
+    await sendPasswordResetEmail(auth, email);
   } catch (error) {
     console.error('Error sending password reset email', error);
   }
 }
 
 export async function verifyResetPassword(actionCode: string) {
-  return auth().verifyPasswordResetCode(actionCode);
+  return verifyPasswordResetCode(auth, actionCode);
 }
 
 export async function confirmResetPassword(
@@ -85,12 +113,21 @@ export async function confirmResetPassword(
   newPassword: string,
 ) {
   try {
-    await auth().confirmPasswordReset(actionCode, newPassword);
+    await confirmPasswordReset(auth, actionCode, newPassword);
   } catch (error) {
     console.error(`New password couldn't be set`, error);
   }
 }
 
 export async function fetchSignInMethods(email: string) {
-  return auth().fetchSignInMethodsForEmail(email);
+  return fetchSignInMethodsForEmail(auth, email);
+}
+
+export function onUserAuthStateChanged(observer: NextOrObserver<User>) {
+  return onAuthStateChanged(auth, observer);
+}
+
+export async function signoutUser() {
+  await signOut(auth);
+  await fetchWithCookies('/api/logout');
 }

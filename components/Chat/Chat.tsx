@@ -165,7 +165,10 @@ export default function Chat({
       api: process.env.EXPO_PUBLIC_CHAT_API_URL,
       body,
       onFinish,
+      onError: error => console.error(error, 'ERROR'),
     });
+
+  console.log('messages :>> ', messages);
 
   useEffect(() => {
     if (userPlaygroundMessages.length || aitPlaygroundMessages.length) {
@@ -291,7 +294,7 @@ export default function Chat({
         keyboardVerticalOffset={64}
       >
         <ScrollView
-          className="flex flex-1 flex-col bg-transparent px-12 py-4"
+          className="flex flex-1 flex-col bg-transparent px-6 py-4"
           contentContainerClassName="flex-col grow-[1] gap-4 justify-end pb-3"
           ref={messagesRef}
           onScroll={handleScroll}

@@ -42,10 +42,10 @@ export default function Subscribe({
   return (
     <SafeAreaView className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 animate-fadeIn items-center">
       <Pressable
-        className="absolute right-6 top-24 z-50 text-gray-500"
+        className="absolute right-6 top-12 z-50 text-gray-500"
         onPress={() => setShowSubscribe(false)}
       >
-        <X size={24} />
+        <X size={24} color="#6B7280" />
       </Pressable>
       {/* Background View */}
       <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-screen w-full bg-white opacity-100" />

@@ -9,10 +9,11 @@ import { Link } from 'expo-router';
 
 import { AuthContext } from '@context/authContext';
 import aitLogo from '@images/ait-logo.png';
-import auth from '@react-native-firebase/auth';
 import { MessageSquareHeart, UserCog } from 'lucide-react-native';
 
 import { useUserStore } from '@store/userStore';
+
+import { signoutUser } from '@/lib/firebase/auth';
 
 type SidebarProps = {
   isOpen?: boolean;
@@ -23,12 +24,9 @@ export default function Sidebar({
   isOpen = false,
   closeSidebar,
 }: SidebarProps) {
-  const { isUserSubscribed } = useContext(AuthContext);
+  const { isUserSubscribed, user } = useContext(AuthContext);
 
-  const currentUser = auth().currentUser;
-
-  const { clearTodaysMessages, subscriptionManagementURL, todaysMessages } =
-    useUserStore();
+  const { clearTodaysMessages, subscriptionManagementURL } = useUserStore();
 
   const handleManageSubscriptionPress = async () => {
     await Linking.openURL(subscriptionManagementURL);
@@ -38,8 +36,9 @@ export default function Sidebar({
     if (!Purchases.isAnonymous()) {
       await Purchases.logOut();
     }
+    closeSidebar();
     clearTodaysMessages();
-    auth().signOut();
+    signoutUser();
   };
 
   return (
@@ -62,7 +61,7 @@ export default function Sidebar({
         <View className={`w-full flex-1 flex-col gap-4 bg-transparent`}>
           <Image source={aitLogo} className="h-[41px] w-[51px] self-center" />
           <Text className="self-center font-poppins-medium text-base text-black">
-            {currentUser?.email}
+            {user?.email}
           </Text>
           <View>
             {isUserSubscribed ? (
@@ -78,7 +77,7 @@ export default function Sidebar({
             ) : null}
 
             <Link
-              href={`https://form.jotform.com/242607579855168?name=${currentUser?.displayName || ''}&email=${currentUser?.email}`}
+              href={`https://form.jotform.com/242607579855168?name=${user?.displayName || ''}&email=${user?.email}`}
               asChild
             >
               <Pressable className="flex flex-row items-center justify-start gap-2 p-4 active:bg-slate-200">

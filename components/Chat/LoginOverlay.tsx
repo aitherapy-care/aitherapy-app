@@ -71,7 +71,7 @@ export default function LoginOverlay({ toggleMode }: LoginOverlayProps) {
     <AnimatedSafeAreaView
       entering={FadeIn.duration(300)}
       exiting={FadeOut.duration(300)}
-      className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 items-center"
+      className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-full w-full flex-1 items-center"
     >
       {isPending ? (
         <ActivityIndicator
