@@ -73,17 +73,19 @@ export default function Signin() {
       <Link href="/" asChild>
         <Pressable className="absolute left-4 top-10 flex flex-row items-center justify-center">
           <ChevronLeft color="white" size={16} />
-          <Text className="font-poppins text-white">Back</Text>
+          <Text className="font-poppins text-sm text-white sm:text-base">
+            Back
+          </Text>
         </Pressable>
       </Link>
       <View className="ml-4 flex w-[80%] flex-col gap-5 self-center">
         <View className="flex flex-row items-center justify-start gap-5">
           <Image source={aitLogoWhite} className="h-10 w-[45px]" />
           <View className="flex flex-col">
-            <Text className="font-poppins-medium text-[24px] text-white">
+            <Text className="font-poppins-medium text-2xl text-white sm:text-3xl">
               Login
             </Text>
-            <Text className="font-poppins text-base leading-6 text-white">
+            <Text className="font-poppins text-lg leading-6 text-white sm:text-xl">
               Welcome back
             </Text>
           </View>
@@ -94,7 +96,7 @@ export default function Signin() {
       <View className="flex-row items-center">
         <View className="h-[1px] flex-1 bg-white" />
         <View>
-          <Text className="mx-2 text-center font-poppins text-base text-white">
+          <Text className="mx-2 text-center font-poppins text-sm text-white sm:text-base">
             &nbsp;or&nbsp;
           </Text>
         </View>
@@ -143,7 +145,7 @@ export default function Signin() {
         className="flex w-full flex-row justify-center rounded-lg bg-white py-4 text-center"
         onPress={handleSigninPress}
       >
-        <Text className="font-poppins-medium text-base text-primary">
+        <Text className="font-poppins-medium text-base text-primary sm:text-lg">
           Login
         </Text>
       </Pressable>
@@ -157,7 +159,7 @@ export default function Signin() {
       >
         Forgot password?
       </Link>
-      <Text className="mt-4 self-center font-poppins text-base text-white">
+      <Text className="mt-4 self-center font-poppins text-base text-white sm:text-lg">
         Don't have an account?{' '}
         <Link className="underline" href={{ pathname: '/(auth)/sign-up' }}>
           Sign Up

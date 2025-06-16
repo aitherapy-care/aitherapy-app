@@ -66,9 +66,9 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
       className={`flex h-10 w-full flex-row items-center justify-center gap-2 rounded-full ${whiteText ? 'bg-primary active:opacity-90' : 'bg-white active:bg-slate-200'} px-8 py-2`}
       onPress={handlePress}
     >
-      <GoogleLogoSvg width={14} height={14} />
+      <GoogleLogoSvg width={16} height={16} />
       <Text
-        className={`font-poppins-semibold text-base ${whiteText ? 'text-white' : 'text-primary'}`}
+        className={`font-poppins-semibold text-base sm:text-lg ${whiteText ? 'text-white' : 'text-primary'}`}
       >
         Continue with Google
       </Text>

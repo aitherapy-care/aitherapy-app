@@ -326,7 +326,7 @@ export default function Chat({
           {!isSubscriptionRequired ? (
             <>
               <TextInput
-                className="h-auto max-h-32 flex-1 rounded-xl border-[1px] border-slate-400 bg-white px-4 py-2 pb-2 text-base focus:border-primary"
+                className="h-auto max-h-32 flex-1 rounded-xl border-[1px] border-slate-400 bg-white px-4 py-2 pb-2 text-base focus:border-primary sm:text-lg"
                 placeholder="Message aitherapy..."
                 multiline
                 autoFocus
@@ -357,7 +357,7 @@ export default function Chat({
               onPress={() => setShowSubscribe(true)}
               className="rounded-lg bg-primary px-4 py-2"
             >
-              <Text className="font-poppins-semibold text-white">
+              <Text className="font-poppins-semibold text-base text-white sm:text-lg">
                 Get Unlimited Messaging!
               </Text>
             </TouchableOpacity>

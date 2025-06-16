@@ -60,7 +60,7 @@ export default function Sidebar({
       >
         <View className={`w-full flex-1 flex-col gap-4 bg-transparent`}>
           <Image source={aitLogo} className="h-[41px] w-[51px] self-center" />
-          <Text className="self-center font-poppins-medium text-base text-black">
+          <Text className="self-center font-poppins-medium text-base text-black sm:text-lg">
             {user?.email}
           </Text>
           <View>
@@ -70,7 +70,7 @@ export default function Sidebar({
                 onPress={handleManageSubscriptionPress}
               >
                 <UserCog size={24} color="#3664FD" />
-                <Text className="font-poppins-medium text-base text-black">
+                <Text className="font-poppins-medium text-base text-black sm:text-lg">
                   Manage My Subscription
                 </Text>
               </Pressable>
@@ -82,7 +82,7 @@ export default function Sidebar({
             >
               <Pressable className="flex flex-row items-center justify-start gap-2 p-4 active:bg-slate-200">
                 <MessageSquareHeart size={24} color="#3664FD" />
-                <Text className="font-poppins-medium text-base text-black">
+                <Text className="font-poppins-medium text-base text-black sm:text-lg">
                   Give Feedback
                 </Text>
               </Pressable>
@@ -93,16 +93,19 @@ export default function Sidebar({
               className="w-full rounded-full bg-primary"
               onPress={handleLogoutPress}
             >
-              <Text className="px-4 py-2 font-poppins-medium text-base text-white">
+              <Text className="px-4 py-2 font-poppins-medium text-base text-white sm:text-lg">
                 Log Out
               </Text>
             </Pressable>
-            <Text className="mt-2 font-poppins-bold text-base text-black">
+            <Text className="mt-2 font-poppins-bold text-base text-black sm:text-lg">
               Anytime, Anywhere
             </Text>
             <View className="flex flex-row items-center gap-1">
-              <Image source={aitLogo} className="h-4 w-5" />
-              <Text className="font-poppins-bold text-[16px] text-black">
+              <Image
+                source={aitLogo}
+                className="h-[16px] w-[20px] sm:h-[24px] sm:w-[30px]"
+              />
+              <Text className="font-poppins-bold text-base text-black sm:text-lg">
                 <Text className="text-primary">ai</Text>therapy
               </Text>
             </View>

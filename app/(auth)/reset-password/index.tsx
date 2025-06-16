@@ -75,7 +75,9 @@ export default function ResetPassword() {
       <Link href="/(auth)/sign-in" asChild>
         <Pressable className="absolute left-4 top-10 flex flex-row items-center justify-center">
           <ChevronLeft color="white" size={16} />
-          <Text className="font-poppins text-white">Back</Text>
+          <Text className="font-poppins text-sm text-white sm:text-base">
+            Back
+          </Text>
         </Pressable>
       </Link>
       {isLoading ? (
@@ -88,11 +90,11 @@ export default function ResetPassword() {
         <View className="flex flex-row items-center justify-start gap-5">
           <Image source={aitLogoWhite} className="h-10 w-[45px]" />
           <View className="flex flex-col">
-            <Text className="font-poppins-medium text-[24px] text-white">
+            <Text className="font-poppins-medium text-2xl text-white sm:text-3xl">
               Reset Password
             </Text>
             {!isEmailSent ? (
-              <Text className="font-poppins text-base leading-6 text-white">
+              <Text className="font-poppins text-base leading-6 text-white sm:text-lg">
                 Enter your email to reset
               </Text>
             ) : null}
@@ -101,7 +103,7 @@ export default function ResetPassword() {
       </View>
       <View className="w-full flex-col gap-2">
         {isEmailSent ? (
-          <Text className="w-[80%] self-center font-poppins text-base leading-6 text-white">
+          <Text className="w-[80%] self-center font-poppins text-base leading-6 text-white sm:text-lg">
             We have sent you an email with a link to reset your password. Please
             check your email.
           </Text>
@@ -132,7 +134,7 @@ export default function ResetPassword() {
           className="flex w-full flex-row justify-center rounded-lg bg-white py-4 text-center"
           onPress={handleResetPress}
         >
-          <Text className="font-poppins-medium text-base text-primary">
+          <Text className="sm:Text-lg font-poppins-medium text-base text-primary">
             Send Reset Link
           </Text>
         </Pressable>

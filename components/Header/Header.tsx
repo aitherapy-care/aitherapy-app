@@ -25,8 +25,11 @@ export default function Header() {
 
   const HeaderLeft = (
     <View className="flex flex-row items-center gap-2">
-      <Image source={aitLogo} className="h-[24px] w-[30px]" />
-      <Text className="font-poppins-bold text-[21px] leading-loose">
+      <Image
+        source={aitLogo}
+        className="h-[16px] w-[20px] sm:h-[24px] sm:w-[30px]"
+      />
+      <Text className="font-poppins-bold text-lg leading-loose sm:text-xl">
         <Text className="color-primary">ai</Text>therapy
       </Text>
     </View>
@@ -39,9 +42,9 @@ export default function Header() {
           {!isUserSubscribed ? (
             <TouchableOpacity
               onPress={() => setShowSubscribe(true)}
-              className="rounded-lg bg-primary px-4 py-2"
+              className="my-2 rounded-lg bg-primary px-2 py-1"
             >
-              <Text className="font-poppins-semibold text-white">
+              <Text className="font-poppins-semibold text-base text-white sm:text-lg">
                 Upgrade to Premium
               </Text>
             </TouchableOpacity>
@@ -55,12 +58,16 @@ export default function Header() {
         <>
           <Link href={{ pathname: '/(auth)/sign-in' }} asChild>
             <TouchableOpacity className="rounded-lg border-2 border-primary bg-white px-4 py-1">
-              <Text className="font-poppins-bold text-primary">Login</Text>
+              <Text className="font-poppins-bold text-base text-primary sm:text-lg">
+                Login
+              </Text>
             </TouchableOpacity>
           </Link>
           <Link href={{ pathname: '/(auth)/sign-up' }} asChild>
             <TouchableOpacity className="rounded-lg border-2 border-primary bg-primary px-4 py-1">
-              <Text className="font-poppins-bold text-white">Signup</Text>
+              <Text className="font-poppins-bold text-base text-white sm:text-lg">
+                Signup
+              </Text>
             </TouchableOpacity>
           </Link>
         </>

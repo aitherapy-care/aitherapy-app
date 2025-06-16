@@ -82,16 +82,19 @@ export default function LoginOverlay({ toggleMode }: LoginOverlayProps) {
       <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-screen w-full bg-white opacity-90" />
       <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-8 py-12">
         <View className="flex flex-row items-center gap-2">
-          <Image source={aitLogo} className="h-[24px] w-[30px]" />
-          <Text className="font-poppins-bold text-[21px] leading-loose">
+          <Image
+            source={aitLogo}
+            className="h-[24px] w-[30px] sm:h-[36px] sm:w-[45px]"
+          />
+          <Text className="font-poppins-bold text-2xl sm:text-3xl">
             <Text className="color-primary">ai</Text>therapy
           </Text>
         </View>
         <View className="flex flex-col gap-2">
-          <Text className="text-center font-poppins-medium text-lg text-black">
+          <Text className="text-center font-poppins-medium text-lg text-black sm:text-xl">
             Log In
           </Text>
-          <Text className="text-center text-sm text-light-text">
+          <Text className="text-center text-sm text-light-text sm:text-base">
             Welcome back
           </Text>
         </View>
@@ -101,7 +104,7 @@ export default function LoginOverlay({ toggleMode }: LoginOverlayProps) {
           <View className="w-[90%] flex-row items-center">
             <View className="h-[1px] flex-1 bg-black opacity-25" />
             <View>
-              <Text className="mx-2 text-center font-poppins text-base text-black">
+              <Text className="mx-2 text-center font-poppins text-sm text-black sm:text-base">
                 &nbsp;or&nbsp;
               </Text>
             </View>
@@ -147,19 +150,19 @@ export default function LoginOverlay({ toggleMode }: LoginOverlayProps) {
             className="h-14 w-[90%] rounded-lg bg-primary px-20 py-4"
             onPress={handleLoginPress}
           >
-            <Text className="text-center font-poppins-medium text-base text-white">
+            <Text className="text-center font-poppins-medium text-base text-white sm:text-lg">
               Log In
             </Text>
           </Pressable>
           <View className="flex flex-row items-center justify-center gap-1">
-            <Text className="font-poppins text-base">
+            <Text className="font-poppins text-base sm:text-lg">
               Don&apos;t have an account?
             </Text>
             <Pressable
               className="flex items-center"
               onPress={handleSignupPress}
             >
-              <Text className="font-poppins text-base text-blue-700">
+              <Text className="font-poppins text-base text-blue-700 sm:text-lg">
                 Sign up for free
               </Text>
             </Pressable>

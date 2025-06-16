@@ -10,7 +10,7 @@ export default function Message({ content, role }: MessageProps) {
     <View
       className={`${role === 'user' ? 'self-end bg-white' : 'self-start bg-primary-light'} w-fit rounded-lg px-4 py-3 md:max-w-[70%]`}
     >
-      <Text className="break-words text-sm md:text-base">{content}</Text>
+      <Text className="break-words text-sm sm:text-base">{content}</Text>
     </View>
   );
 }

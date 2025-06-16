@@ -95,9 +95,9 @@ export default function PlanSelect() {
         >
           <View className="flex flex-row items-center gap-2">
             <RadioButton selected={selectedPlan === 'monthly'} />
-            <Text className="text-lg font-bold">Monthly</Text>
+            <Text className="text-lg font-bold sm:text-xl">Monthly</Text>
           </View>
-          <Text className="text-lg font-bold">
+          <Text className="text-lg font-bold sm:text-xl">
             {offering?.monthly?.product.pricePerMonthString} / Month
           </Text>
         </TouchableOpacity>
@@ -106,18 +106,18 @@ export default function PlanSelect() {
           activeOpacity={0.4}
           className="relative flex w-full flex-row items-center justify-between rounded-md border-4 border-primary px-4 pb-4 pt-8 text-[12px] font-bold"
         >
-          <Text className="absolute -right-1 top-0 rounded-bl-md bg-primary p-1 px-2 text-sm font-bold text-white">
+          <Text className="absolute -right-1 top-0 rounded-bl-md bg-primary p-1 px-2 text-sm font-bold text-white sm:text-base">
             2 Months Free
           </Text>
           <View className="flex flex-row items-center gap-2">
             <RadioButton selected={selectedPlan === 'annual'} />
-            <Text className="text-lg font-bold">Annual</Text>
+            <Text className="text-lg font-bold sm:text-xl">Annual</Text>
           </View>
           <View className="flex flex-col gap-1">
-            <Text className="font-bold">
+            <Text className="text-base font-bold sm:text-lg">
               {offering?.annual?.product.pricePerYearString} / Year
             </Text>
-            <Text className="text-sm">
+            <Text className="text-sm sm:text-base">
               ({offering?.annual?.product.pricePerMonthString} / Month)
             </Text>
           </View>
@@ -127,7 +127,7 @@ export default function PlanSelect() {
         onPress={subscribe}
         className="flex rounded-3xl bg-primary px-16 py-3"
       >
-        <Text className="bg-primary text-center text-lg font-bold text-white">
+        <Text className="bg-primary text-center text-lg font-bold text-white sm:text-xl">
           Select Plan
         </Text>
       </TouchableOpacity>

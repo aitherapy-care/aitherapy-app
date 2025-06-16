@@ -52,18 +52,21 @@ export default function Subscribe({
       {/* Content Container */}
       <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-10 py-12">
         <View className="flex flex-row items-center gap-2">
-          <Image source={aitLogo} className="h-[24px] w-[30px]" />
-          <Text className="font-poppins-bold text-[21px] leading-loose">
+          <Image
+            source={aitLogo}
+            className="h-[24px] w-[30px] sm:h-[36px] sm:w-[45px]"
+          />
+          <Text className="font-poppins-bold text-2xl leading-loose sm:text-3xl">
             <Text className="color-primary">ai</Text>therapy
           </Text>
         </View>
         <View className="flex flex-col gap-2">
-          <Text className="text-center font-poppins-medium text-lg text-black">
+          <Text className="text-center font-poppins-medium text-lg text-black sm:text-xl">
             {subscriptionRequired
               ? `You reached ${MAX_ALLOWED_FREE_MESSAGE_COUNT} messages a day limit`
               : 'Enjoy uninterrupted support with Aitherapy!'}
           </Text>
-          <Text className="text-center text-sm text-black">
+          <Text className="text-center text-sm text-black sm:text-base">
             {subscriptionRequired
               ? 'Unlock premium to get unlimited messages'
               : 'Talk with Aitherapy without limits'}
@@ -84,7 +87,7 @@ export default function Subscribe({
               className="flex h-full flex-col items-center justify-between gap-2 rounded-3xl bg-card py-4"
             >
               <View className="flex flex-row">{stars}</View>
-              <Text className="px-6 text-center font-poppins-medium text-[10px] leading-7">
+              <Text className="px-6 text-center font-poppins-medium text-xs leading-7 sm:text-base">
                 "{reviewer.quote}"
               </Text>
               <View className="flex items-center justify-self-end">
@@ -92,7 +95,7 @@ export default function Subscribe({
                   source={avatars[index]}
                   className="h-9 w-9 rounded-full"
                 />
-                <Text className="font-poppins-semibold text-[10px] leading-6">
+                <Text className="font-poppins-semibold text-xs leading-6 sm:text-base">
                   {reviewer.name}
                 </Text>
               </View>

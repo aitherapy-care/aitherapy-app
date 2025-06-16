@@ -106,13 +106,13 @@ export default function SetNewPassword() {
         <View className="flex flex-row items-center justify-start gap-5">
           <Image source={aitLogoWhite} className="h-10 w-[45px]" />
           <View className="flex flex-col">
-            <Text className="font-poppins-medium text-[24px] text-white">
+            <Text className="font-poppins-medium text-2xl text-white sm:text-3xl">
               {passwordResetState === 'invalidCode'
                 ? 'Invalid Reset Code'
                 : 'Set Your New Password'}
             </Text>
 
-            <Text className="font-poppins text-base leading-6 text-white">
+            <Text className="font-poppins text-base leading-6 text-white sm:text-lg">
               {passwordResetState === 'invalidCode'
                 ? 'The reset code is invalid. Please try again.'
                 : 'Please enter your new password.'}
@@ -163,7 +163,7 @@ export default function SetNewPassword() {
             className="flex w-full flex-row justify-center rounded-lg bg-white py-4 text-center"
             onPress={handleSetNewPassword}
           >
-            <Text className="font-poppins-medium text-base text-primary">
+            <Text className="font-poppins-medium text-base text-primary sm:text-lg">
               Reset Your Password
             </Text>
           </Pressable>
