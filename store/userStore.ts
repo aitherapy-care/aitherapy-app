@@ -6,6 +6,7 @@ import { mmkvStorage } from './mmkvStorage';
 export type UserState = {
   todaysMessages: number;
   aitPlaygroundMessages: string[];
+  playgroundLimitReached: Date | null;
   userPlaygroundMessages: string[];
   askedNotificationPermission: boolean;
   lastUsed: Date;
@@ -16,6 +17,7 @@ export type UserActions = {
   receiveAitMessage: () => void;
   receiveAitPlaygroundMessage: (message: string) => void;
   receiveUserPlaygroundMessage: (message: string) => void;
+  setPlaygroundLimitReached: (limitReachedDate: Date) => void;
   clearPlaygroundMessages: () => void;
   clearTodaysMessages: () => void;
   initializeStore: () => void;
@@ -32,6 +34,7 @@ export const initialState: UserState = {
   userPlaygroundMessages: [],
   askedNotificationPermission: false,
   lastUsed: new Date(),
+  playgroundLimitReached: null,
   subscriptionManagementURL: '',
 };
 
@@ -53,6 +56,10 @@ export const useUserStore = create<UserStore>()(
         set(() => ({
           aitPlaygroundMessages: [],
           userPlaygroundMessages: [],
+        })),
+      setPlaygroundLimitReached: (limitReachedDate: Date) =>
+        set(() => ({
+          playgroundLimitReached: limitReachedDate,
         })),
       clearTodaysMessages: () =>
         set(() => ({

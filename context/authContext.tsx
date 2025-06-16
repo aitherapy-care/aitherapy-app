@@ -14,10 +14,10 @@ import { fetch as expoFetch } from 'expo/fetch';
 import { storeCookies } from '@utils';
 import type { NextOrObserver, User } from 'firebase/auth';
 
-import { useUserStore } from '@store/userStore';
+import { onUserAuthStateChanged } from '@lib/firebase/auth';
+import { getUserDocumentByUserId } from '@lib/firebase/firestore';
 
-import { onUserAuthStateChanged } from '@/lib/firebase/auth';
-import { getUserDocumentByUserId } from '@/lib/firebase/firestore';
+import { useUserStore } from '@store/userStore';
 
 type AuthContextProps = {
   isInitializing: boolean;
@@ -126,9 +126,7 @@ export default function AuthProvider({
       await refreshUserSubscribed();
     }
 
-    if (isInitializing) {
-      setIsInitializing(false);
-    }
+    setIsInitializing(false);
   };
 
   useEffect(() => {

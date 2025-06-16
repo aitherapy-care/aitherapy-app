@@ -31,7 +31,36 @@ export default function Index() {
 
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
 
-  const { aitPlaygroundMessages, todaysMessages } = useUserStore();
+  const {
+    aitPlaygroundMessages,
+    todaysMessages,
+    playgroundLimitReached,
+    setPlaygroundLimitReached,
+    clearPlaygroundMessages,
+    clearTodaysMessages,
+  } = useUserStore();
+
+  useEffect(() => {
+    if (aitPlaygroundMessages.length < PLAYGROUND_MESSAGE_COUNT) return;
+
+    // If 1 day has passed since last time the limit is reached, reset playground message counter
+    if (
+      playgroundLimitReached &&
+      playgroundLimitReached?.getDate &&
+      new Date(
+        playgroundLimitReached.setDate(playgroundLimitReached.getDate() + 1),
+      ) < new Date()
+    ) {
+      clearPlaygroundMessages();
+      clearTodaysMessages();
+
+      return;
+    }
+
+    if (!playgroundLimitReached) {
+      setPlaygroundLimitReached(new Date());
+    }
+  }, [aitPlaygroundMessages.length]);
 
   useEffect(() => {
     if (!user) return;

@@ -4,8 +4,10 @@ import {
   createUserWithEmailAndPassword,
   fetchSignInMethodsForEmail,
   NextOrObserver,
+  OAuthCredential,
   onAuthStateChanged,
   sendPasswordResetEmail,
+  signInWithCredential,
   signInWithCustomToken,
   signInWithEmailAndPassword,
   signOut,
@@ -125,6 +127,10 @@ export async function fetchSignInMethods(email: string) {
 
 export function onUserAuthStateChanged(observer: NextOrObserver<User>) {
   return onAuthStateChanged(auth, observer);
+}
+
+export async function signInUserWithCredential(credential: OAuthCredential) {
+  return signInWithCredential(auth, credential);
 }
 
 export async function signoutUser() {

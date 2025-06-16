@@ -3,12 +3,12 @@ import { Pressable, Text } from 'react-native';
 import { fetch as expoFetch } from 'expo/fetch';
 
 import * as ExpoGoogleAuthentication from '@heartbot/expo-google-authentication';
-import { GoogleAuthProvider, signInWithCredential } from 'firebase/auth';
+import { storeCookies } from '@utils';
+import { GoogleAuthProvider } from 'firebase/auth';
+
+import { signInUserWithCredential } from '@lib/firebase/auth';
 
 import GoogleLogoSvg from '@assets/images/google-auth.svg';
-
-import { auth } from '@/lib/firebase/auth';
-import { storeCookies } from '@/lib/utils';
 
 type GoogleAuthButtonProps = {
   whiteText?: boolean;
@@ -16,8 +16,8 @@ type GoogleAuthButtonProps = {
 
 export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
   ExpoGoogleAuthentication.configure({
-    webClientId: process.env.WEB_CLIENT_ID!,
-    iOSClientId: process.env.IOS_CLIENT_ID!,
+    webClientId: process.env.EXPO_PUBLIC_WEB_CLIENT_ID!,
+    iOSClientId: process.env.EXPO_PUBLIC_IOS_CLIENT_ID!,
   });
 
   const handlePress = async () => {
@@ -25,7 +25,7 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
       const user = await ExpoGoogleAuthentication.login();
       const googleCredential = GoogleAuthProvider.credential(user.idToken);
 
-      const signInResult = await signInWithCredential(auth, googleCredential);
+      const signInResult = await signInUserWithCredential(googleCredential);
 
       const signInIdToken = await signInResult.user.getIdToken();
 

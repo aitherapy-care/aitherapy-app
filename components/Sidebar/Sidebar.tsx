@@ -11,9 +11,9 @@ import { AuthContext } from '@context/authContext';
 import aitLogo from '@images/ait-logo.png';
 import { MessageSquareHeart, UserCog } from 'lucide-react-native';
 
-import { useUserStore } from '@store/userStore';
+import { signoutUser } from '@lib/firebase/auth';
 
-import { signoutUser } from '@/lib/firebase/auth';
+import { useUserStore } from '@store/userStore';
 
 type SidebarProps = {
   isOpen?: boolean;
@@ -43,7 +43,7 @@ export default function Sidebar({
 
   return (
     <Modal
-      className="my-0 mr-0 h-screen"
+      className="my-0 mr-0 h-full"
       hideModalContentWhileAnimating
       useNativeDriverForBackdrop
       animationIn="slideInRight"
@@ -56,7 +56,7 @@ export default function Sidebar({
       statusBarTranslucent
     >
       <SafeAreaView
-        className={`absolute right-0 top-0 m-0 flex h-screen w-[70vw] flex-col items-start justify-start bg-white`}
+        className={`absolute right-0 top-0 m-0 flex h-full w-[70vw] flex-col items-start justify-start bg-white`}
       >
         <View className={`w-full flex-1 flex-col gap-4 bg-transparent`}>
           <Image source={aitLogo} className="h-[41px] w-[51px] self-center" />

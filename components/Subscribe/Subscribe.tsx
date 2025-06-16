@@ -3,6 +3,7 @@ import { Dimensions, Image, Pressable, Text, View } from 'react-native';
 import Carousel from 'react-native-reanimated-carousel';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@constants/freemium';
 import starImage from '@images/star.png';
 import avatarOne from '@images/userReviews/avatar-1.png';
 import avatarTwo from '@images/userReviews/avatar-2.png';
@@ -15,7 +16,6 @@ import aitLogo from '@assets/images/ait-logo.png';
 
 import PlanSelect from './PlanSelect';
 import quotes from './userReviews.json';
-import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@/constants/freemium';
 
 type SubscribeProps = {
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
