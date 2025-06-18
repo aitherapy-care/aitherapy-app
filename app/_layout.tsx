@@ -52,8 +52,6 @@ export default function RootLayout() {
     }
   }, [fontsLoaded, error, isInitializing]);
 
-  if (!fontsLoaded && !error) return null;
-
   return (
     <>
       <GestureHandlerRootView>
