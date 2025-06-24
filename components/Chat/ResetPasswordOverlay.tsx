@@ -108,7 +108,7 @@ export default function ResetPasswordOverlay({ setMode }: LoginOverlayProps) {
               className="absolute inset-0 z-50 bg-white text-primary opacity-80"
             />
           ) : null}
-          <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-full min-h-screen w-full bg-white opacity-90" />
+          <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-full min-h-screen w-full bg-white opacity-95" />
           <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-8 py-12">
             <View className="flex flex-row items-center gap-2">
               <Image
@@ -162,7 +162,7 @@ export default function ResetPasswordOverlay({ setMode }: LoginOverlayProps) {
                   className="h-14 w-[90%] rounded-lg bg-primary px-20 py-4 sm:w-1/2"
                   onPress={handleResetPress}
                 >
-                  <Text className="text-center font-poppins-medium text-base text-white sm:text-lg">
+                  <Text className="min-w-full text-center font-poppins-medium text-base text-white sm:text-lg">
                     Send Reset Link
                   </Text>
                 </Pressable>

@@ -58,14 +58,14 @@ export default function Header() {
         <>
           <Link href={{ pathname: '/(auth)/sign-in' }} asChild>
             <TouchableOpacity className="rounded-lg border-2 border-primary bg-white px-2 py-1">
-              <Text className="min-w-fit font-poppins-bold text-base text-primary sm:text-lg">
+              <Text className="min-w-full font-poppins-bold text-base text-primary sm:text-lg">
                 Log In
               </Text>
             </TouchableOpacity>
           </Link>
           <Link href={{ pathname: '/(auth)/sign-up' }} asChild>
             <TouchableOpacity className="rounded-lg border-2 border-primary bg-primary px-2 py-1">
-              <Text className="min-w-fit font-poppins-bold text-base text-white sm:text-lg">
+              <Text className="min-w-full font-poppins-bold text-base text-white sm:text-lg">
                 Sign Up
               </Text>
             </TouchableOpacity>
