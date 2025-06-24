@@ -1,5 +1,7 @@
 import { Dispatch, SetStateAction } from 'react';
 import { Dimensions, Image, Pressable, Text, View } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import Carousel from 'react-native-reanimated-carousel';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -35,75 +37,84 @@ const stars = [...Array(5)].map((_, index) => (
   />
 ));
 
+const AnimatedSafeAreaView = Animated.createAnimatedComponent(SafeAreaView);
+
 export default function Subscribe({
   setShowSubscribe,
   subscriptionRequired,
 }: SubscribeProps) {
   return (
-    <SafeAreaView className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-screen w-screen flex-1 animate-fadeIn items-center">
+    <AnimatedSafeAreaView
+      entering={FadeIn.duration(300)}
+      exiting={FadeOut.duration(300)}
+      className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-full min-h-screen w-full flex-1 items-center"
+    >
       <Pressable
         className="absolute right-6 top-12 z-50 text-gray-500"
         onPress={() => setShowSubscribe(false)}
       >
         <X size={24} color="#6B7280" />
       </Pressable>
-      {/* Background View */}
-      <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-screen w-full bg-white opacity-100" />
-      {/* Content Container */}
-      <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-10 py-12">
-        <View className="flex flex-row items-center gap-2">
-          <Image
-            source={aitLogo}
-            className="h-[24px] w-[30px] sm:h-[36px] sm:w-[45px]"
-          />
-          <Text className="font-poppins-bold text-2xl leading-loose sm:text-3xl">
-            <Text className="color-primary">ai</Text>therapy
-          </Text>
-        </View>
-        <View className="flex flex-col gap-2">
-          <Text className="text-center font-poppins-medium text-lg text-black sm:text-xl">
-            {subscriptionRequired
-              ? `You reached ${MAX_ALLOWED_FREE_MESSAGE_COUNT} messages a day limit`
-              : 'Enjoy uninterrupted support with Aitherapy!'}
-          </Text>
-          <Text className="text-center text-sm text-black sm:text-base">
-            {subscriptionRequired
-              ? 'Unlock premium to get unlimited messages'
-              : 'Talk with Aitherapy without limits'}
-          </Text>
-        </View>
-        <Carousel
-          width={width - 48}
-          height={height / 4}
-          loop
-          autoPlay
-          scrollAnimationDuration={1000}
-          autoPlayInterval={5000}
-          snapEnabled
-          data={quotes}
-          renderItem={({ index, item: reviewer }) => (
-            <View
-              key={quotes[index].id}
-              className="flex h-full flex-col items-center justify-between gap-2 rounded-3xl bg-card py-4"
-            >
-              <View className="flex flex-row">{stars}</View>
-              <Text className="px-6 text-center font-poppins-medium text-xs leading-7 sm:text-base">
-                "{reviewer.quote}"
-              </Text>
-              <View className="flex items-center justify-self-end">
-                <Image
-                  source={avatars[index]}
-                  className="h-9 w-9 rounded-full"
-                />
-                <Text className="font-poppins-semibold text-xs leading-6 sm:text-base">
-                  {reviewer.name}
+      <ScrollView
+        className="flex h-full min-h-screen w-full"
+        contentContainerClassName="items-center"
+      >
+        <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-full min-h-screen w-full bg-white opacity-90" />
+        <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-8 py-12">
+          <View className="flex flex-row items-center gap-2">
+            <Image
+              source={aitLogo}
+              className="h-[24px] w-[30px] sm:h-[36px] sm:w-[45px]"
+            />
+            <Text className="font-poppins-bold text-2xl leading-loose sm:text-3xl">
+              <Text className="color-primary">ai</Text>therapy
+            </Text>
+          </View>
+          <View className="flex flex-col gap-2">
+            <Text className="text-center font-poppins-medium text-lg text-black sm:text-xl">
+              {subscriptionRequired
+                ? `You reached ${MAX_ALLOWED_FREE_MESSAGE_COUNT} messages a day limit`
+                : 'Enjoy uninterrupted support with Aitherapy!'}
+            </Text>
+            <Text className="text-center text-sm text-black sm:text-base">
+              {subscriptionRequired
+                ? 'Unlock premium to get unlimited messages'
+                : 'Talk with Aitherapy without limits'}
+            </Text>
+          </View>
+          <Carousel
+            width={width - 48}
+            height={height / 4}
+            loop
+            autoPlay
+            scrollAnimationDuration={1000}
+            autoPlayInterval={5000}
+            snapEnabled
+            data={quotes}
+            renderItem={({ index, item: reviewer }) => (
+              <View
+                key={quotes[index].id}
+                className="flex h-full flex-col items-center justify-between gap-2 rounded-3xl bg-card py-4"
+              >
+                <View className="flex flex-row">{stars}</View>
+                <Text className="px-6 text-center font-poppins-medium text-xs leading-7 sm:text-base">
+                  "{reviewer.quote}"
                 </Text>
+                <View className="flex items-center justify-self-end">
+                  <Image
+                    source={avatars[index]}
+                    className="h-9 w-9 rounded-full"
+                  />
+                  <Text className="font-poppins-semibold text-xs leading-6 sm:text-base">
+                    {reviewer.name}
+                  </Text>
+                </View>
               </View>
-            </View>
-          )}
-        />
-        <PlanSelect />
-      </View>
-    </SafeAreaView>
+            )}
+          />
+          <PlanSelect />
+        </View>
+      </ScrollView>
+    </AnimatedSafeAreaView>
   );
 }

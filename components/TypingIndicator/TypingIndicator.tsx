@@ -78,7 +78,7 @@ export default function TypingIndicator() {
   });
 
   return (
-    <View className="mx-6 flex flex-row items-center justify-center self-start rounded-2xl bg-[#F1F5F9] px-3 py-2">
+    <View className="flex flex-row items-center justify-center self-start rounded-2xl bg-[#F1F5F9] px-3 py-2">
       <Animated.View
         className="mr-1 h-1.5 w-1.5 rounded-full bg-primary"
         style={dot1Style}

@@ -56,7 +56,7 @@ export default function Sidebar({
       statusBarTranslucent
     >
       <SafeAreaView
-        className={`absolute right-0 top-0 m-0 flex h-full w-[70vw] flex-col items-start justify-start bg-white sm:w-[60vw]`}
+        className={`absolute right-0 top-0 m-0 flex h-full w-[70vw] flex-col items-start justify-start bg-white sm:w-[33vw]`}
       >
         <View className={`w-full flex-1 flex-col gap-4 bg-transparent`}>
           <Image source={aitLogo} className="h-[41px] w-[51px] self-center" />

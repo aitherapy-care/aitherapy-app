@@ -13,6 +13,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetch as expoFetch } from 'expo/fetch';
 import * as Crypto from 'expo-crypto';
@@ -168,8 +169,6 @@ export default function Chat({
       onError: error => console.error(error, 'ERROR'),
     });
 
-  console.log('messages :>> ', messages);
-
   useEffect(() => {
     if (userPlaygroundMessages.length || aitPlaygroundMessages.length) {
       scrollToBottom(false);
@@ -283,87 +282,90 @@ export default function Chat({
     isLoading || !input.trim().length || isSignupRequired;
 
   return (
-    <ImageBackground
-      resizeMode="cover"
-      className="flex h-full w-screen flex-1 flex-col"
-      source={bgImage}
-    >
+    <SafeAreaView className="flex w-full flex-1 items-center py-2">
       <KeyboardAvoidingView
-        className="flex flex-1 flex-col gap-2"
+        className="h-full w-full flex-1 items-center"
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={64}
       >
-        <ScrollView
-          className="flex flex-1 flex-col bg-transparent px-6 py-4"
-          contentContainerClassName="flex-col grow-[1] gap-4 justify-end pb-3"
-          ref={messagesRef}
-          onScroll={handleScroll}
-          onContentSizeChange={handleContentSizeChange}
-          onTouchStart={() => {
-            isUserTouchingRef.current = true;
-          }}
-          onTouchEnd={() => {
-            isUserTouchingRef.current = false;
+        <ImageBackground
+          resizeMode="cover"
+          className="flex w-full flex-1 flex-col"
+          source={bgImage}
+        >
+          <ScrollView
+            className="bg-transparent px-6 py-8"
+            contentContainerClassName="flex-col gap-4 min-h-full py-8 justify-end"
+            ref={messagesRef}
+            onScroll={handleScroll}
+            onContentSizeChange={handleContentSizeChange}
+            onTouchStart={() => {
+              isUserTouchingRef.current = true;
+            }}
+            onTouchEnd={() => {
+              isUserTouchingRef.current = false;
 
-            // Small delay to prevent immediate scroll after touch
-            setTimeout(() => {
-              if (
-                !isUserScrollingRef.current &&
-                messages.length > 0 &&
-                isLoading
-              ) {
-                scrollToBottom(false);
-              }
-            }, 100);
-          }}
-        >
-          {mapMessagesToUI(filteredMessages)}
-        </ScrollView>
-        {isLoading ? <TypingIndicator /> : null}
-        <View
-          className={`mx-6 mb-6 flex h-auto flex-row items-center ${isSubscriptionRequired ? 'justify-center' : 'justify-start'} gap-4`}
-        >
-          {!isSubscriptionRequired ? (
-            <>
-              <TextInput
-                className="h-auto max-h-32 flex-1 rounded-xl border-[1px] border-slate-400 bg-white px-4 py-2 pb-2 text-base focus:border-primary sm:text-lg"
-                placeholder="Message aitherapy..."
-                multiline
-                autoFocus
-                textAlignVertical="top"
-                editable={
-                  !isLoading && !isSignupRequired && !isSubscriptionRequired
+              // Small delay to prevent immediate scroll after touch
+              setTimeout(() => {
+                if (
+                  !isUserScrollingRef.current &&
+                  messages.length > 0 &&
+                  isLoading
+                ) {
+                  scrollToBottom(false);
                 }
-                value={input}
-                onChange={e => {
-                  setInput(e.nativeEvent.text);
-                }}
-              />
-              <TouchableOpacity
-                className="flex h-12 w-12 items-center justify-center self-end rounded-full bg-white pl-1 shadow-sm shadow-slate-200"
-                disabled={isSendButtonDisabled}
-                onPress={handleMessageSubmit}
-              >
-                <Image
-                  source={
-                    isSendButtonDisabled ? chatSendIconDisabled : chatSendIcon
+              }, 100);
+            }}
+          >
+            {mapMessagesToUI(filteredMessages)}
+            {isLoading ? <TypingIndicator /> : null}
+          </ScrollView>
+          <View
+            className={`mx-6 my-1 flex h-auto flex-row items-center ${isSubscriptionRequired ? 'justify-center' : 'justify-start'} gap-4`}
+          >
+            {!isSubscriptionRequired ? (
+              <>
+                <TextInput
+                  className="h-auto max-h-32 flex-1 rounded-xl border-[1px] border-slate-400 bg-white px-4 py-2 pb-2 text-base focus:border-primary sm:text-lg"
+                  placeholder="Message aitherapy..."
+                  multiline
+                  disableFullscreenUI
+                  autoFocus
+                  textAlignVertical="top"
+                  editable={
+                    !isLoading && !isSignupRequired && !isSubscriptionRequired
                   }
-                  className="h-6 w-6"
+                  value={input}
+                  onChange={e => {
+                    setInput(e.nativeEvent.text);
+                  }}
                 />
+                <TouchableOpacity
+                  className="flex h-12 w-12 items-center justify-center self-end rounded-full bg-white pl-1 shadow-sm shadow-slate-200"
+                  disabled={isSendButtonDisabled}
+                  onPress={handleMessageSubmit}
+                >
+                  <Image
+                    source={
+                      isSendButtonDisabled ? chatSendIconDisabled : chatSendIcon
+                    }
+                    className="h-6 w-6"
+                  />
+                </TouchableOpacity>
+              </>
+            ) : (
+              <TouchableOpacity
+                onPress={() => setShowSubscribe(true)}
+                className="rounded-lg bg-primary px-4 py-2"
+              >
+                <Text className="font-poppins-semibold text-base text-white sm:text-lg">
+                  Get Unlimited Messaging!
+                </Text>
               </TouchableOpacity>
-            </>
-          ) : (
-            <TouchableOpacity
-              onPress={() => setShowSubscribe(true)}
-              className="rounded-lg bg-primary px-4 py-2"
-            >
-              <Text className="font-poppins-semibold text-base text-white sm:text-lg">
-                Get Unlimited Messaging!
-              </Text>
-            </TouchableOpacity>
-          )}
-        </View>
+            )}
+          </View>
+        </ImageBackground>
       </KeyboardAvoidingView>
-    </ImageBackground>
+    </SafeAreaView>
   );
 }

@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import Purchases from 'react-native-purchases';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthContext } from '@context/authContext';
 
@@ -14,7 +13,9 @@ import Subscribe from '@components/Subscribe/Subscribe';
 
 import { FREE_MESSAGE_COUNT, PLAYGROUND_MESSAGE_COUNT } from '@config';
 
-type Mode = 'signup' | 'login' | 'forgot-password';
+import ResetPasswordOverlay from '@/components/Chat/ResetPasswordOverlay';
+
+export type Mode = 'signup' | 'login' | 'forgot-password';
 
 export default function Index() {
   const {
@@ -41,15 +42,16 @@ export default function Index() {
   } = useUserStore();
 
   useEffect(() => {
-    if (aitPlaygroundMessages.length < PLAYGROUND_MESSAGE_COUNT) return;
+    if (aitPlaygroundMessages.length < PLAYGROUND_MESSAGE_COUNT) {
+      setPlaygroundLimitReached(0);
+
+      return;
+    }
 
     // If 1 day has passed since last time the limit is reached, reset playground message counter
     if (
       playgroundLimitReached &&
-      playgroundLimitReached?.getDate &&
-      new Date(
-        playgroundLimitReached.setDate(playgroundLimitReached.getDate() + 1),
-      ) < new Date()
+      playgroundLimitReached + 24 * 60 * 60 * 100 < Date.now()
     ) {
       clearPlaygroundMessages();
       clearTodaysMessages();
@@ -58,7 +60,7 @@ export default function Index() {
     }
 
     if (!playgroundLimitReached) {
-      setPlaygroundLimitReached(new Date());
+      setPlaygroundLimitReached(Date.now());
     }
   }, [aitPlaygroundMessages.length]);
 
@@ -85,49 +87,42 @@ export default function Index() {
 
     setShowSubscribe(true);
     setSubscriptionRequired(true);
-  }, [todaysMessages]);
-
-  const toggleMode = () => {
-    if (mode === 'login') {
-      setMode('signup');
-      return;
-    }
-
-    setMode('login');
-  };
+  }, [todaysMessages, user]);
 
   const showSignupOverlay =
     !isInitializing &&
     !user &&
     aitPlaygroundMessages.length >= PLAYGROUND_MESSAGE_COUNT;
 
+  const getOverlayByMode = () => {
+    if (mode === 'login') return <LoginOverlay setMode={setMode} />;
+
+    if (mode === 'signup') return <SignupOverlay setMode={setMode} />;
+
+    return <ResetPasswordOverlay setMode={setMode} />;
+  };
+
+  console.log('showSubscribe :>> ', showSubscribe);
+
   return (
     <>
-      {showSignupOverlay ? (
-        mode === 'login' ? (
-          <LoginOverlay toggleMode={toggleMode} />
-        ) : (
-          <SignupOverlay toggleMode={toggleMode} />
-        )
+      {showSignupOverlay ? getOverlayByMode() : null}
+      {showSubscribe ? (
+        <Subscribe
+          setShowSubscribe={setShowSubscribe}
+          subscriptionRequired={subscriptionRequired}
+        />
       ) : null}
-      {showSubscribe && subscriptionRequired ? (
-        <Subscribe setShowSubscribe={setShowSubscribe} subscriptionRequired />
-      ) : null}
-      {showSubscribe && !subscriptionRequired ? (
-        <Subscribe setShowSubscribe={setShowSubscribe} />
-      ) : null}
-      <SafeAreaView className="h-full flex-col">
-        {user ? (
-          <Chat
-            userName={(nameInDb || user?.displayName) as string}
-            userHistory={chatHistory}
-            uid={user.uid}
-            isSubscriptionRequired={subscriptionRequired}
-          />
-        ) : (
-          <Chat isSignupRequired={showSignupOverlay} isPlayground />
-        )}
-      </SafeAreaView>
+      {user ? (
+        <Chat
+          userName={(nameInDb || user?.displayName) as string}
+          userHistory={chatHistory}
+          uid={user.uid}
+          isSubscriptionRequired={subscriptionRequired}
+        />
+      ) : (
+        <Chat isSignupRequired={showSignupOverlay} isPlayground />
+      )}
     </>
   );
 }

@@ -83,7 +83,7 @@ export default function Signin() {
           <Image source={aitLogoWhite} className="h-10 w-[45px]" />
           <View className="flex flex-col">
             <Text className="font-poppins-medium text-2xl text-white sm:text-3xl">
-              Login
+              Log In
             </Text>
             <Text className="font-poppins text-lg leading-6 text-white sm:text-xl">
               Welcome back

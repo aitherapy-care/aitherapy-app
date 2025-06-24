@@ -91,7 +91,7 @@ export default function PlanSelect() {
         <TouchableOpacity
           onPress={() => setSelectedPlan('monthly')}
           activeOpacity={0.4}
-          className="flex w-full flex-row items-center justify-between rounded-md border-2 border-black p-4 font-bold"
+          className="flex w-full flex-row items-center justify-between rounded-md border-2 border-black p-4 font-bold sm:w-2/3"
         >
           <View className="flex flex-row items-center gap-2">
             <RadioButton selected={selectedPlan === 'monthly'} />
@@ -104,7 +104,7 @@ export default function PlanSelect() {
         <TouchableOpacity
           onPress={() => setSelectedPlan('annual')}
           activeOpacity={0.4}
-          className="relative flex w-full flex-row items-center justify-between rounded-md border-4 border-primary px-4 pb-4 pt-8 text-[12px] font-bold"
+          className="relative flex w-full flex-row items-center justify-between rounded-md border-4 border-primary px-4 pb-4 pt-8 text-[12px] font-bold sm:w-2/3"
         >
           <Text className="absolute -right-1 top-0 rounded-bl-md bg-primary p-1 px-2 text-sm font-bold text-white sm:text-base">
             2 Months Free
