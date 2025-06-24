@@ -80,7 +80,7 @@ export default function Signin() {
       </Link>
       <View className="ml-4 flex w-[80%] flex-col gap-5 self-center">
         <View className="flex flex-row items-center justify-start gap-5">
-          <Image source={aitLogoWhite} className="h-10 w-[45px]" />
+          <Image source={aitLogoWhite} className="h-10 w-[50px]" />
           <View className="flex flex-col">
             <Text className="font-poppins-medium text-2xl text-white sm:text-3xl">
               Log In

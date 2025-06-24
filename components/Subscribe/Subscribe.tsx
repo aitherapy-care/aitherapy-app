@@ -64,7 +64,7 @@ export default function Subscribe({
           <View className="flex flex-row items-center gap-2">
             <Image
               source={aitLogo}
-              className="h-[24px] w-[30px] sm:h-[36px] sm:w-[45px]"
+              className="h-[24px] w-[30px] sm:h-[36px] sm:w-[50px]"
             />
             <Text className="font-poppins-bold text-2xl leading-loose sm:text-3xl">
               <Text className="color-primary">ai</Text>therapy

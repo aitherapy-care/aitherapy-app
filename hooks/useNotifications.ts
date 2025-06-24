@@ -92,7 +92,8 @@ async function registerForNotifications(
 
 async function scheduleInactivityNotification(days: number, message: string) {
   const triggerDate = new Date();
-  triggerDate.setDate(triggerDate.getDate() + days);
+  // triggerDate.setDate(triggerDate.getDate() + days);
+  triggerDate.setMinutes(triggerDate.getMinutes() + days);
 
   await Notifications.scheduleNotificationAsync({
     identifier: NOTIFICATION_ID,
