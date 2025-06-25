@@ -44,8 +44,12 @@ export default function Sidebar({
   return (
     <Modal
       className="my-0 mr-0 h-full"
-      backdropTransitionOutTiming={100}
+      backdropTransitionOutTiming={200}
+      backdropOpacity={0.5}
+      useNativeDriver
       useNativeDriverForBackdrop
+      animationInTiming={200}
+      animationOutTiming={200}
       animationIn="slideInRight"
       animationOut="slideOutRight"
       isVisible={isOpen}
