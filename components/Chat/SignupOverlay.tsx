@@ -127,7 +127,7 @@ export default function SignupOverlay({ setMode }: SignupOverlayProps) {
               </Text>
             </View>
             <View className="flex w-[80%] flex-col items-center gap-4">
-              <View className="flex w-full sm:w-1/2">
+              <View className="flex w-full gap-2 sm:w-1/2">
                 <AppleAuthButton />
                 <GoogleAuthButton whiteText />
               </View>

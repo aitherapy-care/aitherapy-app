@@ -294,7 +294,7 @@ export default function Chat({
       <KeyboardAvoidingView
         className="h-full w-full flex-1 items-center"
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={64}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 64}
       >
         <ImageBackground
           resizeMode="cover"
