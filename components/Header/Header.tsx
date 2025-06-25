@@ -24,27 +24,23 @@ export default function Header() {
   };
 
   const HeaderLeft = (
-    <View className="flex flex-row items-center gap-1">
+    <View className="flex flex-1 flex-row items-center gap-2">
       <Image
         source={aitLogo}
         className="h-[16px] w-[20px] sm:h-[24px] sm:w-[30px]"
       />
       <Text
-        textBreakStrategy="simple"
-        className="text-lg leading-loose sm:text-xl"
-        style={{ fontFamily: 'Poppins-Bold' }}
+        className="grow font-poppins-bold text-lg leading-loose sm:text-xl"
+        style={{ fontWeight: 'semibold' }}
       >
-        <Text className="color-primary" textBreakStrategy="simple">
-          {' '}
-          ai
-        </Text>
+        <Text className="color-primary">ai</Text>
         therapy
       </Text>
     </View>
   );
 
   const HeaderRight = (
-    <View className="my-2 flex flex-row items-center gap-2">
+    <View className="my-2 flex flex-1 flex-row items-center justify-end gap-2">
       {!!user ? (
         <>
           {!isUserSubscribed ? (
@@ -52,7 +48,7 @@ export default function Header() {
               onPress={() => setShowSubscribe(true)}
               className="rounded-lg bg-primary px-2 py-1"
             >
-              <Text className="min-w-fit font-poppins-semibold text-base text-white sm:text-lg">
+              <Text className="w-full text-center font-poppins-semibold text-base text-white sm:text-lg">
                 Upgrade to Premium
               </Text>
             </TouchableOpacity>
@@ -64,22 +60,17 @@ export default function Header() {
         </>
       ) : (
         <>
+          <Text className="grow-[2] sm:grow-[4]" />
           <Link href={{ pathname: '/(auth)/sign-in' }} asChild>
-            <TouchableOpacity className="rounded-lg border-2 border-primary bg-white px-2 py-1">
-              <Text
-                textBreakStrategy="simple"
-                className="min-w-fit font-poppins-bold text-base text-primary sm:text-lg"
-              >
+            <TouchableOpacity className="grow-[2] rounded-lg border-2 border-primary bg-white px-2 py-1 sm:grow-[1]">
+              <Text className="w-full text-center font-poppins-bold text-base text-primary sm:text-lg">
                 Log In
               </Text>
             </TouchableOpacity>
           </Link>
           <Link href={{ pathname: '/(auth)/sign-up' }} asChild>
-            <TouchableOpacity className="rounded-lg border-2 border-primary bg-primary px-2 py-1">
-              <Text
-                textBreakStrategy="simple"
-                className="min-w-fit font-poppins-bold text-base text-white sm:text-lg"
-              >
+            <TouchableOpacity className="grow-[3] rounded-lg border-2 border-primary bg-primary px-2 py-1 sm:grow-[1]">
+              <Text className="w-full text-center font-poppins-bold text-base text-white sm:text-lg">
                 Sign Up
               </Text>
             </TouchableOpacity>

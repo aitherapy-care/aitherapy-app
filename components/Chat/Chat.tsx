@@ -269,11 +269,13 @@ export default function Chat({
     handleSetNewHistory(createMessage({ content: input, role: 'user' }));
 
     scheduleInactivityNotification(
-      3,
+      // 3,
+      5,
       "Remember, I'm always here when you need to talk.",
     );
     scheduleInactivityNotification(
-      5,
+      // 5,
+      10,
       "Haven't checked in for a while. Let's chat whenever you're ready.",
     );
     scheduleInactivityNotification(
