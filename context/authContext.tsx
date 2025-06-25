@@ -81,12 +81,12 @@ export default function AuthProvider({
     }
   };
 
-  const getUserDetails = async (user: User | null) => {
+  const getUserDetails = async (user: User) => {
     if (!user) return;
 
-    const { customerInfo } = await Purchases.logIn(user.uid);
-
     const idToken = await user.getIdToken();
+
+    console.log('idToken :>> ', idToken);
 
     const response = await expoFetch(
       `${process.env.EXPO_PUBLIC_API_URL}/login`,
@@ -100,6 +100,8 @@ export default function AuthProvider({
     storeCookies(response);
 
     const userSnapshot = await getUserDocumentByUserId(user.uid);
+
+    console.log('userSnapshot :>> ', userSnapshot);
     const name = userSnapshot.data()?.name;
     setNameInDb(name || '');
 
@@ -110,21 +112,20 @@ export default function AuthProvider({
     const historyData = await historyResponse.json();
     setChatHistory(historyData?.userHistory);
 
-    if (customerInfo.managementURL) {
-      setSubscriptionManagementURL(customerInfo.managementURL);
-    }
-
     initializeStore();
   };
 
   const handleAuthStateChanged: NextOrObserver<User> = async user => {
     setUser(user);
 
-    await getUserDetails(user);
+    if (!user) {
+      setIsInitializing(false);
 
-    if (user) {
-      await refreshUserSubscribed();
+      return;
     }
+
+    await getUserDetails(user);
+    await refreshUserSubscribed();
 
     setIsInitializing(false);
   };

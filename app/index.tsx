@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import Purchases from 'react-native-purchases';
 
 import { AuthContext } from '@context/authContext';
+import { User } from 'firebase/auth';
 
 import { useUserStore } from '@store/userStore';
 
@@ -39,6 +40,7 @@ export default function Index() {
     setPlaygroundLimitReached,
     clearPlaygroundMessages,
     clearTodaysMessages,
+    setSubscriptionManagementURL,
   } = useUserStore();
 
   useEffect(() => {
@@ -66,6 +68,18 @@ export default function Index() {
     }
   }, [aitPlaygroundMessages.length]);
 
+  const getCustomerInfo = async (user: User) => {
+    try {
+      const { customerInfo } = await Purchases.logIn(user.uid);
+      console.log('customerInfo :>> ', customerInfo);
+      if (customerInfo.managementURL) {
+        setSubscriptionManagementURL(customerInfo.managementURL);
+      }
+    } catch (err: unknown) {
+      console.log('err :>> ', err);
+    }
+  };
+
   useEffect(() => {
     if (!user) return;
 
@@ -81,6 +95,8 @@ export default function Index() {
         apiKey: process.env.EXPO_PUBLIC_REVENUECAT_GOOGLE_PUBLIC_API_KEY!,
       });
     }
+
+    getCustomerInfo(user);
   }, [user]);
 
   useEffect(() => {

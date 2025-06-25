@@ -24,16 +24,21 @@ export default function Header() {
   };
 
   const HeaderLeft = (
-    <View className="flex flex-row items-center gap-2">
+    <View className="flex flex-row items-center gap-1">
       <Image
         source={aitLogo}
         className="h-[16px] w-[20px] sm:h-[24px] sm:w-[30px]"
       />
       <Text
         textBreakStrategy="simple"
-        className="font-poppins-bold text-lg leading-loose sm:text-xl"
+        className="text-lg leading-loose sm:text-xl"
+        style={{ fontFamily: 'Poppins-Bold' }}
       >
-        <Text className="color-primary">ai</Text>therapy
+        <Text className="color-primary" textBreakStrategy="simple">
+          {' '}
+          ai
+        </Text>
+        therapy
       </Text>
     </View>
   );
