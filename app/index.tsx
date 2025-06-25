@@ -44,8 +44,6 @@ export default function Index() {
   } = useUserStore();
 
   useEffect(() => {
-    clearPlaygroundMessages();
-    clearTodaysMessages();
     if (aitPlaygroundMessages.length < PLAYGROUND_MESSAGE_COUNT) {
       setPlaygroundLimitReached(0);
 

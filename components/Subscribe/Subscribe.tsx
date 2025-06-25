@@ -5,7 +5,6 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import Carousel from 'react-native-reanimated-carousel';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { MAX_ALLOWED_FREE_MESSAGE_COUNT } from '@constants/freemium';
 import starImage from '@images/star.png';
 import avatarOne from '@images/userReviews/avatar-1.png';
 import avatarTwo from '@images/userReviews/avatar-2.png';
@@ -13,6 +12,8 @@ import avatarThree from '@images/userReviews/avatar-3.png';
 import avatarFour from '@images/userReviews/avatar-4.png';
 import avatarFive from '@images/userReviews/avatar-5.png';
 import { X } from 'lucide-react-native';
+
+import { FREE_MESSAGE_COUNT } from '@lib/config';
 
 import aitLogo from '@assets/images/ait-logo.png';
 
@@ -74,7 +75,7 @@ export default function Subscribe({
           <View className="flex flex-col gap-2">
             <Text className="text-center font-poppins-medium text-lg text-black sm:text-xl">
               {subscriptionRequired
-                ? `You reached ${MAX_ALLOWED_FREE_MESSAGE_COUNT} messages a day limit`
+                ? `You reached ${FREE_MESSAGE_COUNT * 2} messages a day limit`
                 : 'Enjoy uninterrupted support with Aitherapy!'}
             </Text>
             <Text className="text-center text-sm text-black sm:text-base">
