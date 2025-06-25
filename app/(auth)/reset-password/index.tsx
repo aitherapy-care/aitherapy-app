@@ -86,59 +86,61 @@ export default function ResetPassword() {
           size="small"
         />
       ) : null}
-      <View className="ml-4 flex w-[80%] flex-col gap-5 self-center">
-        <View className="flex flex-row items-center justify-start gap-5">
-          <Image source={aitLogoWhite} className="h-10 w-[50px]" />
-          <View className="flex flex-col">
-            <Text className="font-poppins-medium text-2xl text-white sm:text-3xl">
-              Reset Password
-            </Text>
-            {!isEmailSent ? (
-              <Text className="font-poppins text-base leading-6 text-white sm:text-lg">
-                Enter your email to reset
+      <View className="flex h-full w-full flex-col items-start justify-center gap-5 sm:w-1/2">
+        <View className="ml-4 flex w-[80%] flex-col gap-5 self-center">
+          <View className="flex flex-row items-center justify-start gap-5">
+            <Image source={aitLogoWhite} className="h-16 w-20" />
+            <View className="flex flex-col">
+              <Text className="font-poppins-medium text-2xl text-white sm:text-3xl">
+                Reset Password
               </Text>
-            ) : null}
+              {!isEmailSent ? (
+                <Text className="font-poppins text-base leading-6 text-white sm:text-lg">
+                  Enter your email to reset
+                </Text>
+              ) : null}
+            </View>
           </View>
         </View>
+        <View className="w-full flex-col gap-2">
+          {isEmailSent ? (
+            <Text className="w-[80%] self-center font-poppins text-base leading-6 text-white sm:text-lg">
+              We have sent you an email with a link to reset your password.
+              Please check your email.
+            </Text>
+          ) : (
+            <View>
+              <AuthTextInput
+                ref={emailRef}
+                lightMode
+                placeholder="Your Email Address"
+                keyboardType="email-address"
+                textContentType="emailAddress"
+                placeholderTextColor="#fff"
+                selectionColor="white"
+                autoComplete="email"
+                autoCapitalize="none"
+                type="email"
+                name="Email address"
+                returnKeyType="send"
+                onSubmitEditing={handleResetPress}
+                value={emailFromParam}
+                required
+              />
+            </View>
+          )}
+        </View>
+        {!isEmailSent ? (
+          <Pressable
+            className="flex w-full flex-row justify-center rounded-lg bg-white py-4 text-center"
+            onPress={handleResetPress}
+          >
+            <Text className="sm:Text-lg font-poppins-medium text-base text-primary">
+              Send Reset Link
+            </Text>
+          </Pressable>
+        ) : null}
       </View>
-      <View className="w-full flex-col gap-2">
-        {isEmailSent ? (
-          <Text className="w-[80%] self-center font-poppins text-base leading-6 text-white sm:text-lg">
-            We have sent you an email with a link to reset your password. Please
-            check your email.
-          </Text>
-        ) : (
-          <View>
-            <AuthTextInput
-              ref={emailRef}
-              lightMode
-              placeholder="Your Email Address"
-              keyboardType="email-address"
-              textContentType="emailAddress"
-              placeholderTextColor="#fff"
-              selectionColor="white"
-              autoComplete="email"
-              autoCapitalize="none"
-              type="email"
-              name="Email address"
-              returnKeyType="send"
-              onSubmitEditing={handleResetPress}
-              value={emailFromParam}
-              required
-            />
-          </View>
-        )}
-      </View>
-      {!isEmailSent ? (
-        <Pressable
-          className="flex w-full flex-row justify-center rounded-lg bg-white py-4 text-center"
-          onPress={handleResetPress}
-        >
-          <Text className="sm:Text-lg font-poppins-medium text-base text-primary">
-            Send Reset Link
-          </Text>
-        </Pressable>
-      ) : null}
     </>
   );
 }

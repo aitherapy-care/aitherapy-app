@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import {
   type GestureResponderEvent,
   Image,
@@ -71,6 +71,8 @@ export default function Chat({
   isSubscriptionRequired,
   uid,
 }: ChatProps) {
+  const [isAitMessageLoading, setIsAitMessageLoading] = useState(true);
+
   const messagesRef = useRef<ScrollView>(null);
   const isUserScrollingRef = useRef(false); // used to prevent automatical scrolling when the user is scrolling
   const isUserTouchingRef = useRef(false); // used to prevent automatical scrolling when the user is touching and holding
@@ -179,6 +181,10 @@ export default function Chat({
       );
     }
   }, []);
+
+  useEffect(() => {
+    setIsAitMessageLoading(isLoading);
+  }, [isLoading]);
 
   useEffect(() => {
     if (isInitializing || isSignupRequired || isSubscriptionRequired) return;
@@ -298,6 +304,7 @@ export default function Chat({
             contentContainerClassName="flex-col gap-4 min-h-full py-8 justify-end"
             ref={messagesRef}
             onScroll={handleScroll}
+            keyboardShouldPersistTaps="handled"
             onContentSizeChange={handleContentSizeChange}
             onTouchStart={() => {
               isUserTouchingRef.current = true;
@@ -318,7 +325,7 @@ export default function Chat({
             }}
           >
             {mapMessagesToUI(filteredMessages)}
-            {isLoading ? <TypingIndicator /> : null}
+            {isAitMessageLoading ? <TypingIndicator /> : null}
           </ScrollView>
           <View
             className={`mx-6 my-1 flex h-auto flex-row items-center ${isSubscriptionRequired ? 'justify-center' : 'justify-start'} gap-4`}

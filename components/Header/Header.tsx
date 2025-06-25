@@ -29,7 +29,10 @@ export default function Header() {
         source={aitLogo}
         className="h-[16px] w-[20px] sm:h-[24px] sm:w-[30px]"
       />
-      <Text className="min-w-fit font-poppins-bold text-lg leading-loose sm:text-xl">
+      <Text
+        textBreakStrategy="simple"
+        className="font-poppins-bold text-lg leading-loose sm:text-xl"
+      >
         <Text className="color-primary">ai</Text>therapy
       </Text>
     </View>
@@ -58,14 +61,20 @@ export default function Header() {
         <>
           <Link href={{ pathname: '/(auth)/sign-in' }} asChild>
             <TouchableOpacity className="rounded-lg border-2 border-primary bg-white px-2 py-1">
-              <Text className="min-w-full font-poppins-bold text-base text-primary sm:text-lg">
+              <Text
+                textBreakStrategy="simple"
+                className="min-w-fit font-poppins-bold text-base text-primary sm:text-lg"
+              >
                 Log In
               </Text>
             </TouchableOpacity>
           </Link>
           <Link href={{ pathname: '/(auth)/sign-up' }} asChild>
             <TouchableOpacity className="rounded-lg border-2 border-primary bg-primary px-2 py-1">
-              <Text className="min-w-full font-poppins-bold text-base text-white sm:text-lg">
+              <Text
+                textBreakStrategy="simple"
+                className="min-w-fit font-poppins-bold text-base text-white sm:text-lg"
+              >
                 Sign Up
               </Text>
             </TouchableOpacity>

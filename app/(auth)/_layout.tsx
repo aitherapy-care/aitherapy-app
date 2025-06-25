@@ -5,6 +5,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { router, Slot } from 'expo-router';
@@ -32,19 +33,26 @@ export default function AuthLayout() {
   }
 
   return (
-    <SafeAreaView className="h-full flex-col">
-      <ImageBackground
-        source={bgImage}
-        resizeMode="cover"
-        className="h-full w-screen flex-1"
+    <SafeAreaView className="flex w-full flex-1 items-center">
+      <KeyboardAvoidingView
+        className="h-full w-full flex-1 items-center"
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={64}
       >
-        <KeyboardAvoidingView
-          className="flex flex-1 flex-col items-start justify-center gap-5 px-10"
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        <ImageBackground
+          source={bgImage}
+          resizeMode="cover"
+          className="flex w-full flex-1 flex-col"
         >
-          <Slot />
-        </KeyboardAvoidingView>
-      </ImageBackground>
+          <ScrollView
+            className="h-full w-full"
+            contentContainerClassName="flex min-h-full flex-col items-center justify-start gap-5 py-8 px-10"
+            keyboardShouldPersistTaps="handled"
+          >
+            <Slot />
+          </ScrollView>
+        </ImageBackground>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

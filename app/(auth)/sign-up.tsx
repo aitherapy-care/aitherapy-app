@@ -78,104 +78,106 @@ export default function Signup() {
           </Text>
         </Pressable>
       </Link>
-      <View className="ml-4 flex w-[80%] flex-col gap-5 self-center">
-        <View className="flex flex-row items-center justify-start gap-5">
-          <Image source={aitLogoWhite} className="h-10 w-[50px]" />
-          <View className="flex flex-col">
-            <Text className="font-poppins-medium text-2xl text-white sm:text-3xl">
-              Sign Up
-            </Text>
-            <Text className="font-poppins text-lg leading-6 text-white sm:text-xl">
-              It's Free, Forever
+      <View className="flex h-full w-full flex-col items-start justify-center gap-5 sm:w-1/2">
+        <View className="ml-4 flex w-[80%] flex-col gap-5 self-center">
+          <View className="flex flex-row items-center justify-start gap-5">
+            <Image source={aitLogoWhite} className="h-16 w-20" />
+            <View className="flex flex-col">
+              <Text className="font-poppins-medium text-2xl text-white sm:text-3xl">
+                Sign Up
+              </Text>
+              <Text className="font-poppins text-lg leading-6 text-white sm:text-xl">
+                It's Free, Forever
+              </Text>
+            </View>
+          </View>
+          <AppleAuthButton whiteMode />
+          <GoogleAuthButton />
+        </View>
+        <View className="flex-row items-center">
+          <View className="h-[1px] flex-1 bg-white" />
+          <View>
+            <Text className="mx-2 text-center font-poppins text-sm text-white sm:text-base">
+              &nbsp;or&nbsp;
             </Text>
           </View>
+          <View className="h-[1px] flex-1 bg-white" />
         </View>
-        <AppleAuthButton whiteMode />
-        <GoogleAuthButton />
-      </View>
-      <View className="flex-row items-center">
-        <View className="h-[1px] flex-1 bg-white" />
-        <View>
-          <Text className="mx-2 text-center font-poppins text-sm text-white sm:text-base">
-            &nbsp;or&nbsp;
+        <View className="w-full flex-col gap-2">
+          <View>
+            <AuthTextInput
+              placeholder="Preferrred Name"
+              placeholderTextColor="#fff"
+              selectionColor="white"
+              autoComplete="name"
+              ref={nameRef}
+              type="name"
+              name="Preferred Name"
+              spellCheck={false}
+              autoCapitalize="words"
+              required
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => emailRef.current?.focus()}
+              lightMode
+            />
+          </View>
+          <View>
+            <AuthTextInput
+              placeholder="Your Email Address"
+              placeholderTextColor="#fff"
+              selectionColor="white"
+              autoComplete="email"
+              autoCapitalize="none"
+              ref={emailRef}
+              type="email"
+              name="Email address"
+              keyboardType="email-address"
+              textContentType="emailAddress"
+              spellCheck={false}
+              required
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => passwordRef.current?.focus()}
+              lightMode
+            />
+          </View>
+          <View>
+            <AuthTextInput
+              placeholder="Password"
+              secureTextEntry
+              placeholderTextColor="#fff"
+              selectionColor="white"
+              autoComplete="password"
+              autoCapitalize="none"
+              ref={passwordRef}
+              type="password"
+              name="Password"
+              textContentType="newPassword"
+              passwordRules="minLength: 8;"
+              spellCheck={false}
+              required
+              returnKeyType="done"
+              onSubmitEditing={handleSignupPress}
+              lightMode
+            />
+          </View>
+        </View>
+        <Pressable
+          className="flex w-full flex-row justify-center rounded-lg bg-white py-4 text-center"
+          onPress={handleSignupPress}
+        >
+          <Text className="font-poppins-medium text-base text-primary sm:text-lg">
+            Sign Up
           </Text>
-        </View>
-        <View className="h-[1px] flex-1 bg-white" />
-      </View>
-      <View className="w-full flex-col gap-2">
-        <View>
-          <AuthTextInput
-            placeholder="Preferrred Name"
-            placeholderTextColor="#fff"
-            selectionColor="white"
-            autoComplete="name"
-            ref={nameRef}
-            type="name"
-            name="Preferred Name"
-            spellCheck={false}
-            autoCapitalize="words"
-            required
-            returnKeyType="next"
-            submitBehavior="submit"
-            onSubmitEditing={() => emailRef.current?.focus()}
-            lightMode
-          />
-        </View>
-        <View>
-          <AuthTextInput
-            placeholder="Your Email Address"
-            placeholderTextColor="#fff"
-            selectionColor="white"
-            autoComplete="email"
-            autoCapitalize="none"
-            ref={emailRef}
-            type="email"
-            name="Email address"
-            keyboardType="email-address"
-            textContentType="emailAddress"
-            spellCheck={false}
-            required
-            returnKeyType="next"
-            submitBehavior="submit"
-            onSubmitEditing={() => passwordRef.current?.focus()}
-            lightMode
-          />
-        </View>
-        <View>
-          <AuthTextInput
-            placeholder="Password"
-            secureTextEntry
-            placeholderTextColor="#fff"
-            selectionColor="white"
-            autoComplete="password"
-            autoCapitalize="none"
-            ref={passwordRef}
-            type="password"
-            name="Password"
-            textContentType="newPassword"
-            passwordRules="minLength: 8;"
-            spellCheck={false}
-            required
-            returnKeyType="done"
-            onSubmitEditing={handleSignupPress}
-            lightMode
-          />
-        </View>
-      </View>
-      <Pressable
-        className="flex w-full flex-row justify-center rounded-lg bg-white py-4 text-center"
-        onPress={handleSignupPress}
-      >
-        <Text className="font-poppins-medium text-base text-primary sm:text-lg">
-          Sign Up
+        </Pressable>
+        <Text className="self-center font-poppins text-base text-white sm:text-lg">
+          Already have an account?{' '}
+          <Link className="underline" href={{ pathname: '/(auth)/sign-in' }}>
+            Log in
+          </Link>
         </Text>
-      </Pressable>
-      <Text className="self-center font-poppins text-base text-white sm:text-lg">
-        Already have an account?{' '}
-        <Link className="underline" href={{ pathname: '/(auth)/sign-in' }}>
-          Log in
-        </Link>
-      </Text>
+      </View>
     </>
   );
 }

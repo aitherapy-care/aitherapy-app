@@ -90,6 +90,7 @@ export default function LoginOverlay({ setMode }: LoginOverlayProps) {
         <ScrollView
           className="h-full w-full flex-1"
           contentContainerClassName="items-center"
+          keyboardShouldPersistTaps="handled"
         >
           {isPending ? (
             <ActivityIndicator
@@ -99,10 +100,10 @@ export default function LoginOverlay({ setMode }: LoginOverlayProps) {
           ) : null}
           <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-full min-h-screen w-full bg-white opacity-95" />
           <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-8 py-12">
-            <View className="flex flex-row items-center gap-2">
+            <View className="flex flex-row items-center gap-2 sm:gap-3">
               <Image
                 source={aitLogo}
-                className="h-[24px] w-[30px] sm:h-[36px] sm:w-[50px]"
+                className="h-[24px] w-[30px] sm:h-[40px] sm:w-[50px]"
               />
               <Text className="font-poppins-bold text-2xl sm:text-3xl">
                 <Text className="color-primary">ai</Text>therapy

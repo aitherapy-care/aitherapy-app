@@ -58,6 +58,7 @@ export default function Subscribe({
       <ScrollView
         className="flex h-full min-h-screen w-full"
         contentContainerClassName="items-center"
+        keyboardShouldPersistTaps="handled"
       >
         <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-full min-h-screen w-full bg-white opacity-95" />
         <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-8 py-12">
