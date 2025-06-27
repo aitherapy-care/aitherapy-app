@@ -1,8 +1,10 @@
 import type { FieldValue } from 'firebase/firestore';
 
-import type { Plan } from '@lib/stripe';
+type Plan = 'monthly' | 'annual';
 
 type SignupMethod = 'emailAndPassword' | 'google' | 'apple';
+
+type AuthProvider = 'google.com' | 'password' | 'apple.com';
 
 export interface FirebaseUser {
   email: string | FieldValue;

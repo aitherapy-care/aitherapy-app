@@ -28,8 +28,6 @@ export default function PlanSelect() {
   const getOfferings = async () => {
     try {
       const offerings = await Purchases.getOfferings();
-      console.log('offerings :>> ', offerings);
-      console.log('offerings.current :>> ', offerings.current);
       setOffering(offerings.current);
     } catch (error: unknown) {
       console.log('error :>> ', error);

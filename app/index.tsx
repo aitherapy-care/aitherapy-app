@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { Platform } from 'react-native';
+import { Keyboard, Platform } from 'react-native';
 import Purchases from 'react-native-purchases';
 
 import { AuthContext } from '@context/authContext';
@@ -102,6 +102,11 @@ export default function Index() {
       return;
 
     setShowSubscribe(true);
+
+    if (Keyboard.isVisible()) {
+      Keyboard.dismiss();
+    }
+
     setSubscriptionRequired(true);
   }, [todaysMessages, user]);
 

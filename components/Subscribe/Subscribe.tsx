@@ -51,7 +51,7 @@ export default function Subscribe({
       className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-full min-h-screen w-full flex-1 items-center"
     >
       <Pressable
-        className="absolute right-6 top-12 z-50 text-gray-500"
+        className="absolute right-6 top-20 z-50 text-gray-500"
         onPress={() => setShowSubscribe(false)}
       >
         <X size={24} color="#6B7280" />
@@ -73,12 +73,12 @@ export default function Subscribe({
             </Text>
           </View>
           <View className="flex flex-col gap-2">
-            <Text className="text-center font-poppins-medium text-lg text-black sm:text-xl">
+            <Text className="text-center font-poppins-semibold text-lg text-black sm:text-xl">
               {subscriptionRequired
                 ? `You reached ${FREE_MESSAGE_COUNT * 2} messages a day limit`
                 : 'Enjoy uninterrupted support with Aitherapy!'}
             </Text>
-            <Text className="text-center text-sm text-black sm:text-base">
+            <Text className="text-center font-poppins-medium text-sm text-black sm:text-base">
               {subscriptionRequired
                 ? 'Unlock premium to get unlimited messages'
                 : 'Talk with Aitherapy without limits'}

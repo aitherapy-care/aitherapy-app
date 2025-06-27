@@ -12,6 +12,8 @@ import type { SignupError } from '@ait-types/types';
 
 import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
 
+import { useUserStore } from '@store/userStore';
+
 import AppleAuthButton from '@components/AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
   type AuthTextInputHandle,
@@ -22,6 +24,8 @@ export default function Signup() {
   const nameRef = useRef<AuthTextInputHandle>(null);
   const emailRef = useRef<AuthTextInputHandle>(null);
   const passwordRef = useRef<AuthTextInputHandle>(null);
+
+  const { setLoginMethod } = useUserStore();
 
   const handleSignupPress = async () => {
     const nameValue = nameRef.current?.getValue() || '';
@@ -52,11 +56,13 @@ export default function Signup() {
         },
       );
 
+      setLoginMethod('password');
+
       storeCookies(response);
     } catch (error: any) {
       const errorValue = `${error.message}`
         .split('auth/')[1]
-        .split(']')[0] as SignupError;
+        .split(').')[0] as SignupError;
 
       if (
         errorValue === 'email-already-in-use' ||
@@ -91,7 +97,7 @@ export default function Signup() {
               </Text>
             </View>
           </View>
-          <AppleAuthButton whiteMode />
+          <AppleAuthButton />
           <GoogleAuthButton />
         </View>
         <View className="flex-row items-center">

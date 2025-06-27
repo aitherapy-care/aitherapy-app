@@ -1,5 +1,12 @@
 import React, { useContext, useState } from 'react';
-import { Image, Pressable, Text, TouchableOpacity, View } from 'react-native';
+import {
+  Image,
+  Keyboard,
+  Pressable,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Link } from 'expo-router';
@@ -21,6 +28,14 @@ export default function Header() {
 
   const openSidebar = () => {
     setIsSidebarOpen(true);
+  };
+
+  const handleUpgradePress = () => {
+    setShowSubscribe(true);
+
+    if (Keyboard.isVisible()) {
+      Keyboard.dismiss();
+    }
   };
 
   const HeaderLeft = (
@@ -45,7 +60,7 @@ export default function Header() {
         <>
           {!isUserSubscribed ? (
             <TouchableOpacity
-              onPress={() => setShowSubscribe(true)}
+              onPress={handleUpgradePress}
               className="rounded-lg bg-primary px-2 py-1"
             >
               <Text className="w-full text-center font-poppins-semibold text-base text-white sm:text-lg">

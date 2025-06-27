@@ -11,6 +11,8 @@ import type { LoginError } from '@ait-types/types';
 
 import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
 
+import { useUserStore } from '@store/userStore';
+
 import AppleAuthButton from '@components/AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
   type AuthTextInputHandle,
@@ -23,6 +25,8 @@ export default function Signin() {
   const [triedEmail, setTriedEmail] = useState('');
   const emailRef = useRef<AuthTextInputHandle>(null);
   const passwordRef = useRef<AuthTextInputHandle>(null);
+
+  const { setLoginMethod } = useUserStore();
 
   const handleSigninPress = async () => {
     const emailValue = emailRef.current?.getValue() || '';
@@ -50,12 +54,14 @@ export default function Signin() {
         },
       );
 
+      setLoginMethod('password');
+
       storeCookies(response);
     } catch (error: any) {
       const errorValue = `${error.message}`
-        .split(' ')[0]
+        .split(' ')[2]
         .split('auth/')[1]
-        .replace(']', '') as LoginError;
+        .replace(').', '') as LoginError;
 
       if (errorValue === 'wrong-password') {
         passwordRef.current?.setHasError(true);
@@ -91,7 +97,7 @@ export default function Signin() {
               </Text>
             </View>
           </View>
-          <AppleAuthButton whiteMode />
+          <AppleAuthButton />
           <GoogleAuthButton />
         </View>
         <View className="flex-row items-center">

@@ -3,6 +3,7 @@ import {
   type GestureResponderEvent,
   Image,
   ImageBackground,
+  Keyboard,
   KeyboardAvoidingView,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
@@ -180,6 +181,14 @@ export default function Chat({
         ),
       );
     }
+
+    Keyboard.addListener('keyboardWillShow', event => {
+      console.log('event.endCoordinates :>> ', event.endCoordinates);
+      console.log('event.startCoordinates :>> ', event.startCoordinates);
+      if (!messagesRef.current) return;
+
+      messagesRef.current?.scrollTo({ y: event.endCoordinates.screenY });
+    });
   }, []);
 
   useEffect(() => {
@@ -190,6 +199,7 @@ export default function Chat({
     if (isInitializing || isSignupRequired || isSubscriptionRequired) return;
 
     handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });
+    scrollToBottom();
   }, [isInitializing, isSignupRequired, isSubscriptionRequired]);
 
   useEffect(() => {
@@ -337,9 +347,9 @@ export default function Chat({
                 <TextInput
                   className="h-auto max-h-32 flex-1 rounded-xl border-[1px] border-slate-400 bg-white px-4 py-2 pb-2 text-base focus:border-primary sm:text-lg"
                   placeholder="Message aitherapy..."
+                  placeholderTextColor="#706E81"
                   multiline
                   disableFullscreenUI
-                  autoFocus
                   textAlignVertical="top"
                   editable={
                     !isLoading && !isSignupRequired && !isSubscriptionRequired

@@ -23,14 +23,14 @@ const getUniqueIdentifier = (platform?: string) => {
 
 const getAppName = () => {
   if (IS_DEV) {
-    return 'aitherapy (Dev)';
+    return 'Aitherapy (Dev)';
   }
 
   if (IS_PREVIEW) {
-    return 'aitherapy (Preview)';
+    return 'Aitherapy (Preview)';
   }
 
-  return 'aitherapy';
+  return 'Aitherapy';
 };
 
 const config: AppJSONConfig = {

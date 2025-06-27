@@ -12,13 +12,17 @@ import { ScrollView } from 'react-native-gesture-handler';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { fetch as expoFetch } from 'expo/fetch';
 import { Link } from 'expo-router';
 
 import aitLogo from '@images/ait-logo.png';
+import { storeCookies } from '@utils';
 
 import type { SignupError } from '@ait-types/types';
 
 import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
+
+import { useUserStore } from '@store/userStore';
 
 import AppleAuthButton from '../AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
@@ -35,6 +39,8 @@ const AnimatedSafeAreaView = Animated.createAnimatedComponent(SafeAreaView);
 
 export default function SignupOverlay({ setMode }: SignupOverlayProps) {
   const [isPending, setIsPending] = useState(false);
+
+  const { setLoginMethod } = useUserStore();
 
   const nameRef = useRef<AuthTextInputHandle>(null);
   const emailRef = useRef<AuthTextInputHandle>(null);
@@ -64,17 +70,30 @@ export default function SignupOverlay({ setMode }: SignupOverlayProps) {
     setIsPending(true);
 
     try {
-      await signUpUserWithEmailAndPassword(
+      const idToken = await signUpUserWithEmailAndPassword(
         emailValue,
         passwordValue,
         nameValue,
       );
+
+      const response = await expoFetch(
+        `${process.env.EXPO_PUBLIC_API_URL}/login`,
+        {
+          headers: {
+            Authorization: `Bearer ${idToken}`,
+          },
+        },
+      );
+
+      setLoginMethod('password');
+
+      storeCookies(response);
     } catch (error: any) {
       setIsPending(false);
 
       const errorValue = `${error.message}`
         .split('auth/')[1]
-        .split(']')[0] as SignupError;
+        .split(').')[0] as SignupError;
 
       if (
         errorValue === 'email-already-in-use' ||

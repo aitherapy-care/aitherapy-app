@@ -12,11 +12,16 @@ import { ScrollView } from 'react-native-gesture-handler';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { fetch as expoFetch } from 'expo/fetch';
+
 import aitLogo from '@images/ait-logo.png';
+import { storeCookies } from '@utils';
 
 import { LoginError } from '@ait-types/types';
 
 import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
+
+import { useUserStore } from '@store/userStore';
 
 import AppleAuthButton from '../AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
@@ -33,6 +38,8 @@ const AnimatedSafeAreaView = Animated.createAnimatedComponent(SafeAreaView);
 
 export default function LoginOverlay({ setMode }: LoginOverlayProps) {
   const [isPending, setIsPending] = useState(false);
+
+  const { setLoginMethod } = useUserStore();
 
   const emailRef = useRef<AuthTextInputHandle>(null);
   const passwordRef = useRef<AuthTextInputHandle>(null);
@@ -58,13 +65,30 @@ export default function LoginOverlay({ setMode }: LoginOverlayProps) {
     setIsPending(true);
 
     try {
-      await signInUserWithEmailAndPassword(emailValue, passwordValue);
+      const idToken = await signInUserWithEmailAndPassword(
+        emailValue,
+        passwordValue,
+      );
+
+      const response = await expoFetch(
+        `${process.env.EXPO_PUBLIC_API_URL}/login`,
+        {
+          headers: {
+            Authorization: `Bearer ${idToken}`,
+          },
+        },
+      );
+
+      setLoginMethod('password');
+
+      storeCookies(response);
     } catch (error: any) {
       setIsPending(false);
 
       const errorValue = `${error.message}`
+        .split(' ')[2]
         .split('auth/')[1]
-        .split(']')[0] as LoginError;
+        .replace(').', '') as LoginError;
 
       if (errorValue === 'user-not-found') {
         emailRef.current?.setHasError(true);

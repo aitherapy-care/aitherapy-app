@@ -3,6 +3,8 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { mmkvStorage } from './mmkvStorage';
 
+type LoginMethod = 'password' | 'google' | 'apple' | '';
+
 export type UserState = {
   todaysMessages: number;
   aitPlaygroundMessages: string[];
@@ -11,6 +13,7 @@ export type UserState = {
   askedNotificationPermission: boolean;
   lastUsed: Date;
   subscriptionManagementURL: string;
+  loginMethod: LoginMethod;
 };
 
 export type UserActions = {
@@ -24,6 +27,7 @@ export type UserActions = {
   setAskedNotificationStatus: (asked: boolean) => void;
   setLastUsed: (lastUsedDate: Date) => void;
   setSubscriptionManagementURL: (subscriptionManagementURL: string) => void;
+  setLoginMethod: (loginMethod: LoginMethod) => void;
 };
 
 export type UserStore = UserState & UserActions;
@@ -36,6 +40,7 @@ export const initialState: UserState = {
   lastUsed: new Date(),
   playgroundLimitReached: null,
   subscriptionManagementURL: '',
+  loginMethod: '',
 };
 
 export const useUserStore = create<UserStore>()(
@@ -85,6 +90,8 @@ export const useUserStore = create<UserStore>()(
       setLastUsed: (lastUsed: Date) => set(() => ({ lastUsed })),
       setSubscriptionManagementURL: (subscriptionManagementURL: string) =>
         set(() => ({ subscriptionManagementURL })),
+      setLoginMethod: (loginMethod: LoginMethod) =>
+        set(() => ({ loginMethod })),
     }),
     { name: 'user-storage', storage: createJSONStorage(() => mmkvStorage) },
   ),
