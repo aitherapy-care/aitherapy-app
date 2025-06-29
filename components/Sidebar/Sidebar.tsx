@@ -75,7 +75,7 @@ export default function Sidebar({
       transparent
       statusBarTranslucent
       visible={isOpen}
-      className={`flex justify-end bg-blue-600/30`}
+      className="flex justify-end"
       onRequestClose={() => closeSidebar()}
     >
       <Pressable

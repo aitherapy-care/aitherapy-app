@@ -3,7 +3,6 @@ import {
   type GestureResponderEvent,
   Image,
   ImageBackground,
-  Keyboard,
   KeyboardAvoidingView,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
@@ -26,6 +25,7 @@ import { fetchWithCookies } from '@utils';
 import { type Message as MessageType, useChat } from 'ai/react/dist';
 import { AuthContext } from 'context/authContext';
 
+import { useNotificationStore } from '@store/notificationStore';
 import { useUserStore } from '@store/userStore';
 
 import useNotifications from '@hooks/useNotifications';
@@ -79,6 +79,17 @@ export default function Chat({
   const isUserTouchingRef = useRef(false); // used to prevent automatical scrolling when the user is touching and holding
   const lastContentLength = useRef(0);
 
+  const {
+    aitPlaygroundMessages,
+    userPlaygroundMessages,
+    receiveAitMessage,
+    receiveAitPlaygroundMessage,
+    receiveUserPlaygroundMessage,
+  } = useUserStore();
+
+  const { setNotificationsDismissedCount, notificationsDismissedCount } =
+    useNotificationStore();
+
   const { isInitializing, setShowSubscribe } = useContext(AuthContext);
 
   const { scheduleInactivityNotification, cancelAllScheduledNotifications } =
@@ -122,14 +133,6 @@ export default function Chat({
       method: 'POST',
     });
   };
-
-  const {
-    aitPlaygroundMessages,
-    userPlaygroundMessages,
-    receiveAitMessage,
-    receiveAitPlaygroundMessage,
-    receiveUserPlaygroundMessage,
-  } = useUserStore();
 
   const onFinish = (
     message: MessageType,
@@ -181,14 +184,6 @@ export default function Chat({
         ),
       );
     }
-
-    Keyboard.addListener('keyboardWillShow', event => {
-      console.log('event.endCoordinates :>> ', event.endCoordinates);
-      console.log('event.startCoordinates :>> ', event.startCoordinates);
-      if (!messagesRef.current) return;
-
-      messagesRef.current?.scrollTo({ y: event.endCoordinates.screenY });
-    });
   }, []);
 
   useEffect(() => {
@@ -274,24 +269,27 @@ export default function Chat({
     if (isSendButtonDisabled) return;
 
     cancelAllScheduledNotifications();
+    setNotificationsDismissedCount(0);
 
     handleSubmit(event);
     handleSetNewHistory(createMessage({ content: input, role: 'user' }));
 
-    scheduleInactivityNotification(
-      // 3,
-      5,
-      "Remember, I'm always here when you need to talk.",
-    );
-    scheduleInactivityNotification(
-      // 5,
-      10,
-      "Haven't checked in for a while. Let's chat whenever you're ready.",
-    );
-    scheduleInactivityNotification(
-      15,
-      "It's been a while. If you ever need to talk, I'm just one tap away.",
-    );
+    if (notificationsDismissedCount < 3) {
+      scheduleInactivityNotification(
+        // 3,
+        5,
+        "Remember, I'm always here when you need to talk.",
+      );
+      scheduleInactivityNotification(
+        // 5,
+        10,
+        "Haven't checked in for a while. Let's chat whenever you're ready.",
+      );
+      scheduleInactivityNotification(
+        15,
+        "It's been a while. If you ever need to talk, I'm just one tap away.",
+      );
+    }
 
     setTimeout(() => scrollToBottom(true), 100);
   };

@@ -7,18 +7,25 @@
     "development": {
       "developmentClient": false,
       "distribution": "internal",
-      "environment": "development"
+      "environment": "development",
+      "android": {
+        "image": "ubuntu-22.04-jdk-11-ndk-r21e"
+      }
     },
     "preview": {
       "distribution": "internal",
       "environment": "preview",
       "autoIncrement": false,
       "android": {
-        "buildType": "apk"
+        "buildType": "apk",
+        "image": "ubuntu-22.04-jdk-11-ndk-r21e"
       }
     },
     "production": {
-      "environment": "production"
+      "environment": "production",
+      "android": {
+        "image": "ubuntu-22.04-jdk-11-ndk-r21e"
+      }
     }
   },
   "submit": {

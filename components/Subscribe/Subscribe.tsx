@@ -5,6 +5,8 @@ import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import Carousel from 'react-native-reanimated-carousel';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import Constants from 'expo-constants';
+
 import starImage from '@images/star.png';
 import avatarOne from '@images/userReviews/avatar-1.png';
 import avatarTwo from '@images/userReviews/avatar-2.png';
@@ -44,6 +46,8 @@ export default function Subscribe({
   setShowSubscribe,
   subscriptionRequired,
 }: SubscribeProps) {
+  const { statusBarHeight } = Constants;
+
   return (
     <AnimatedSafeAreaView
       entering={FadeIn.duration(300)}
@@ -57,12 +61,15 @@ export default function Subscribe({
         <X size={24} color="#6B7280" />
       </Pressable>
       <ScrollView
-        className="flex h-full min-h-screen w-full"
+        className="h-full min-h-screen w-full flex-1"
         contentContainerClassName="items-center"
         keyboardShouldPersistTaps="handled"
       >
         <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-full min-h-screen w-full bg-white opacity-95" />
-        <View className="z-30 flex w-[90vw] flex-col items-center justify-center gap-8 py-12">
+        <View
+          style={{ paddingTop: statusBarHeight + 16 }}
+          className="z-30 flex w-[90vw] flex-col items-center justify-center gap-8"
+        >
           <View className="flex flex-row items-center gap-2">
             <Image
               source={aitLogo}

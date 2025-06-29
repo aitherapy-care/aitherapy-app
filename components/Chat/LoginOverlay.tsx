@@ -143,7 +143,7 @@ export default function LoginOverlay({ setMode }: LoginOverlayProps) {
             </View>
             <View className="flex w-[80%] flex-col items-center gap-4">
               <View className="flex w-full gap-2 sm:w-1/2">
-                <AppleAuthButton />
+                <AppleAuthButton whiteText />
                 <GoogleAuthButton whiteText />
               </View>
               <View className="w-full flex-row items-center sm:w-1/2">

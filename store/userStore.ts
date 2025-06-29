@@ -62,9 +62,9 @@ export const useUserStore = create<UserStore>()(
           aitPlaygroundMessages: [],
           userPlaygroundMessages: [],
         })),
-      setPlaygroundLimitReached: (limitReached: number) =>
+      setPlaygroundLimitReached: (playgroundLimitReached: number) =>
         set(() => ({
-          playgroundLimitReached: limitReached,
+          playgroundLimitReached,
         })),
       clearTodaysMessages: () =>
         set(() => ({
@@ -85,8 +85,8 @@ export const useUserStore = create<UserStore>()(
             lastUsed: new Date(),
           };
         }),
-      setAskedNotificationStatus: (asked: boolean) =>
-        set(() => ({ askedNotificationPermission: asked })),
+      setAskedNotificationStatus: (askedNotificationPermission: boolean) =>
+        set(() => ({ askedNotificationPermission })),
       setLastUsed: (lastUsed: Date) => set(() => ({ lastUsed })),
       setSubscriptionManagementURL: (subscriptionManagementURL: string) =>
         set(() => ({ subscriptionManagementURL })),
