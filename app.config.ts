@@ -123,6 +123,7 @@ const config: AppJSONConfig = {
         },
       ],
       ['./android-manifest-plugin'],
+      ['./android-notifee-fix-plugin', 'custom'],
     ],
     experiments: {
       typedRoutes: true,
