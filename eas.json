@@ -9,7 +9,7 @@
       "distribution": "internal",
       "environment": "development",
       "android": {
-        "image": "ubuntu-22.04-jdk-11-ndk-r21e"
+        "image": "ubuntu-22.04-jdk-17-ndk-r26b"
       }
     },
     "preview": {
@@ -18,13 +18,13 @@
       "autoIncrement": false,
       "android": {
         "buildType": "apk",
-        "image": "ubuntu-22.04-jdk-11-ndk-r21e"
+        "image": "ubuntu-22.04-jdk-17-ndk-r26b"
       }
     },
     "production": {
       "environment": "production",
       "android": {
-        "image": "ubuntu-22.04-jdk-11-ndk-r21e"
+        "image": "ubuntu-22.04-jdk-17-ndk-r26b"
       }
     }
   },
