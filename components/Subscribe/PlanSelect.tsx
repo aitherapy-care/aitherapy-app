@@ -44,7 +44,6 @@ export default function PlanSelect() {
         offering[`${selectedPlan}`] as PurchasesPackage,
       );
       refreshUserSubscribed();
-      console.log('customerInfo.entitlements :>> ', customerInfo.entitlements);
       if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {
         router.push('/');
       }

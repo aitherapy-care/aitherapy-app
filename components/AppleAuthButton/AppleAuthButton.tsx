@@ -31,19 +31,12 @@ export default function AppleAuthButton({
       requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
     });
 
-    console.log('appleAuthRequestResponse :>> ', appleAuthRequestResponse);
-
     if (!appleAuthRequestResponse.identityToken) {
       throw new Error('Apple Sign-In failed - no identify token returned');
     }
 
     const { identityToken, user } = appleAuthRequestResponse;
 
-    console.log('identityToken :>> ', identityToken);
-    // const appleCredential = auth..credential(
-    //   identityToken,
-    //   nonce,
-    // );
     const credentialState = await appleAuth.getCredentialStateForUser(user);
 
     if (credentialState !== AppleCredentialState.AUTHORIZED) {

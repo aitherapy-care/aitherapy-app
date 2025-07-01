@@ -25,28 +25,6 @@ export const auth = initializeAuth(firebaseApp, {
   persistence: getReactNativePersistence(ReactNativeAsyncStorage),
 });
 
-export async function signInUserWithCustomToken(customToken: string) {
-  try {
-    const res = await signInWithCustomToken(auth, customToken);
-    console.log('res :>> ', res);
-
-    console.log('auth.currentUser :>> ', auth.currentUser);
-
-    if (!auth.currentUser) return;
-
-    const { uid } = auth.currentUser;
-    const idToken = await auth.currentUser?.getIdToken();
-
-    await setUserDocument(uid, {
-      lastLogin: new Date(),
-    });
-
-    return idToken;
-  } catch (error) {
-    throw error;
-  }
-}
-
 export async function signInUserWithEmailAndPassword(
   email: string,
   password: string,

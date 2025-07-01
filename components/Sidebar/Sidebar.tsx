@@ -9,6 +9,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { fetch as expoFetch } from 'expo/fetch';
 import Constants from 'expo-constants';
 import * as Linking from 'expo-linking';
 import { Link } from 'expo-router';
@@ -31,6 +32,8 @@ type SidebarProps = {
 const AnimatedSafeAreaView = Animated.createAnimatedComponent(SafeAreaView);
 const AnimatedModal = Animated.createAnimatedComponent(Modal);
 
+const stripeCustomerPortalRoute = '/stripe/manage-subscription';
+
 export default function Sidebar({
   isOpen = false,
   closeSidebar,
@@ -41,7 +44,26 @@ export default function Sidebar({
     useUserStore();
 
   const handleManageSubscriptionPress = async () => {
-    await Linking.openURL(subscriptionManagementURL);
+    if (subscriptionManagementURL) {
+      await Linking.openURL(subscriptionManagementURL);
+      return;
+    }
+
+    const portalResponse = await expoFetch(
+      `${process.env.EXPO_PUBLIC_API_URL}${stripeCustomerPortalRoute}`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email: user?.email }),
+      },
+    );
+
+    const body = await portalResponse.json();
+    const portalUrl = body.portalUrl;
+
+    await Linking.openURL(portalUrl);
   };
 
   const handleLogoutPress = async () => {

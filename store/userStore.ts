@@ -12,7 +12,7 @@ export type UserState = {
   userPlaygroundMessages: string[];
   askedNotificationPermission: boolean;
   lastUsed: Date;
-  subscriptionManagementURL: string;
+  subscriptionManagementURL: string | null;
   loginMethod: LoginMethod;
 };
 
@@ -26,7 +26,9 @@ export type UserActions = {
   initializeStore: () => void;
   setAskedNotificationStatus: (asked: boolean) => void;
   setLastUsed: (lastUsedDate: Date) => void;
-  setSubscriptionManagementURL: (subscriptionManagementURL: string) => void;
+  setSubscriptionManagementURL: (
+    subscriptionManagementURL: string | null,
+  ) => void;
   setLoginMethod: (loginMethod: LoginMethod) => void;
 };
 
@@ -88,8 +90,9 @@ export const useUserStore = create<UserStore>()(
       setAskedNotificationStatus: (askedNotificationPermission: boolean) =>
         set(() => ({ askedNotificationPermission })),
       setLastUsed: (lastUsed: Date) => set(() => ({ lastUsed })),
-      setSubscriptionManagementURL: (subscriptionManagementURL: string) =>
-        set(() => ({ subscriptionManagementURL })),
+      setSubscriptionManagementURL: (
+        subscriptionManagementURL: string | null,
+      ) => set(() => ({ subscriptionManagementURL })),
       setLoginMethod: (loginMethod: LoginMethod) =>
         set(() => ({ loginMethod })),
     }),

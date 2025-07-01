@@ -42,8 +42,6 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
         },
       );
 
-      console.log('response :>> ', response);
-
       setLoginMethod('google');
 
       storeCookies(response);

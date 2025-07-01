@@ -1,9 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { Keyboard, Platform } from 'react-native';
-import Purchases from 'react-native-purchases';
+import { Keyboard } from 'react-native';
 
 import { AuthContext } from '@context/authContext';
-import { User } from 'firebase/auth';
 
 import { useUserStore } from '@store/userStore';
 
@@ -65,37 +63,6 @@ export default function Index() {
       setPlaygroundLimitReached(Date.now());
     }
   }, [aitPlaygroundMessages.length]);
-
-  const getCustomerInfo = async (user: User) => {
-    try {
-      const { customerInfo } = await Purchases.logIn(user.uid);
-      console.log('customerInfo :>> ', customerInfo);
-      if (customerInfo.managementURL) {
-        setSubscriptionManagementURL(customerInfo.managementURL);
-      }
-    } catch (err: unknown) {
-      console.log('err :>> ', err);
-    }
-  };
-
-  useEffect(() => {
-    if (!user) return;
-
-    Purchases.setLogLevel(Purchases.LOG_LEVEL.DEBUG);
-    Purchases.setEmail(user.email);
-
-    if (Platform.OS === 'ios') {
-      Purchases.configure({
-        apiKey: process.env.EXPO_PUBLIC_REVENUECAT_APPLE_PUBLIC_API_KEY!,
-      });
-    } else if (Platform.OS === 'android') {
-      Purchases.configure({
-        apiKey: process.env.EXPO_PUBLIC_REVENUECAT_GOOGLE_PUBLIC_API_KEY!,
-      });
-    }
-
-    getCustomerInfo(user);
-  }, [user]);
 
   useEffect(() => {
     if (!user || isUserSubscribed || todaysMessages < FREE_MESSAGE_COUNT)

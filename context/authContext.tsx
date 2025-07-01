@@ -6,6 +6,7 @@ import {
   useEffect,
   useState,
 } from 'react';
+import { Platform } from 'react-native';
 import Purchases, { PurchasesError } from 'react-native-purchases';
 import Toast from 'react-native-toast-message';
 
@@ -61,13 +62,42 @@ export default function AuthProvider({
 
   const { initializeStore, setSubscriptionManagementURL } = useUserStore();
 
+  const clean = () => {
+    setIsUserSubscribed(false);
+    setChatHistory('');
+    setNameInDb('');
+  };
+
+  const getUserSubscriptionInfo = async (user: User) => {
+    Purchases.setLogLevel(Purchases.LOG_LEVEL.DEBUG);
+    Purchases.setEmail(user.email);
+
+    if (Platform.OS === 'ios') {
+      Purchases.configure({
+        apiKey: process.env.EXPO_PUBLIC_REVENUECAT_APPLE_PUBLIC_API_KEY!,
+      });
+    } else if (Platform.OS === 'android') {
+      Purchases.configure({
+        apiKey: process.env.EXPO_PUBLIC_REVENUECAT_GOOGLE_PUBLIC_API_KEY!,
+      });
+    }
+    const { customerInfo } = await Purchases.logIn(user.uid);
+
+    if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {
+      setIsUserSubscribed(true);
+      setSubscriptionManagementURL(customerInfo.managementURL);
+    } else {
+      setIsUserSubscribed(false);
+    }
+  };
+
   const refreshUserSubscribed = async () => {
     try {
       const customerInfo = await Purchases.getCustomerInfo();
 
       if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {
         setIsUserSubscribed(true);
-        setSubscriptionManagementURL(customerInfo.managementURL!);
+        setSubscriptionManagementURL(customerInfo.managementURL);
       } else {
         setIsUserSubscribed(false);
       }
@@ -86,8 +116,6 @@ export default function AuthProvider({
 
     const idToken = await user.getIdToken();
 
-    console.log('idToken :>> ', idToken);
-
     const response = await expoFetch(
       `${process.env.EXPO_PUBLIC_API_URL}/login`,
       {
@@ -101,7 +129,6 @@ export default function AuthProvider({
 
     const userSnapshot = await getUserDocumentByUserId(user.uid);
 
-    console.log('userSnapshot :>> ', userSnapshot);
     const name = userSnapshot.data()?.name;
     setNameInDb(name || '');
 
@@ -119,13 +146,15 @@ export default function AuthProvider({
     setUser(user);
 
     if (!user) {
+      clean();
       setIsInitializing(false);
 
       return;
     }
 
+    await getUserSubscriptionInfo(user);
+
     await getUserDetails(user);
-    await refreshUserSubscribed();
 
     setIsInitializing(false);
   };
