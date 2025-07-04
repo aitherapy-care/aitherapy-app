@@ -38,7 +38,6 @@ export default function Index() {
     setPlaygroundLimitReached,
     clearPlaygroundMessages,
     clearTodaysMessages,
-    setSubscriptionManagementURL,
   } = useUserStore();
 
   useEffect(() => {
@@ -103,7 +102,6 @@ export default function Index() {
         <Chat
           userName={(nameInDb || user?.displayName) as string}
           userHistory={chatHistory}
-          uid={user.uid}
           isSubscriptionRequired={subscriptionRequired}
         />
       ) : (

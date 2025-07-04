@@ -1,4 +1,10 @@
-import { useContext, useEffect, useState } from 'react';
+import {
+  type Dispatch,
+  type SetStateAction,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import Purchases, {
   PURCHASES_ERROR_CODE,
@@ -16,7 +22,11 @@ import RadioButton from '../RadioButton/RadioButton';
 
 type PlanType = 'annual' | 'monthly';
 
-export default function PlanSelect() {
+type PlanSelectProps = {
+  setShowSubscribe: Dispatch<SetStateAction<boolean>>;
+};
+
+export default function PlanSelect({ setShowSubscribe }: PlanSelectProps) {
   const [selectedPlan, setSelectedPlan] = useState<PlanType>('annual');
   const [isInitializing, setIsInitializing] = useState(true);
   const [offering, setOffering] = useState<PurchasesOffering | null>(null);
@@ -45,6 +55,7 @@ export default function PlanSelect() {
       );
       refreshUserSubscribed();
       if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {
+        setShowSubscribe(false);
         router.push('/');
       }
     } catch (error: unknown) {

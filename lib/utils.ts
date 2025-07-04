@@ -17,6 +17,8 @@ export const fetchWithCookies = async (
 ) => {
   const cookie = secureStorage.getString('cookie');
 
+  console.log('cookie :>> ', cookie);
+
   const headers = {
     ...(options.headers || {}),
     ...(cookie ? { Cookie: cookie } : {}),

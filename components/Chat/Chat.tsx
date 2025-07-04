@@ -37,7 +37,6 @@ type ChatProps =
   | {
       userName: string;
       userHistory: string | null;
-      uid: string;
       isPlayground?: never;
       isSignupRequired?: never;
       isSubscriptionRequired?: boolean;
@@ -47,7 +46,6 @@ type ChatProps =
       isSignupRequired: boolean;
       userName?: never;
       userHistory?: never;
-      uid?: never;
       isSubscriptionRequired?: never;
     };
 
@@ -70,7 +68,6 @@ export default function Chat({
   isPlayground,
   isSignupRequired,
   isSubscriptionRequired,
-  uid,
 }: ChatProps) {
   const [isAitMessageLoading, setIsAitMessageLoading] = useState(true);
 
@@ -90,7 +87,8 @@ export default function Chat({
   const { setNotificationsDismissedCount, notificationsDismissedCount } =
     useNotificationStore();
 
-  const { isInitializing, setShowSubscribe } = useContext(AuthContext);
+  const { isInitializing, setShowSubscribe, user, userIdToken } =
+    useContext(AuthContext);
 
   const { scheduleInactivityNotification, cancelAllScheduledNotifications } =
     useNotifications();
@@ -102,11 +100,12 @@ export default function Chat({
   };
 
   const handleSetNewHistory = async (message: MessageType) => {
-    if (!uid) return;
+    if (!user) return;
 
-    const setHistoryEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${uid}/set-history`;
+    const setHistoryEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${user.uid}/set-history`;
     await fetchWithCookies(setHistoryEndpoint, {
       method: 'POST',
+      headers: { Authorization: `Bearer ${userIdToken}` },
       body: JSON.stringify({
         message,
       }),
@@ -114,11 +113,12 @@ export default function Chat({
   };
 
   const handleSetHistoryFromPlayground = async (messages: MessageType[]) => {
-    if (!uid) return;
+    if (!user) return;
 
-    const setHistoryEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${uid}/set-history`;
+    const setHistoryEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${user.uid}/set-history`;
     await fetchWithCookies(setHistoryEndpoint, {
       method: 'POST',
+      headers: { Authorization: `Bearer ${userIdToken}` },
       body: JSON.stringify({
         messages,
       }),
@@ -126,10 +126,11 @@ export default function Chat({
   };
 
   const updateUserStats = async () => {
-    if (!uid) return;
+    if (!user) return;
 
-    const updateStatsEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${uid}/update-stats`;
+    const updateStatsEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${user.uid}/update-stats`;
     await fetchWithCookies(updateStatsEndpoint, {
+      headers: { Authorization: `Bearer ${userIdToken}` },
       method: 'POST',
     });
   };

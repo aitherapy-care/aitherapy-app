@@ -23,7 +23,7 @@ export type UserActions = {
   setPlaygroundLimitReached: (limitReached: number) => void;
   clearPlaygroundMessages: () => void;
   clearTodaysMessages: () => void;
-  initializeStore: () => void;
+  initializeStore: (todaysMessages: number) => void;
   setAskedNotificationStatus: (asked: boolean) => void;
   setLastUsed: (lastUsedDate: Date) => void;
   setSubscriptionManagementURL: (
@@ -72,7 +72,7 @@ export const useUserStore = create<UserStore>()(
         set(() => ({
           todaysMessages: 0,
         })),
-      initializeStore: () =>
+      initializeStore: (todaysMessages: number) =>
         set(state => {
           const nextDate = new Date(state.lastUsed);
           nextDate.setDate(nextDate.getDate() + 1);
@@ -83,7 +83,7 @@ export const useUserStore = create<UserStore>()(
           }
 
           return {
-            todaysMessages: 0,
+            todaysMessages,
             lastUsed: new Date(),
           };
         }),

@@ -1,3 +1,5 @@
+import { fetch as expoFetch } from 'expo/fetch';
+
 import ReactNativeAsyncStorage from '@react-native-async-storage/async-storage';
 import {
   confirmPasswordReset,
@@ -8,7 +10,6 @@ import {
   onAuthStateChanged,
   sendPasswordResetEmail,
   signInWithCredential,
-  signInWithCustomToken,
   signInWithEmailAndPassword,
   signOut,
   User,
@@ -17,7 +18,6 @@ import {
 import { getReactNativePersistence, initializeAuth } from 'firebase/auth';
 import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
-import { fetchWithCookies } from '../utils';
 import { firebaseApp } from './firebase';
 import { setUserDocument } from './firestore';
 
@@ -113,5 +113,5 @@ export async function signInUserWithCredential(credential: OAuthCredential) {
 
 export async function signoutUser() {
   await signOut(auth);
-  await fetchWithCookies('/api/logout');
+  await expoFetch('/api/logout');
 }

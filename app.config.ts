@@ -43,6 +43,10 @@ const config: AppJSONConfig = {
     scheme: 'aitherapy',
     userInterfaceStyle: 'automatic',
     newArchEnabled: true,
+    notification: {
+      icon: './assets/images/ait-logo.png',
+      color: '#3664FD',
+    },
     ios: {
       buildNumber: '1001',
       supportsTablet: true,
@@ -95,15 +99,6 @@ const config: AppJSONConfig = {
         {
           iosUrlScheme:
             'com.googleusercontent.apps.762372011562-887vg4d0uo81s0ga3qnbk46h7a3869ld',
-        },
-      ],
-      [
-        'expo-notifications',
-        {
-          icon: './assets/images/android-notification-icon.png',
-          color: '#ffffff',
-          defaultChannel: 'activity',
-          sounds: ['./assets/sounds/notification_sound.wav'],
         },
       ],
       [

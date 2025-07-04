@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Alert, Platform } from 'react-native';
+import { Platform } from 'react-native';
 
 import notifee, {
   AndroidImportance,
@@ -64,6 +64,12 @@ export default function useNotifications() {
           pressAction: {
             id: 'default',
           },
+          importance: AndroidImportance.HIGH,
+          sound: 'notification_sound',
+          smallIcon: 'notification_icon',
+        },
+        ios: {
+          sound: 'notification_sound.wav',
         },
       },
       trigger,
@@ -75,6 +81,7 @@ export default function useNotifications() {
       id: CHANNEL_ID,
       name: 'Inactivity reminder',
       importance: AndroidImportance.HIGH,
+      sound: 'notification_sound',
     });
   }
 

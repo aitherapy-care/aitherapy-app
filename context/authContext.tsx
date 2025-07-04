@@ -35,6 +35,7 @@ export type AuthContextType = {
   refreshUserSubscribed: () => void;
   showSubscribe: boolean;
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
+  userIdToken: string | null;
 };
 
 export const AuthContext = createContext<AuthContextType>({
@@ -47,6 +48,7 @@ export const AuthContext = createContext<AuthContextType>({
   refreshUserSubscribed: () => {},
   showSubscribe: false,
   setShowSubscribe: () => {},
+  userIdToken: null,
 });
 
 export default function AuthProvider({
@@ -59,6 +61,7 @@ export default function AuthProvider({
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [chatHistory, setChatHistory] = useState('');
   const [nameInDb, setNameInDb] = useState('');
+  const [userIdToken, setUserIdToken] = useState<string | null>(null);
 
   const { initializeStore, setSubscriptionManagementURL } = useUserStore();
 
@@ -116,6 +119,8 @@ export default function AuthProvider({
 
     const idToken = await user.getIdToken();
 
+    setUserIdToken(idToken);
+
     const response = await expoFetch(
       `${process.env.EXPO_PUBLIC_API_URL}/login`,
       {
@@ -139,13 +144,21 @@ export default function AuthProvider({
     const historyData = await historyResponse.json();
     setChatHistory(historyData?.userHistory);
 
-    initializeStore();
+    const statsResponse = await expoFetch(
+      `${process.env.EXPO_PUBLIC_API_URL}/user/${user.uid}/get-stats`,
+      { headers: { Authorization: `Bearer ${idToken}` } },
+    );
+    const statsData = await statsResponse.json();
+    console.log('statsData :>> ', statsData);
+
+    initializeStore(statsData.lastDayMessages);
   };
 
   const handleAuthStateChanged: NextOrObserver<User> = async user => {
     setUser(user);
 
     if (!user) {
+      console.log('cleaning');
       clean();
       setIsInitializing(false);
 
@@ -177,6 +190,7 @@ export default function AuthProvider({
         setShowSubscribe,
         chatHistory,
         nameInDb,
+        userIdToken,
       }}
     >
       {children}

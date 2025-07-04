@@ -121,7 +121,7 @@ export default function Subscribe({
               </View>
             )}
           />
-          <PlanSelect />
+          <PlanSelect setShowSubscribe={setShowSubscribe} />
         </View>
       </ScrollView>
     </AnimatedSafeAreaView>
