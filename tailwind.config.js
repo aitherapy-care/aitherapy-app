@@ -27,13 +27,13 @@ module.exports = {
         'gray-light': '#E2E7F0',
       },
       keyframes: {
-        fadeIn: {
+        'fade-in': {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
       },
       animation: {
-        fadeIn: 'fadeIn 0.3s ease-in-out',
+        'fade-in': 'fade-in 0.3s ease-in-out',
       },
     },
   },

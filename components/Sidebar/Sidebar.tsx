@@ -1,12 +1,7 @@
 import React, { useContext } from 'react';
 import { Image, Modal, Pressable, Text, View } from 'react-native';
 import Purchases from 'react-native-purchases';
-import Animated, {
-  FadeIn,
-  FadeOut,
-  SlideInRight,
-  SlideOutRight,
-} from 'react-native-reanimated';
+import Animated, { SlideInRight, SlideOutRight } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetch as expoFetch } from 'expo/fetch';
@@ -30,7 +25,6 @@ type SidebarProps = {
 };
 
 const AnimatedSafeAreaView = Animated.createAnimatedComponent(SafeAreaView);
-const AnimatedModal = Animated.createAnimatedComponent(Modal);
 
 const stripeCustomerPortalRoute = '/stripe/manage-subscription';
 
@@ -88,39 +82,38 @@ export default function Sidebar({
 
   const { statusBarHeight } = Constants;
 
+  console.log('statusBarHeight :>> ', statusBarHeight);
+
   if (!isOpen) return null;
 
   return (
-    <AnimatedModal
-      entering={FadeIn.duration(300)}
-      exiting={FadeOut.duration(300)}
+    <Modal
       transparent
       statusBarTranslucent
       visible={isOpen}
-      className="flex justify-end"
+      className="animate-fade-in"
       onRequestClose={() => closeSidebar()}
     >
       <Pressable
-        className="animate-fadeIn bg-black/50"
+        className="flex h-screen w-screen animate-fade-in flex-col items-end bg-black/50"
         onPress={event => {
           event.target === event.currentTarget && closeSidebar();
         }}
       >
-        <AnimatedSafeAreaView
-          entering={SlideInRight.duration(300)}
-          exiting={SlideOutRight.duration(300)}
-          style={{ paddingTop: statusBarHeight + 16 }}
-          className="h-full w-[70vw] flex-col items-start justify-start self-end bg-white sm:w-[33vw]"
-        >
-          <View className="h-4/5 w-full flex-1 flex-col gap-4">
+        <View>
+          <AnimatedSafeAreaView
+            entering={SlideInRight.duration(300)}
+            exiting={SlideOutRight.duration(300)}
+            className="h-full w-[70vw] flex-col items-start gap-4 bg-white sm:w-[33vw]"
+          >
             <Image source={aitLogo} className="h-[40px] w-[50px] self-center" />
             <Text className="self-center font-poppins-medium text-base text-black sm:text-lg">
               {user?.email}
             </Text>
-            <View>
+            <View className="w-full">
               {isUserSubscribed ? (
                 <Pressable
-                  className="flex flex-row items-center justify-start gap-2 p-4 active:bg-slate-200"
+                  className="flex w-full flex-row items-center justify-start gap-2 p-4 active:bg-slate-200"
                   onPress={handleManageSubscriptionPress}
                 >
                   <UserCog size={24} color="#3664FD" />
@@ -134,7 +127,7 @@ export default function Sidebar({
                 href={`https://form.jotform.com/242607579855168?name=${user?.displayName || ''}&email=${user?.email}`}
                 asChild
               >
-                <Pressable className="flex flex-row items-center justify-start gap-2 p-4 active:bg-slate-200">
+                <Pressable className="flex w-full flex-row items-center justify-start gap-2 p-4 active:bg-slate-200">
                   <MessageSquareHeart size={24} color="#3664FD" />
                   <Text className="font-poppins-medium text-base text-black sm:text-lg">
                     Give Feedback
@@ -164,9 +157,9 @@ export default function Sidebar({
                 </Text>
               </View>
             </View>
-          </View>
-        </AnimatedSafeAreaView>
+          </AnimatedSafeAreaView>
+        </View>
       </Pressable>
-    </AnimatedModal>
+    </Modal>
   );
 }

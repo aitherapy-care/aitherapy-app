@@ -71,7 +71,9 @@ export default function Header() {
           <Pressable onPress={openSidebar}>
             <Ionicons name="menu" size={32} color="#3664FD" />
           </Pressable>
-          <Sidebar isOpen={isSidebarOpen} closeSidebar={closeSidebar} />
+          <View>
+            <Sidebar isOpen={isSidebarOpen} closeSidebar={closeSidebar} />
+          </View>
         </>
       ) : (
         <>
