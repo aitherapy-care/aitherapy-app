@@ -1,10 +1,4 @@
-import {
-  type Dispatch,
-  type SetStateAction,
-  useContext,
-  useEffect,
-  useState,
-} from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import Purchases, {
   PURCHASES_ERROR_CODE,
@@ -14,26 +8,19 @@ import Purchases, {
 } from 'react-native-purchases';
 import Toast from 'react-native-toast-message';
 
-import { useRouter } from 'expo-router';
-
 import { AuthContext } from '@context/authContext';
 
 import RadioButton from '../RadioButton/RadioButton';
 
 type PlanType = 'annual' | 'monthly';
 
-type PlanSelectProps = {
-  setShowSubscribe: Dispatch<SetStateAction<boolean>>;
-};
-
-export default function PlanSelect({ setShowSubscribe }: PlanSelectProps) {
+export default function PlanSelect() {
   const [selectedPlan, setSelectedPlan] = useState<PlanType>('annual');
   const [isInitializing, setIsInitializing] = useState(true);
   const [offering, setOffering] = useState<PurchasesOffering | null>(null);
 
-  const { refreshUserSubscribed, isUserSubscribed } = useContext(AuthContext);
-
-  const router = useRouter();
+  const { refreshUserSubscribed, isUserSubscribed, setShowSubscribe } =
+    useContext(AuthContext);
 
   const getOfferings = async () => {
     try {
@@ -56,7 +43,6 @@ export default function PlanSelect({ setShowSubscribe }: PlanSelectProps) {
       refreshUserSubscribed();
       if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {
         setShowSubscribe(false);
-        router.push('/');
       }
     } catch (error: unknown) {
       if (
@@ -81,7 +67,7 @@ export default function PlanSelect({ setShowSubscribe }: PlanSelectProps) {
   useEffect(() => {
     if (!isUserSubscribed) return;
 
-    router.push('/');
+    setShowSubscribe(false);
   }, [isUserSubscribed]);
 
   if (isInitializing) {

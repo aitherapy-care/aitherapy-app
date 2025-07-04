@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction } from 'react';
+import { useContext } from 'react';
 import { Dimensions, Image, Pressable, Text, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import Constants from 'expo-constants';
 
+import { AuthContext } from '@context/authContext';
 import starImage from '@images/star.png';
 import avatarOne from '@images/userReviews/avatar-1.png';
 import avatarTwo from '@images/userReviews/avatar-2.png';
@@ -23,7 +24,6 @@ import PlanSelect from './PlanSelect';
 import quotes from './userReviews.json';
 
 type SubscribeProps = {
-  setShowSubscribe: Dispatch<SetStateAction<boolean>>;
   subscriptionRequired?: boolean;
 };
 
@@ -42,10 +42,8 @@ const stars = [...Array(5)].map((_, index) => (
 
 const AnimatedSafeAreaView = Animated.createAnimatedComponent(SafeAreaView);
 
-export default function Subscribe({
-  setShowSubscribe,
-  subscriptionRequired,
-}: SubscribeProps) {
+export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
+  const { setShowSubscribe } = useContext(AuthContext);
   const { statusBarHeight } = Constants;
 
   return (
@@ -121,7 +119,7 @@ export default function Subscribe({
               </View>
             )}
           />
-          <PlanSelect setShowSubscribe={setShowSubscribe} />
+          <PlanSelect />
         </View>
       </ScrollView>
     </AnimatedSafeAreaView>

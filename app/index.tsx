@@ -34,7 +34,7 @@ export default function Index() {
   const {
     aitPlaygroundMessages,
     todaysMessages,
-    playgroundLimitReached,
+    playgroundLimitReachedDate,
     setPlaygroundLimitReached,
     clearPlaygroundMessages,
     clearTodaysMessages,
@@ -49,8 +49,8 @@ export default function Index() {
 
     // If 1 day has passed since last time the limit is reached, reset playground message counter
     if (
-      playgroundLimitReached &&
-      playgroundLimitReached + 24 * 60 * 60 * 100 < Date.now()
+      playgroundLimitReachedDate &&
+      playgroundLimitReachedDate + 24 * 60 * 60 * 100 < Date.now()
     ) {
       clearPlaygroundMessages();
       clearTodaysMessages();
@@ -58,14 +58,18 @@ export default function Index() {
       return;
     }
 
-    if (!playgroundLimitReached) {
+    if (!playgroundLimitReachedDate) {
       setPlaygroundLimitReached(Date.now());
     }
   }, [aitPlaygroundMessages.length]);
 
   useEffect(() => {
-    if (!user || isUserSubscribed || todaysMessages < FREE_MESSAGE_COUNT)
+    if (!user || isUserSubscribed || todaysMessages < FREE_MESSAGE_COUNT) {
+      setSubscriptionRequired(false);
+      setShowSubscribe(false);
+
       return;
+    }
 
     setShowSubscribe(true);
 
@@ -74,7 +78,7 @@ export default function Index() {
     }
 
     setSubscriptionRequired(true);
-  }, [todaysMessages, user]);
+  }, [todaysMessages, user, isUserSubscribed]);
 
   const showSignupOverlay =
     !isInitializing &&
@@ -93,10 +97,7 @@ export default function Index() {
     <>
       {showSignupOverlay ? getOverlayByMode() : null}
       {showSubscribe ? (
-        <Subscribe
-          setShowSubscribe={setShowSubscribe}
-          subscriptionRequired={subscriptionRequired}
-        />
+        <Subscribe subscriptionRequired={subscriptionRequired} />
       ) : null}
       {user ? (
         <Chat

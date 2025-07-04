@@ -63,7 +63,8 @@ export default function AuthProvider({
   const [nameInDb, setNameInDb] = useState('');
   const [userIdToken, setUserIdToken] = useState<string | null>(null);
 
-  const { initializeStore, setSubscriptionManagementURL } = useUserStore();
+  const { setTodaysMessageCount, setSubscriptionManagementURL } =
+    useUserStore();
 
   const clean = () => {
     setIsUserSubscribed(false);
@@ -155,7 +156,7 @@ export default function AuthProvider({
     );
     const statsData = await statsResponse.json();
 
-    initializeStore(statsData.lastDayMessages);
+    setTodaysMessageCount(statsData.lastDayMessages);
   };
 
   const handleAuthStateChanged: NextOrObserver<User> = async user => {
