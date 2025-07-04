@@ -46,8 +46,7 @@ export default function useNotifications() {
     if (!allowed) return;
 
     const triggerDate = new Date(Date.now());
-    // triggerDate.setDate(triggerDate.getDate() + days);
-    triggerDate.setMinutes(triggerDate.getMinutes() + days);
+    triggerDate.setDate(triggerDate.getDate() + days);
 
     const trigger: TimestampTrigger = {
       type: TriggerType.TIMESTAMP,

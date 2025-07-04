@@ -94,6 +94,7 @@ const config: AppJSONConfig = {
     },
     plugins: [
       'expo-router',
+      'expo-apple-authentication',
       [
         '@heartbot/expo-google-authentication',
         {

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Image, Platform, Pressable, Text, View } from 'react-native';
 
 import { fetch as expoFetch } from 'expo/fetch';
 import { Link } from 'expo-router';
@@ -97,7 +97,7 @@ export default function Signin() {
               </Text>
             </View>
           </View>
-          <AppleAuthButton />
+          {Platform.OS === 'ios' ? <AppleAuthButton /> : null}
           <GoogleAuthButton />
         </View>
         <View className="flex-row items-center">

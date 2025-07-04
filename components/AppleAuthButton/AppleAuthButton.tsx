@@ -2,14 +2,10 @@ import { Pressable, Text } from 'react-native';
 import Toast from 'react-native-toast-message';
 
 import { fetch as expoFetch } from 'expo/fetch';
+import * as AppleAuthentication from 'expo-apple-authentication';
 
-import {
-  appleAuth,
-  AppleCredentialState,
-} from '@invertase/react-native-apple-authentication';
 import { storeCookies } from '@utils';
-
-import { auth } from '@lib/firebase/auth';
+import { getAuth, OAuthProvider, signInWithCredential } from 'firebase/auth';
 
 import { useUserStore } from '@store/userStore';
 
@@ -26,48 +22,48 @@ export default function AppleAuthButton({
   const { setLoginMethod } = useUserStore();
 
   const handlePress = async () => {
-    const appleAuthRequestResponse = await appleAuth.performRequest({
-      requestedOperation: appleAuth.Operation.LOGIN,
-      requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
-    });
-
-    if (!appleAuthRequestResponse.identityToken) {
-      throw new Error('Apple Sign-In failed - no identify token returned');
-    }
-
-    const { identityToken, user } = appleAuthRequestResponse;
-
-    const credentialState = await appleAuth.getCredentialStateForUser(user);
-
-    if (credentialState !== AppleCredentialState.AUTHORIZED) {
-      Toast.show({
-        type: 'error',
-        text1: 'Error',
-        text2: 'Login not successful. Please try another method',
+    try {
+      const appleAuthResult = await AppleAuthentication.signInAsync({
+        requestedScopes: [
+          AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+          AppleAuthentication.AppleAuthenticationScope.EMAIL,
+        ],
       });
 
-      return;
-    }
+      const appleProvider = new OAuthProvider('apple.com');
+      const appleCredential = appleProvider.credential({
+        idToken: appleAuthResult.identityToken || undefined,
+      });
 
-    // const signInResult = await signInWithCredential(getAuth(), appleCredential);
+      const signInResult = await signInWithCredential(
+        getAuth(),
+        appleCredential,
+      );
 
-    // const signInIdToken = await signInResult.user.getIdToken();
+      const signInIdToken = await signInResult.user.getIdToken();
 
-    const response = await expoFetch(
-      `${process.env.EXPO_PUBLIC_API_URL}/login`,
-      {
-        headers: {
-          Authorization: `Bearer ${identityToken}`,
+      const response = await expoFetch(
+        `${process.env.EXPO_PUBLIC_API_URL}/login`,
+        {
+          headers: {
+            Authorization: `Bearer ${signInIdToken}`,
+          },
         },
-      },
-    );
+      );
 
-    setLoginMethod('apple');
+      setLoginMethod('apple');
 
-    storeCookies(response);
+      storeCookies(response);
+    } catch (err: unknown) {
+      if ((err as any).code !== 'ERR_REQUEST_CANCELED') {
+        Toast.show({
+          type: 'error',
+          text1: 'Error',
+          text2: 'Login not successful. Please try another method',
+        });
+      }
+    }
   };
-
-  if (!appleAuth.isSupported) return null;
 
   return (
     <Pressable

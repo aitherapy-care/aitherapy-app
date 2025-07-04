@@ -5,14 +5,12 @@ import Animated, { SlideInRight, SlideOutRight } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { fetch as expoFetch } from 'expo/fetch';
-import Constants from 'expo-constants';
 import * as Linking from 'expo-linking';
 import { Link } from 'expo-router';
 
 import { AuthContext } from '@context/authContext';
 import * as ExpoGoogleAuthentication from '@heartbot/expo-google-authentication';
 import aitLogo from '@images/ait-logo.png';
-import { appleAuth } from '@invertase/react-native-apple-authentication';
 import { MessageSquareHeart, UserCog } from 'lucide-react-native';
 
 import { signoutUser } from '@lib/firebase/auth';
@@ -72,17 +70,7 @@ export default function Sidebar({
     if (loginMethod === 'google') {
       ExpoGoogleAuthentication.logout();
     }
-
-    if (loginMethod === 'apple') {
-      appleAuth.performRequest({
-        requestedOperation: appleAuth.Operation.LOGOUT,
-      });
-    }
   };
-
-  const { statusBarHeight } = Constants;
-
-  console.log('statusBarHeight :>> ', statusBarHeight);
 
   if (!isOpen) return null;
 

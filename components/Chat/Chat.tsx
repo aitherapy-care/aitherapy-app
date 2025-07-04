@@ -277,13 +277,11 @@ export default function Chat({
 
     if (notificationsDismissedCount < 3) {
       scheduleInactivityNotification(
-        // 3,
-        5,
+        3,
         "Remember, I'm always here when you need to talk.",
       );
       scheduleInactivityNotification(
-        // 5,
-        10,
+        5,
         "Haven't checked in for a while. Let's chat whenever you're ready.",
       );
       scheduleInactivityNotification(

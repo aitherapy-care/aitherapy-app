@@ -86,6 +86,11 @@ export default function AuthProvider({
     }
     const { customerInfo } = await Purchases.logIn(user.uid);
 
+    console.log(
+      'customerInfo.entitlements.active :>> ',
+      customerInfo.entitlements.active,
+    );
+
     if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {
       setIsUserSubscribed(true);
       setSubscriptionManagementURL(customerInfo.managementURL);
@@ -149,7 +154,6 @@ export default function AuthProvider({
       { headers: { Authorization: `Bearer ${idToken}` } },
     );
     const statsData = await statsResponse.json();
-    console.log('statsData :>> ', statsData);
 
     initializeStore(statsData.lastDayMessages);
   };
@@ -158,7 +162,6 @@ export default function AuthProvider({
     setUser(user);
 
     if (!user) {
-      console.log('cleaning');
       clean();
       setIsInitializing(false);
 
