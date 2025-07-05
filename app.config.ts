@@ -59,6 +59,9 @@ const config: AppJSONConfig = {
         'applinks:staging.aitherapy.care',
       ],
       appleTeamId: '67Z5MZN84H',
+      config: {
+        usesNonExemptEncryption: false,
+      },
     },
     android: {
       versionCode: 1100,
