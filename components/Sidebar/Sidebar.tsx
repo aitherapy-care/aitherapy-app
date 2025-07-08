@@ -83,7 +83,7 @@ export default function Sidebar({
       onRequestClose={() => closeSidebar()}
     >
       <Pressable
-        className="flex h-screen w-screen animate-fade-in flex-col items-end bg-black/50"
+        className="flex h-screen min-h-screen w-screen animate-fade-in flex-col items-end bg-black/50"
         onPress={event => {
           event.target === event.currentTarget && closeSidebar();
         }}

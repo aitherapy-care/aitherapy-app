@@ -77,7 +77,12 @@ export default function Signup() {
   return (
     <>
       <Link href="/" asChild>
-        <Pressable className="absolute left-4 top-10 flex flex-row items-center justify-center">
+        <Pressable
+          accessible
+          accessibilityLabel="Go back"
+          accessibilityHint="Navigate to the previous screen"
+          className="absolute left-4 top-10 flex flex-row items-center justify-center"
+        >
           <ChevronLeft color="white" size={16} />
           <Text className="font-poppins text-sm text-white sm:text-base">
             Back

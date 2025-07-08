@@ -54,6 +54,7 @@ export default function Index() {
     ) {
       clearPlaygroundMessages();
       clearTodaysMessages();
+      setPlaygroundLimitReached(0);
 
       return;
     }
@@ -79,6 +80,11 @@ export default function Index() {
 
     setSubscriptionRequired(true);
   }, [todaysMessages, user, isUserSubscribed]);
+
+  console.log(
+    'aitPlaygroundMessages.length :>> ',
+    aitPlaygroundMessages.length,
+  );
 
   const showSignupOverlay =
     !isInitializing &&

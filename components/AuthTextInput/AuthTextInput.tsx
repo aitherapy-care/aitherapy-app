@@ -129,6 +129,8 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
     return (
       <View className={`${fullWidth ? 'w-full' : ''}`}>
         <TextInput
+          accessible
+          accessibilityLabel={`${name} input`}
           ref={inputRef}
           disableFullscreenUI
           placeholder={placeholder}

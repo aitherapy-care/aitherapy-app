@@ -37,7 +37,7 @@ const config: AppJSONConfig = {
   expo: {
     name: getAppName(),
     slug: 'aitherapy',
-    version: '1.0.1',
+    version: '1.0.0-beta.2',
     orientation: 'portrait',
     icon: './assets/images/icon.png',
     scheme: 'aitherapy',
@@ -48,7 +48,7 @@ const config: AppJSONConfig = {
       color: '#3664FD',
     },
     ios: {
-      buildNumber: '1101',
+      buildNumber: '1002',
       supportsTablet: true,
       bundleIdentifier: getUniqueIdentifier('ios'),
       googleServicesFile:
@@ -64,7 +64,7 @@ const config: AppJSONConfig = {
       },
     },
     android: {
-      versionCode: 1101,
+      versionCode: 1002,
       adaptiveIcon: {
         foregroundImage: './assets/images/adaptive-icon.png',
         backgroundColor: '#ffffff',
@@ -101,8 +101,7 @@ const config: AppJSONConfig = {
       [
         '@heartbot/expo-google-authentication',
         {
-          iosUrlScheme:
-            'com.googleusercontent.apps.762372011562-887vg4d0uo81s0ga3qnbk46h7a3869ld',
+          iosUrlScheme: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
         },
       ],
       [
