@@ -64,7 +64,7 @@ const config: AppJSONConfig = {
       },
     },
     android: {
-      versionCode: 1002,
+      versionCode: Date.now(),
       adaptiveIcon: {
         foregroundImage: './assets/images/adaptive-icon.png',
         backgroundColor: '#ffffff',

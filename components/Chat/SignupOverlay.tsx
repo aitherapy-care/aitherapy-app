@@ -220,19 +220,19 @@ export default function SignupOverlay({ setMode }: SignupOverlayProps) {
                 </Text>
               </Pressable>
               <Text className="self-start text-sm text-slate-400 sm:self-center">
-                By signing up, you agree to the Aitherapy&apos;s&nbsp;
-                <Link
-                  href="https://www.aitherapy.care/terms-and-conditions"
-                  className="underline"
-                >
-                  Terms and Conditions
-                </Link>
-                &nbsp; and&nbsp;
+                By signing up, you agree to Aitherapy&apos;s&nbsp;
                 <Link
                   href="https://www.aitherapy.care/privacy-policy"
                   className="underline"
                 >
                   Privacy Policy
+                </Link>
+                &nbsp;and&nbsp;
+                <Link
+                  href="https://www.aitherapy.care/terms-and-conditions"
+                  className="underline"
+                >
+                  Terms and Conditions
                 </Link>
                 .
               </Text>

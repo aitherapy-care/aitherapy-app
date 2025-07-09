@@ -182,8 +182,25 @@ export default function Signup() {
             Sign Up
           </Text>
         </Pressable>
+        <Text className="self-center text-balance font-poppins text-sm text-white sm:text-base">
+          By signing up, you agree to Aitherapy&apos;s&nbsp;
+          <Link
+            className="underline"
+            href="https://www.aitherapy.care/privacy-policy"
+          >
+            Privacy Policy
+          </Link>
+          &nbsp; and&nbsp;
+          <Link
+            href="https://www.aitherapy.care/terms-and-conditions"
+            className="underline"
+          >
+            Terms and Conditions
+          </Link>
+          .
+        </Text>
         <Text className="self-center font-poppins text-base text-white sm:text-lg">
-          Already have an account?{' '}
+          Already have an account?&nbsp;
           <Link className="underline" href={{ pathname: '/(auth)/sign-in' }}>
             Log in
           </Link>
