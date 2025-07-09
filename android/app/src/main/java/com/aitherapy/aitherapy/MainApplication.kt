@@ -1,4 +1,4 @@
-package com.aitherapy.aitherapystaging
+package com.aitherapy.aitherapy
 
 import android.app.Application
 import android.content.res.Configuration

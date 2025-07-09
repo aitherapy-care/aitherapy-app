@@ -1,57 +1,48 @@
 {
   "project_info": {
-    "project_number": "762372011562",
-    "firebase_url": "https://aitherapy-staging-default-rtdb.firebaseio.com",
-    "project_id": "aitherapy-staging",
-    "storage_bucket": "aitherapy-staging.firebasestorage.app"
+    "project_number": "257035617369",
+    "project_id": "aitherapy-prod",
+    "storage_bucket": "aitherapy-prod.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:762372011562:android:47abf366164026bab6f553",
+        "mobilesdk_app_id": "1:257035617369:android:761a19aa059d5185a89d48",
         "android_client_info": {
-          "package_name": "com.aitherapy.aitherapystaging"
+          "package_name": "com.aitherapy.aitherapy"
         }
       },
       "oauth_client": [
         {
-          "client_id": "762372011562-bqsvbb8voem2urmig3c7o8lv1vui9b9d.apps.googleusercontent.com",
+          "client_id": "257035617369-i0ih3bscq83iav4h9pfi8m9cg88e1lhm.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.aitherapy.aitherapystaging",
-            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
-          }
-        },
-        {
-          "client_id": "762372011562-j5n65rpm3vah6k9dt20nskkat0ge0jce.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.aitherapy.aitherapystaging",
+            "package_name": "com.aitherapy.aitherapy",
             "certificate_hash": "53d9ccf8b3cb48691851d50307696beb5a0ff209"
           }
         },
         {
-          "client_id": "762372011562-qa7t5ea1tbvn5fe0stlfj06e67la62a5.apps.googleusercontent.com",
+          "client_id": "257035617369-b3ueocgbq7d5pmsuhuj7adm7qip136av.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyD2-8X1NtBRxxDyhEA-MQ-hSU9uO4tG9-M"
+          "current_key": "AIzaSyCvgU4E4MSyPJufewnDN7Qurhz0nsvAkv0"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "762372011562-qa7t5ea1tbvn5fe0stlfj06e67la62a5.apps.googleusercontent.com",
+              "client_id": "257035617369-b3ueocgbq7d5pmsuhuj7adm7qip136av.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "762372011562-5o5ffltlmlcb40k3r0nbmml81kkv4a5e.apps.googleusercontent.com",
+              "client_id": "257035617369-9bflpirjsivucgls1tneb4mgr482nv9t.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.aitherapy.aitherapy-staging"
+                "bundle_id": "com.aitherapy.aitherapy"
               }
             }
           ]
