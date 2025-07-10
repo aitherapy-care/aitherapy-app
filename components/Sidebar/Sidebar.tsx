@@ -79,16 +79,16 @@ export default function Sidebar({
       transparent
       statusBarTranslucent
       visible={isOpen}
-      className="min-h-screen animate-fade-in"
+      className="min-h-svh animate-fade-in"
       onRequestClose={() => closeSidebar()}
     >
       <Pressable
-        className="flex h-screen min-h-screen w-screen animate-fade-in flex-col items-end bg-black/50"
+        className="absolute inset-0 flex h-screen min-h-screen w-screen flex-1 animate-fade-in flex-col items-end bg-black/50"
         onPress={event => {
           event.target === event.currentTarget && closeSidebar();
         }}
       >
-        <View className="block h-full w-full">
+        <View>
           <AnimatedSafeAreaView
             entering={SlideInRight.duration(300)}
             exiting={SlideOutRight.duration(300)}
@@ -98,7 +98,7 @@ export default function Sidebar({
             <Text
               numberOfLines={1}
               ellipsizeMode="tail"
-              className="w-full px-2 font-poppins-medium text-base text-black sm:text-lg"
+              className="w-full self-center px-2 text-center font-poppins-medium text-base text-black sm:text-lg"
             >
               {user?.email}
             </Text>
