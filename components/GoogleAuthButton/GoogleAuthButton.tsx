@@ -1,4 +1,5 @@
 import { Pressable, Text } from 'react-native';
+import Toast from 'react-native-toast-message';
 
 import { fetch as expoFetch } from 'expo/fetch';
 
@@ -46,22 +47,11 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
       storeCookies(response);
     } catch (error) {
-      console.log('error :>> ', error);
-      // if (isErrorWithCode(error)) {
-      //   switch (error.code) {
-      //     case statusCodes.IN_PROGRESS:
-      //       Alert.alert('Please Wait', 'Signing in is already in progress');
-      //       break;
-      //     case statusCodes.PLAY_SERVICES_NOT_AVAILABLE:
-      //       Alert.alert(
-      //         'Error',
-      //         'Google Play Services not available or outdated.',
-      //       );
-      //       break;
-      //     default:
-      //       break;
-      //   }
-      // }
+      Toast.show({
+        type: 'error',
+        text1: 'Error',
+        text2: `Login not successful. Please try another method. ${error}`,
+      });
     }
   };
 

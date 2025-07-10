@@ -79,7 +79,7 @@ export default function Sidebar({
       transparent
       statusBarTranslucent
       visible={isOpen}
-      className="animate-fade-in"
+      className="min-h-screen animate-fade-in"
       onRequestClose={() => closeSidebar()}
     >
       <Pressable
@@ -88,14 +88,18 @@ export default function Sidebar({
           event.target === event.currentTarget && closeSidebar();
         }}
       >
-        <View>
+        <View className="block h-full w-full">
           <AnimatedSafeAreaView
             entering={SlideInRight.duration(300)}
             exiting={SlideOutRight.duration(300)}
-            className="h-full w-[70vw] flex-col items-start gap-4 bg-white sm:w-[33vw]"
+            className="block h-full w-[70vw] max-w-[70vw] flex-col items-start gap-4 bg-white sm:w-[33vw] sm:max-w-[33vw]"
           >
             <Image source={aitLogo} className="h-[40px] w-[50px] self-center" />
-            <Text className="self-center font-poppins-medium text-base text-black sm:text-lg">
+            <Text
+              numberOfLines={1}
+              ellipsizeMode="tail"
+              className="w-full px-2 font-poppins-medium text-base text-black sm:text-lg"
+            >
               {user?.email}
             </Text>
             <View className="w-full">

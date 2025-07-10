@@ -89,7 +89,7 @@ export default function useNotifications() {
       createNotificationChannel();
     }
 
-    return notifee.onForegroundEvent(({ type, detail }) => {
+    return notifee.onForegroundEvent(({ type }) => {
       switch (type) {
         case EventType.DISMISSED:
           setNotificationsDismissedCount(notificationsDismissedCount + 1);
