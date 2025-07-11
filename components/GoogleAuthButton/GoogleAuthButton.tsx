@@ -76,13 +76,6 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
             text2: 'No Google Play Services found in this device.',
           });
           break;
-        default:
-          Toast.show({
-            type: 'error',
-            text1: 'Error',
-            text2: 'An error occured: ' + message,
-          });
-          break;
       }
     }
   };
