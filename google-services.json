@@ -14,19 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "257035617369-2pqi9ek07jbrand1j31lqpt8or5kf1jb.apps.googleusercontent.com",
+          "client_id": "257035617369-hvo94ada5nvpgl2t1ukp7v01fm2g01o7.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.aitherapy.aitherapy",
-            "certificate_hash": "134a9790fb2fe2c3979aac896f8a160726958866"
-          }
-        },
-        {
-          "client_id": "257035617369-i0ih3bscq83iav4h9pfi8m9cg88e1lhm.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.aitherapy.aitherapy",
-            "certificate_hash": "53d9ccf8b3cb48691851d50307696beb5a0ff209"
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
           }
         },
         {

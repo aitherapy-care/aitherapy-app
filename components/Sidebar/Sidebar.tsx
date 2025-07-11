@@ -2,12 +2,9 @@ import React, { useContext } from 'react';
 import { Dimensions, Image, Modal, Pressable, Text, View } from 'react-native';
 import Purchases from 'react-native-purchases';
 import Animated, { SlideInRight, SlideOutRight } from 'react-native-reanimated';
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
 
 import { fetch as expoFetch } from 'expo/fetch';
+import Constants from 'expo-constants';
 import * as Linking from 'expo-linking';
 import { Link } from 'expo-router';
 
@@ -24,8 +21,6 @@ type SidebarProps = {
   isOpen?: boolean;
   closeSidebar: () => void;
 };
-
-const AnimatedSafeAreaView = Animated.createAnimatedComponent(SafeAreaView);
 
 const stripeCustomerPortalRoute = '/stripe/manage-subscription';
 
@@ -76,7 +71,7 @@ export default function Sidebar({
   };
 
   const { height: screenHeight } = Dimensions.get('screen');
-  const insets = useSafeAreaInsets();
+  const { statusBarHeight } = Constants;
 
   if (!isOpen) return null;
 
@@ -96,12 +91,12 @@ export default function Sidebar({
         }}
       >
         <View style={{ height: screenHeight }}>
-          <AnimatedSafeAreaView
+          <Animated.View
             entering={SlideInRight.duration(300)}
             exiting={SlideOutRight.duration(300)}
             style={{
               height: screenHeight,
-              paddingTop: insets.top,
+              paddingBlock: statusBarHeight,
             }}
             className="block w-[70vw] max-w-[70vw] flex-col items-start gap-4 bg-white sm:w-[33vw] sm:max-w-[33vw]"
           >
@@ -160,7 +155,7 @@ export default function Sidebar({
                 </Text>
               </View>
             </View>
-          </AnimatedSafeAreaView>
+          </Animated.View>
         </View>
       </Pressable>
     </Modal>
