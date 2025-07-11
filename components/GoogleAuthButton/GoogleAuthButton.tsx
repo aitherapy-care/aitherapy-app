@@ -3,9 +3,7 @@ import Toast from 'react-native-toast-message';
 
 import { fetch as expoFetch } from 'expo/fetch';
 
-import ExpoGoogleAuthentication, {
-  ExpoGoogleAuthenticationStatusCodes,
-} from '@heartbot/expo-google-authentication';
+import * as ExpoGoogleAuthentication from '@heartbot/expo-google-authentication';
 import { storeCookies } from '@utils';
 import { GoogleAuthProvider } from 'firebase/auth';
 
@@ -52,9 +50,11 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
       const { code, message } = error as { code: string; message: string };
 
       switch (code) {
-        case ExpoGoogleAuthenticationStatusCodes.LOGIN_CANCELED:
+        case ExpoGoogleAuthentication.ExpoGoogleAuthenticationStatusCodes
+          .LOGIN_CANCELED:
           break;
-        case ExpoGoogleAuthenticationStatusCodes.INVALID_CREDENTIALS:
+        case ExpoGoogleAuthentication.ExpoGoogleAuthenticationStatusCodes
+          .INVALID_CREDENTIALS:
           Toast.show({
             type: 'error',
             text1: 'Error',
@@ -62,14 +62,16 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
               'Invalid credentials. Please try logging into that account again.',
           });
           break;
-        case ExpoGoogleAuthenticationStatusCodes.UNKNOWN_ERROR:
+        case ExpoGoogleAuthentication.ExpoGoogleAuthenticationStatusCodes
+          .UNKNOWN_ERROR:
           Toast.show({
             type: 'error',
             text1: 'Error',
             text2: 'Unknown error: ' + message,
           });
           break;
-        case ExpoGoogleAuthenticationStatusCodes.NO_PLAY_SERVICES:
+        case ExpoGoogleAuthentication.ExpoGoogleAuthenticationStatusCodes
+          .NO_PLAY_SERVICES:
           Toast.show({
             type: 'error',
             text1: 'Error',
