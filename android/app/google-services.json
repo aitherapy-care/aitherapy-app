@@ -14,11 +14,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "257035617369-hvo94ada5nvpgl2t1ukp7v01fm2g01o7.apps.googleusercontent.com",
+          "client_id": "257035617369-sgop1brt6ejte8fsandnbdei9t4betrh.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.aitherapy.aitherapy",
-            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+            "certificate_hash": "134a9790fb2fe2c3979aac896f8a160726958866"
           }
         },
         {

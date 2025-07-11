@@ -3,7 +3,9 @@ import Toast from 'react-native-toast-message';
 
 import { fetch as expoFetch } from 'expo/fetch';
 
-import * as ExpoGoogleAuthentication from '@heartbot/expo-google-authentication';
+import ExpoGoogleAuthentication, {
+  ExpoGoogleAuthenticationStatusCodes,
+} from '@heartbot/expo-google-authentication';
 import { storeCookies } from '@utils';
 import { GoogleAuthProvider } from 'firebase/auth';
 
@@ -47,11 +49,41 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
       storeCookies(response);
     } catch (error: unknown) {
-      Toast.show({
-        type: 'error',
-        text1: 'Error',
-        text2: (error as { message: string }).message,
-      });
+      const { code, message } = error as { code: string; message: string };
+
+      switch (code) {
+        case ExpoGoogleAuthenticationStatusCodes.LOGIN_CANCELED:
+          break;
+        case ExpoGoogleAuthenticationStatusCodes.INVALID_CREDENTIALS:
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2:
+              'Invalid credentials. Please try logging into that account again.',
+          });
+          break;
+        case ExpoGoogleAuthenticationStatusCodes.UNKNOWN_ERROR:
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2: 'Unknown error: ' + message,
+          });
+          break;
+        case ExpoGoogleAuthenticationStatusCodes.NO_PLAY_SERVICES:
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2: 'No Google Play Services found in this device.',
+          });
+          break;
+        default:
+          Toast.show({
+            type: 'error',
+            text1: 'Error',
+            text2: 'An error occured: ' + message,
+          });
+          break;
+      }
     }
   };
 
