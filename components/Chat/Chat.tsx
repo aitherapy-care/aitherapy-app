@@ -177,7 +177,11 @@ export default function Chat({
     });
 
   useEffect(() => {
-    if (userPlaygroundMessages.length || aitPlaygroundMessages.length) {
+    if (
+      userPlaygroundMessages.length ||
+      aitPlaygroundMessages.length ||
+      isLoading
+    ) {
       scrollToBottom(false);
       handleSetHistoryFromPlayground(
         userPlaygroundMessages.map(message =>
@@ -189,10 +193,6 @@ export default function Chat({
 
   useEffect(() => {
     setIsAitMessageLoading(isLoading);
-
-    if (isLoading && messages.length === 0) {
-      scrollToBottom(false);
-    }
   }, [isLoading]);
 
   useEffect(() => {
