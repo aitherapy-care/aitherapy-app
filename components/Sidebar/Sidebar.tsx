@@ -75,7 +75,7 @@ export default function Sidebar({
     }
   };
 
-  const { height: screenHeight } = Dimensions.get('window');
+  const { height: screenHeight } = Dimensions.get('screen');
   const insets = useSafeAreaInsets();
 
   if (!isOpen) return null;
