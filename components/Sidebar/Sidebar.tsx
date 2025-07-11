@@ -1,8 +1,11 @@
 import React, { useContext } from 'react';
-import { Image, Modal, Pressable, Text, View } from 'react-native';
+import { Dimensions, Image, Modal, Pressable, Text, View } from 'react-native';
 import Purchases from 'react-native-purchases';
 import Animated, { SlideInRight, SlideOutRight } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 
 import { fetch as expoFetch } from 'expo/fetch';
 import * as Linking from 'expo-linking';
@@ -72,6 +75,9 @@ export default function Sidebar({
     }
   };
 
+  const { height: screenHeight } = Dimensions.get('window');
+  const insets = useSafeAreaInsets();
+
   if (!isOpen) return null;
 
   return (
@@ -79,20 +85,25 @@ export default function Sidebar({
       transparent
       statusBarTranslucent
       visible={isOpen}
-      className="min-h-svh animate-fade-in"
+      className="animate-fade-in"
       onRequestClose={() => closeSidebar()}
     >
       <Pressable
-        className="absolute inset-0 flex h-screen min-h-screen w-screen flex-1 animate-fade-in flex-col items-end bg-black/50"
+        className="w-screen flex-1 animate-fade-in flex-col items-end bg-black/50"
+        style={{ minHeight: screenHeight }}
         onPress={event => {
           event.target === event.currentTarget && closeSidebar();
         }}
       >
-        <View>
+        <View style={{ height: screenHeight }}>
           <AnimatedSafeAreaView
             entering={SlideInRight.duration(300)}
             exiting={SlideOutRight.duration(300)}
-            className="block h-full w-[70vw] max-w-[70vw] flex-col items-start gap-4 bg-white sm:w-[33vw] sm:max-w-[33vw]"
+            style={{
+              height: screenHeight,
+              paddingTop: insets.top,
+            }}
+            className="block w-[70vw] max-w-[70vw] flex-col items-start gap-4 bg-white sm:w-[33vw] sm:max-w-[33vw]"
           >
             <Image source={aitLogo} className="h-[40px] w-[50px] self-center" />
             <Text
