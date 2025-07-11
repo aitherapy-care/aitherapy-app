@@ -20,10 +20,18 @@ type GoogleAuthButtonProps = {
 export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
   const { setLoginMethod } = useUserStore();
 
-  ExpoGoogleAuthentication.configure({
-    webClientId: process.env.EXPO_PUBLIC_WEB_CLIENT_ID!,
-    iOSClientId: process.env.EXPO_PUBLIC_IOS_CLIENT_ID!,
-  });
+  try {
+    ExpoGoogleAuthentication.configure({
+      webClientId: process.env.EXPO_PUBLIC_WEB_CLIENT_ID!,
+      iOSClientId: process.env.EXPO_PUBLIC_IOS_CLIENT_ID!,
+    });
+  } catch (error: any) {
+    Toast.show({
+      type: 'error',
+      text1: 'Error',
+      text2: error.message,
+    });
+  }
 
   const handlePress = async () => {
     try {
