@@ -46,11 +46,11 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
       setLoginMethod('google');
 
       storeCookies(response);
-    } catch (error) {
+    } catch (error: unknown) {
       Toast.show({
         type: 'error',
         text1: 'Error',
-        text2: `Login not successful. Please try another method. ${error}`,
+        text2: (error as { message: string }).message,
       });
     }
   };
