@@ -50,6 +50,7 @@ export default function Index() {
     // If 1 day has passed since last time the limit is reached, reset playground message counter
     if (
       playgroundLimitReachedDate &&
+      playgroundLimitReachedDate !== 0 &&
       playgroundLimitReachedDate + 24 * 60 * 60 * 100 < Date.now()
     ) {
       clearPlaygroundMessages();

@@ -22,6 +22,14 @@
           }
         },
         {
+          "client_id": "257035617369-jk4bekiriq0n76s5lpl063bvq43o8o0l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aitherapy.aitherapy",
+            "certificate_hash": "d9ae62f3d2d45eeb18c62c26b5f0368006d01007"
+          }
+        },
+        {
           "client_id": "257035617369-sgop1brt6ejte8fsandnbdei9t4betrh.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
