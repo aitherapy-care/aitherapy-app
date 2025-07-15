@@ -91,7 +91,7 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
           </View>
           <Carousel
             width={width - 48}
-            height={height / 4}
+            height={height / 4 + 40}
             loop
             autoPlay
             scrollAnimationDuration={1000}
