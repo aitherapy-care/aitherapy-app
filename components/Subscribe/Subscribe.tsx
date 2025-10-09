@@ -3,9 +3,7 @@ import { Dimensions, Image, Pressable, Text, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import Carousel from 'react-native-reanimated-carousel';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import Constants from 'expo-constants';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AuthContext } from '@context/authContext';
 import starImage from '@images/star.png';
@@ -16,9 +14,9 @@ import avatarFour from '@images/userReviews/avatar-4.png';
 import avatarFive from '@images/userReviews/avatar-5.png';
 import { X } from 'lucide-react-native';
 
-import { FREE_MESSAGE_COUNT } from '@lib/config';
-
 import aitLogo from '@assets/images/ait-logo.png';
+
+import { paywallCopy } from './config';
 
 import PlanSelect from './PlanSelect';
 import quotes from './userReviews.json';
@@ -40,20 +38,24 @@ const stars = [...Array(5)].map((_, index) => (
   />
 ));
 
-const AnimatedSafeAreaView = Animated.createAnimatedComponent(SafeAreaView);
-
 export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
   const { setShowSubscribe } = useContext(AuthContext);
-  const { statusBarHeight } = Constants;
+
+  const insets = useSafeAreaInsets();
+
+  const paywallConfig = subscriptionRequired
+    ? paywallCopy.subscriptionRequired
+    : paywallCopy.userInitiated;
 
   return (
-    <AnimatedSafeAreaView
+    <Animated.View
       entering={FadeIn.duration(300)}
-      exiting={FadeOut.duration(300)}
-      className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-full min-h-screen w-full flex-1 items-center"
+      // exiting={FadeOut.duration(300)}
+      className="absolute bottom-0 left-0 right-0 top-0 z-20 flex h-full min-h-screen w-full flex-1 items-center"
+      style={{ paddingTop: insets.top }}
     >
       <Pressable
-        className="absolute right-6 top-20 z-50 text-gray-500"
+        className="absolute right-6 top-16 z-50 text-gray-500"
         onPress={() => setShowSubscribe(false)}
       >
         <X size={24} color="#6B7280" />
@@ -62,11 +64,12 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
         className="h-full min-h-screen w-full flex-1"
         contentContainerClassName="items-center"
         keyboardShouldPersistTaps="handled"
+        bounces={false}
       >
         <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-full min-h-screen w-full bg-white opacity-95" />
         <View
-          style={{ paddingTop: statusBarHeight + 16 }}
-          className="z-30 flex w-[90vw] flex-col items-center justify-center gap-8"
+          // style={{ paddingTop: statusBarHeight + 16 }}
+          className="z-30 flex w-[90vw] flex-col items-center justify-start gap-6"
         >
           <View className="flex flex-row items-center gap-2">
             <Image
@@ -79,19 +82,17 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
           </View>
           <View className="flex flex-col gap-2">
             <Text className="text-center font-poppins-semibold text-lg text-black sm:text-xl">
-              {subscriptionRequired
-                ? `You reached ${FREE_MESSAGE_COUNT * 2} messages a day limit`
-                : 'Enjoy uninterrupted support with Aitherapy!'}
+              {paywallConfig.headline}
             </Text>
-            <Text className="text-center font-poppins-medium text-sm text-black sm:text-base">
-              {subscriptionRequired
-                ? 'Unlock premium to get unlimited messages'
-                : 'Talk with Aitherapy without limits'}
-            </Text>
+            <View className="rounded-lg border-2 border-primary p-4">
+              <Text className="text-center font-poppins-medium text-sm leading-6 text-black sm:text-base">
+                {paywallConfig.body}
+              </Text>
+            </View>
           </View>
           <Carousel
             width={width - 48}
-            height={height / 4 + 40}
+            height={height / 4}
             loop
             autoPlay
             scrollAnimationDuration={1000}
@@ -122,6 +123,6 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
           <PlanSelect />
         </View>
       </ScrollView>
-    </AnimatedSafeAreaView>
+    </Animated.View>
   );
 }

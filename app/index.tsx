@@ -1,7 +1,9 @@
-import React, { useContext, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Keyboard } from 'react-native';
 
-import { AuthContext } from '@context/authContext';
+import { useMutation, useQuery } from 'convex/react';
+
+import { useAuth } from '@context/authContext';
 
 import { useUserStore } from '@store/userStore';
 
@@ -13,32 +15,55 @@ import Subscribe from '@components/Subscribe/Subscribe';
 import { FREE_MESSAGE_COUNT, PLAYGROUND_MESSAGE_COUNT } from '@config';
 
 import ResetPasswordOverlay from '@/components/Chat/ResetPasswordOverlay';
+import { api } from '@/convex/_generated/api';
 
 export type Mode = 'signup' | 'login' | 'forgot-password';
 
 export default function Index() {
+  const [mode, setMode] = useState<Mode>('signup');
+  const [subscriptionRequired, setSubscriptionRequired] = useState(false);
+  const [isFirstSession, setIsFirstSession] = useState(false);
+
   const {
     user,
     isUserSubscribed,
     showSubscribe,
     setShowSubscribe,
-    chatHistory,
-    nameInDb,
     isInitializing,
-  } = useContext(AuthContext);
-
-  const [mode, setMode] = useState<Mode>('signup');
-
-  const [subscriptionRequired, setSubscriptionRequired] = useState(false);
+  } = useAuth();
 
   const {
     aitPlaygroundMessages,
-    todaysMessages,
     playgroundLimitReachedDate,
     setPlaygroundLimitReached,
     clearPlaygroundMessages,
     clearTodaysMessages,
+    mainChatThreadId,
+    playgroundThreadId,
+    setMainChatThreadId,
+    setPlaygroundThreadId,
+    setTodaysMessageCount,
   } = useUserStore();
+
+  const usageStats = useQuery(api.stats.queryUserStats, { userId: user?.uid });
+  const createPlaygroundThread = useMutation(api.chat.createPlaygroundThread);
+  const createOrGetMainChatThread = useMutation(api.chat.createOrGetUserThread);
+
+  const getMainChatThreadIdAndSet = async () => {
+    const { threadId } = await createOrGetMainChatThread({
+      playgroundThreadId,
+    });
+    setMainChatThreadId(threadId);
+  };
+
+  const getPlaygroundThreadIdAndSet = async () => {
+    setMainChatThreadId('');
+
+    if (playgroundThreadId.length && !playgroundLimitReachedDate) return;
+
+    const { threadId } = await createPlaygroundThread();
+    setPlaygroundThreadId(threadId);
+  };
 
   useEffect(() => {
     if (aitPlaygroundMessages.length < PLAYGROUND_MESSAGE_COUNT) {
@@ -66,7 +91,34 @@ export default function Index() {
   }, [aitPlaygroundMessages.length]);
 
   useEffect(() => {
-    if (!user || isUserSubscribed || todaysMessages < FREE_MESSAGE_COUNT) {
+    if (user) {
+      getMainChatThreadIdAndSet();
+
+      return;
+    }
+
+    if (!playgroundThreadId && !playgroundThreadId.length) {
+      getPlaygroundThreadIdAndSet();
+
+      return;
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (!usageStats || !usageStats?.lastDayMessages) return;
+
+    setTodaysMessageCount(usageStats.lastDayMessages);
+
+    setIsFirstSession(
+      usageStats.totalMessages < 2 ||
+        (usageStats.totalMessages < 6 && !!usageStats.playgroundMessages),
+    );
+
+    if (
+      !user ||
+      isUserSubscribed ||
+      usageStats.lastDayMessages < FREE_MESSAGE_COUNT
+    ) {
       setSubscriptionRequired(false);
       setShowSubscribe(false);
 
@@ -80,12 +132,7 @@ export default function Index() {
     }
 
     setSubscriptionRequired(true);
-  }, [todaysMessages, user, isUserSubscribed]);
-
-  console.log(
-    'aitPlaygroundMessages.length :>> ',
-    aitPlaygroundMessages.length,
-  );
+  }, [usageStats?.lastDayMessages, isUserSubscribed]);
 
   const showSignupOverlay =
     !isInitializing &&
@@ -106,15 +153,24 @@ export default function Index() {
       {showSubscribe ? (
         <Subscribe subscriptionRequired={subscriptionRequired} />
       ) : null}
-      {user ? (
+      {user && mainChatThreadId && mainChatThreadId.trim().length ? (
         <Chat
-          userName={(nameInDb || user?.displayName) as string}
-          userHistory={chatHistory}
           isSubscriptionRequired={subscriptionRequired}
+          mainChatThreadId={mainChatThreadId}
+          isFirstSession={isFirstSession}
+          isScrollEnabled={!showSignupOverlay && !showSubscribe}
         />
-      ) : (
-        <Chat isSignupRequired={showSignupOverlay} isPlayground />
-      )}
+      ) : null}
+
+      {!user && playgroundThreadId.trim().length ? (
+        <Chat
+          isSignupRequired={showSignupOverlay}
+          isFirstSession={false}
+          isPlayground
+          playgroundThreadId={playgroundThreadId}
+          isScrollEnabled={!showSignupOverlay && !showSubscribe}
+        />
+      ) : null}
     </>
   );
 }

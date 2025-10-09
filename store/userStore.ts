@@ -13,6 +13,8 @@ export type UserState = {
   askedNotificationPermission: boolean;
   subscriptionManagementURL: string | null;
   loginMethod: LoginMethod;
+  playgroundThreadId: string;
+  mainChatThreadId: string;
 };
 
 export type UserActions = {
@@ -28,6 +30,8 @@ export type UserActions = {
     subscriptionManagementURL: string | null,
   ) => void;
   setLoginMethod: (loginMethod: LoginMethod) => void;
+  setPlaygroundThreadId: (threadId: string) => void;
+  setMainChatThreadId: (threadId: string) => void;
 };
 
 export type UserStore = UserState & UserActions;
@@ -40,6 +44,8 @@ export const initialState: UserState = {
   playgroundLimitReachedDate: null,
   subscriptionManagementURL: '',
   loginMethod: '',
+  mainChatThreadId: '',
+  playgroundThreadId: '',
 };
 
 export const useUserStore = create<UserStore>()(
@@ -59,18 +65,10 @@ export const useUserStore = create<UserStore>()(
           userPlaygroundMessages: [...state.userPlaygroundMessages, message],
         })),
       clearPlaygroundMessages: () =>
-        set(() => ({
-          aitPlaygroundMessages: [],
-          userPlaygroundMessages: [],
-        })),
+        set(() => ({ aitPlaygroundMessages: [], userPlaygroundMessages: [] })),
       setPlaygroundLimitReached: (playgroundLimitReachedDate: number) =>
-        set(() => ({
-          playgroundLimitReachedDate,
-        })),
-      clearTodaysMessages: () =>
-        set(() => ({
-          todaysMessages: 0,
-        })),
+        set(() => ({ playgroundLimitReachedDate })),
+      clearTodaysMessages: () => set(() => ({ todaysMessages: 0 })),
       setAskedNotificationStatus: (askedNotificationPermission: boolean) =>
         set(() => ({ askedNotificationPermission })),
       setSubscriptionManagementURL: (
@@ -78,6 +76,10 @@ export const useUserStore = create<UserStore>()(
       ) => set(() => ({ subscriptionManagementURL })),
       setLoginMethod: (loginMethod: LoginMethod) =>
         set(() => ({ loginMethod })),
+      setPlaygroundThreadId: (threadId: string) =>
+        set(() => ({ playgroundThreadId: threadId })),
+      setMainChatThreadId: (threadId: string) =>
+        set(() => ({ mainChatThreadId: threadId })),
     }),
     { name: 'user-storage', storage: createJSONStorage(() => mmkvStorage) },
   ),

@@ -10,17 +10,27 @@ import Toast from 'react-native-toast-message';
 
 import { AuthContext } from '@context/authContext';
 
+import { paywallCopy } from './config';
+
 import RadioButton from '../RadioButton/RadioButton';
 
 type PlanType = 'annual' | 'monthly';
 
-export default function PlanSelect() {
+type PlanSelectProps = {
+  subscriptionRequired?: boolean;
+};
+
+export default function PlanSelect({ subscriptionRequired }: PlanSelectProps) {
   const [selectedPlan, setSelectedPlan] = useState<PlanType>('annual');
   const [isInitializing, setIsInitializing] = useState(true);
   const [offering, setOffering] = useState<PurchasesOffering | null>(null);
 
   const { refreshUserSubscribed, isUserSubscribed, setShowSubscribe } =
     useContext(AuthContext);
+
+  const paywallConfig = subscriptionRequired
+    ? paywallCopy.subscriptionRequired
+    : paywallCopy.userInitiated;
 
   const getOfferings = async () => {
     try {
@@ -122,7 +132,7 @@ export default function PlanSelect() {
         className="flex rounded-3xl bg-primary px-16 py-3"
       >
         <Text className="bg-primary text-center text-lg font-bold text-white sm:text-xl">
-          Select Plan
+          {paywallConfig.CTA}
         </Text>
       </TouchableOpacity>
     </>

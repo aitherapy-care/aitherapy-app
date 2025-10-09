@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
+import {
+  initialWindowMetrics,
+  SafeAreaProvider,
+} from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 
 import { useFonts } from 'expo-font';
@@ -15,6 +19,7 @@ import Header from '@components/Header/Header';
 
 import './global.css';
 import '../globals';
+import { ConvexClientProvider } from '@/providers/ConvexClientProvider';
 
 if (__DEV__) {
   require('../ReactotronConfig');
@@ -44,29 +49,31 @@ export default function RootLayout() {
   if (!fontsLoaded && !error) return <ActivityIndicator />;
 
   return (
-    <>
-      <GestureHandlerRootView>
+    <GestureHandlerRootView>
+      <KeyboardProvider statusBarTranslucent>
         <AuthProvider
           isInitializing={isInitializing}
           setIsInitializing={setIsInitializing}
         >
-          <SafeAreaProvider>
-            <StatusBar style="dark" backgroundColor="#fff" />
-            <Stack>
-              <Stack.Screen
-                options={{
-                  header: () => <Header />,
-                  headerTitle: '',
-                  orientation: 'all',
-                }}
-                name="index"
-              />
-              <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-            </Stack>
-          </SafeAreaProvider>
+          <ConvexClientProvider>
+            <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+              <StatusBar style="dark" backgroundColor="#fff" />
+              <Stack>
+                <Stack.Screen
+                  options={{
+                    header: () => <Header />,
+                    headerTitle: '',
+                    orientation: 'all',
+                  }}
+                  name="index"
+                />
+                <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+              </Stack>
+            </SafeAreaProvider>
+            <Toast />
+          </ConvexClientProvider>
         </AuthProvider>
-      </GestureHandlerRootView>
-      <Toast />
-    </>
+      </KeyboardProvider>
+    </GestureHandlerRootView>
   );
 }

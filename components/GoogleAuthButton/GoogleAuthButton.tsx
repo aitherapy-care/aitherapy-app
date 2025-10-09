@@ -36,6 +36,7 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
   const handlePress = async () => {
     try {
       const user = await ExpoGoogleAuthentication.login();
+
       const googleCredential = GoogleAuthProvider.credential(user.idToken);
 
       const signInResult = await signInUserWithCredential(googleCredential);

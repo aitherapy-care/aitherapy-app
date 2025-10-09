@@ -4,7 +4,7 @@ module.exports = {
   ignorePatterns: ['/dist/*'],
   plugins: ['simple-import-sort', 'prettier'],
   rules: {
-    'react-hooks/exhaustive-deps': 'off',
+    'react-hooks/exhaustive-deps': 0,
     'prettier/prettier': 'error',
     'simple-import-sort/imports': [
       'error',
@@ -12,6 +12,7 @@ module.exports = {
         groups: [
           ['^react', '^@?\\\\w'],
           ['^expo', '^@?\\\\w'],
+          ['^convex', '^@?\\\\w'],
           ['^@?\\w'],
           ['^@ait-types?(/.*|$)'],
           ['^@lib?(/.*|$)'],

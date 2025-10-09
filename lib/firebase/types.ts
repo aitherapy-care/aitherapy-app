@@ -16,6 +16,7 @@ export interface FirebaseUser {
   signupDate: FieldValue | Date;
   lastLogin: FieldValue | Date;
   signupMethods: SignupMethod[] | FieldValue;
+  isNewUser?: boolean;
 }
 
 export interface FirebaseAdminAppParams {

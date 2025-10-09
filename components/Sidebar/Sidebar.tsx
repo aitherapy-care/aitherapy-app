@@ -2,9 +2,9 @@ import React, { useContext } from 'react';
 import { Dimensions, Image, Modal, Pressable, Text, View } from 'react-native';
 import Purchases from 'react-native-purchases';
 import Animated, { SlideInRight, SlideOutRight } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { fetch as expoFetch } from 'expo/fetch';
-import Constants from 'expo-constants';
 import * as Linking from 'expo-linking';
 import { Link } from 'expo-router';
 
@@ -30,8 +30,14 @@ export default function Sidebar({
 }: SidebarProps) {
   const { isUserSubscribed, user } = useContext(AuthContext);
 
-  const { clearTodaysMessages, subscriptionManagementURL, loginMethod } =
-    useUserStore();
+  const {
+    clearTodaysMessages,
+    subscriptionManagementURL,
+    loginMethod,
+    setMainChatThreadId,
+  } = useUserStore();
+
+  const insets = useSafeAreaInsets();
 
   const handleManageSubscriptionPress = async () => {
     if (subscriptionManagementURL) {
@@ -64,6 +70,7 @@ export default function Sidebar({
     closeSidebar();
     clearTodaysMessages();
     signoutUser();
+    setMainChatThreadId('');
 
     if (loginMethod === 'google') {
       ExpoGoogleAuthentication.logout();
@@ -71,7 +78,6 @@ export default function Sidebar({
   };
 
   const { height: screenHeight } = Dimensions.get('screen');
-  const { statusBarHeight } = Constants;
 
   if (!isOpen) return null;
 
@@ -84,19 +90,19 @@ export default function Sidebar({
       onRequestClose={() => closeSidebar()}
     >
       <Pressable
-        className="w-screen flex-1 animate-fade-in flex-col items-end bg-black/50"
+        className="w-screen flex-1 flex-col items-end bg-black/50"
         style={{ minHeight: screenHeight }}
         onPress={event => {
           event.target === event.currentTarget && closeSidebar();
         }}
       >
-        <View style={{ height: screenHeight }}>
+        <Animated.View style={{ height: screenHeight }}>
           <Animated.View
             entering={SlideInRight.duration(300)}
             exiting={SlideOutRight.duration(300)}
             style={{
               height: screenHeight,
-              paddingBlock: statusBarHeight,
+              paddingTop: insets.top,
             }}
             className="block w-[70vw] max-w-[70vw] flex-col items-start gap-4 bg-white sm:w-[33vw] sm:max-w-[33vw]"
           >
@@ -156,7 +162,7 @@ export default function Sidebar({
               </View>
             </View>
           </Animated.View>
-        </View>
+        </Animated.View>
       </Pressable>
     </Modal>
   );

@@ -5,6 +5,7 @@ import {
   confirmPasswordReset,
   createUserWithEmailAndPassword,
   fetchSignInMethodsForEmail,
+  getIdTokenResult,
   NextOrObserver,
   OAuthCredential,
   onAuthStateChanged,
@@ -37,9 +38,7 @@ export async function signInUserWithEmailAndPassword(
     const { uid } = auth.currentUser;
     const idToken = await auth.currentUser?.getIdToken();
 
-    await setUserDocument(uid, {
-      lastLogin: new Date(),
-    });
+    await setUserDocument(uid, { lastLogin: new Date() });
 
     return idToken;
   } catch (error) {
@@ -114,4 +113,12 @@ export async function signInUserWithCredential(credential: OAuthCredential) {
 export async function signoutUser() {
   await signOut(auth);
   await expoFetch('/api/logout');
+}
+
+export async function getTokenResult(forceRefresh?: boolean) {
+  if (!auth.currentUser) return null;
+
+  const idToken = await getIdTokenResult(auth.currentUser, forceRefresh);
+
+  return idToken;
 }

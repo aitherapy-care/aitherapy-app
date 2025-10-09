@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import aitLogo from '@images/ait-logo.png';
 
@@ -28,13 +28,13 @@ type LoginOverlayProps = {
   setMode: Dispatch<SetStateAction<Mode>>;
 };
 
-const AnimatedSafeAreaView = Animated.createAnimatedComponent(SafeAreaView);
-
 export default function ResetPasswordOverlay({ setMode }: LoginOverlayProps) {
   const [isEmailSent, setIsEmailSent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
 
   const emailRef = useRef<AuthTextInputHandle>(null);
+
+  const insets = useSafeAreaInsets();
 
   const handleLoginPress = () => {
     emailRef.current?.clean();
@@ -89,10 +89,11 @@ export default function ResetPasswordOverlay({ setMode }: LoginOverlayProps) {
   };
 
   return (
-    <AnimatedSafeAreaView
+    <Animated.View
       entering={FadeIn.duration(300)}
       exiting={FadeOut.duration(300)}
       className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-full w-full flex-1 items-center"
+      style={[{ paddingTop: insets.top }]}
     >
       <KeyboardAvoidingView
         className="h-full w-full flex-1 items-center"
@@ -185,6 +186,6 @@ export default function ResetPasswordOverlay({ setMode }: LoginOverlayProps) {
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </AnimatedSafeAreaView>
+    </Animated.View>
   );
 }

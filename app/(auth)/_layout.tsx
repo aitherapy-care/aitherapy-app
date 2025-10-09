@@ -1,11 +1,7 @@
-import { useContext, useEffect } from 'react';
-import {
-  ActivityIndicator,
-  ImageBackground,
-  KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
+import { useContext } from 'react';
+import { ActivityIndicator, ImageBackground, Platform } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { router, Slot } from 'expo-router';
@@ -15,13 +11,11 @@ import { AuthContext } from '@context/authContext';
 import bgImage from '@assets/images/auth-bg.png';
 
 export default function AuthLayout() {
-  const { isUserLoggedIn, isInitializing } = useContext(AuthContext);
+  const { isAuthenticated, isInitializing } = useContext(AuthContext);
 
-  useEffect(() => {
-    if (isUserLoggedIn) {
-      router.replace('/');
-    }
-  }, [isUserLoggedIn]);
+  if (isAuthenticated) {
+    router.replace('/');
+  }
 
   if (isInitializing) {
     return (
@@ -37,7 +31,7 @@ export default function AuthLayout() {
       <KeyboardAvoidingView
         className="h-full w-full flex-1 items-center"
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={64}
+        // keyboardVerticalOffset={64}
       >
         <ImageBackground
           source={bgImage}
@@ -45,9 +39,10 @@ export default function AuthLayout() {
           className="flex w-full flex-1 flex-col"
         >
           <ScrollView
-            className="h-full w-full"
+            className="h-full w-full flex-1"
             contentContainerClassName="flex min-h-full flex-col items-center justify-start gap-5 py-8 px-10"
             keyboardShouldPersistTaps="handled"
+            bounces={false}
           >
             <Slot />
           </ScrollView>

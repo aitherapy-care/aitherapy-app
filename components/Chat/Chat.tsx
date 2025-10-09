@@ -1,28 +1,42 @@
-import { useContext, useEffect, useRef, useState } from 'react';
 import {
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import {
+  FlatList,
   type GestureResponderEvent,
   Image,
   ImageBackground,
-  KeyboardAvoidingView,
+  Keyboard,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
-  Platform,
-  ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
   View,
+  type ViewToken,
 } from 'react-native';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { fetch as expoFetch } from 'expo/fetch';
-import * as Crypto from 'expo-crypto';
+import { useRootNavigationState } from 'expo-router';
 
+import { useAction, useMutation } from 'convex/react';
+
+import {
+  toUIMessages,
+  UIMessage,
+  useThreadMessages,
+} from '@convex-dev/agent/dist/react';
 import bgImage from '@images/chat-bg.png';
 import chatSendIcon from '@images/chat-send-icon.png';
 import chatSendIconDisabled from '@images/chat-send-icon-disabled.png';
-import { fetchWithCookies } from '@utils';
-import { type Message as MessageType, useChat } from 'ai/react/dist';
+import { formatDate } from '@utils';
 import { AuthContext } from 'context/authContext';
 
 import { useNotificationStore } from '@store/notificationStore';
@@ -33,52 +47,72 @@ import useNotifications from '@hooks/useNotifications';
 import Message from '@components/Message/Message';
 import TypingIndicator from '@components/TypingIndicator/TypingIndicator';
 
+import { ChatConfig } from './config';
+
+import UpgradeButton from './UpgradeButton';
+import { api } from '@/convex/_generated/api';
+
 type ChatProps =
   | {
-      userName: string;
-      userHistory: string | null;
+      mainChatThreadId: string;
+      isFirstSession: boolean;
+      isSubscriptionRequired?: boolean;
+      isScrollEnabled: boolean;
       isPlayground?: never;
       isSignupRequired?: never;
-      isSubscriptionRequired?: boolean;
+      playgroundThreadId?: never;
     }
   | {
       isPlayground: boolean;
       isSignupRequired: boolean;
+      isFirstSession: boolean;
+      isScrollEnabled: boolean;
+      playgroundThreadId: string;
       userName?: never;
       userHistory?: never;
       isSubscriptionRequired?: never;
+      mainChatThreadId?: never;
     };
 
-type CreateMessageProps = Pick<MessageType, 'role' | 'data' | 'content'>;
-
-export const createMessage = ({
-  role,
-  content,
-  data,
-}: CreateMessageProps): MessageType => ({
-  role,
-  content,
-  data,
-  id: Crypto.randomUUID(),
-});
+const FIFTEEN_MINUTES_IN_MS = 900_000;
 
 export default function Chat({
-  userName,
-  userHistory,
   isPlayground,
   isSignupRequired,
   isSubscriptionRequired,
+  mainChatThreadId,
+  playgroundThreadId,
+  isFirstSession = false,
+  isScrollEnabled = true,
 }: ChatProps) {
+  const [inputText, setInputText] = useState('');
   const [isAitMessageLoading, setIsAitMessageLoading] = useState(true);
+  const [visibleDate, setVisibleDate] = useState('');
+  const [isDateVisible, setIsDateVisible] = useState(false);
+  const [sessionMessageCount, setSessionMessageCount] = useState(
+    ChatConfig.freemiumMessageCount,
+  );
 
-  const messagesRef = useRef<ScrollView>(null);
+  const { routes } = useRootNavigationState();
+
+  console.log('routes.length :>> ', routes.length);
+
+  const isTopScreen = routes.length === 1;
+
+  console.log('isTopScreen :>> ', isTopScreen);
+
+  const messagesRef = useRef<FlatList>(null);
+  const dateHighlighterVisibilityTimeoutRef = useRef<ReturnType<
+    typeof setTimeout
+  > | null>(null);
   const isUserScrollingRef = useRef(false); // used to prevent automatical scrolling when the user is scrolling
   const isUserTouchingRef = useRef(false); // used to prevent automatical scrolling when the user is touching and holding
   const lastContentLength = useRef(0);
+  const isLoadingMoreRef = useRef(false);
+
+  const userTimezoneOffset = new Date().getTimezoneOffset() / 60;
 
   const {
-    aitPlaygroundMessages,
-    userPlaygroundMessages,
     receiveAitMessage,
     receiveAitPlaygroundMessage,
     receiveUserPlaygroundMessage,
@@ -87,197 +121,304 @@ export default function Chat({
   const { setNotificationsDismissedCount, notificationsDismissedCount } =
     useNotificationStore();
 
-  const { isInitializing, setShowSubscribe, user, userIdToken } =
+  const { isInitializing, showSubscribe, isUserSubscribed, nameInDb } =
     useContext(AuthContext);
 
   const { scheduleInactivityNotification, cancelAllScheduledNotifications } =
     useNotifications();
 
+  const sendMessage = useMutation(api.chat.sendMessage);
+  const sendPlaygroundMessage = useAction(api.chat.sendPlaygroundMessage);
+
+  const threadConfig = useMemo(
+    () => ({
+      listingApi: isPlayground
+        ? api.chat.listPlaygroundChatMessages
+        : api.chat.listChatMessages,
+      threadId: isPlayground ? playgroundThreadId : mainChatThreadId,
+      initialNumItems: isPlayground
+        ? ChatConfig.messageCountPerPage
+        : isUserSubscribed || isFirstSession
+          ? ChatConfig.messageCountPerPage
+          : sessionMessageCount,
+    }),
+    [isPlayground, isUserSubscribed, isFirstSession],
+  );
+
+  const { isLoading, loadMore, results, status } = useThreadMessages(
+    threadConfig.listingApi,
+    { threadId: threadConfig.threadId },
+    { initialNumItems: threadConfig.initialNumItems, stream: true },
+  );
+
+  const uiMessages = useMemo(() => toUIMessages(results), [results]);
+  const lastMessage = uiMessages.at(-1);
+
   const scrollToBottom = (animated: boolean = false) => {
     if (!messagesRef.current) return;
 
-    messagesRef.current.scrollToEnd({ animated });
-  };
+    console.log('scrolling to bottom...');
 
-  const handleSetNewHistory = async (message: MessageType) => {
-    if (!user) return;
-
-    const setHistoryEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${user.uid}/set-history`;
-    await fetchWithCookies(setHistoryEndpoint, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${userIdToken}` },
-      body: JSON.stringify({
-        message,
-      }),
+    messagesRef.current?.scrollToOffset({
+      animated,
+      offset: Number.MAX_SAFE_INTEGER,
     });
   };
 
-  const handleSetHistoryFromPlayground = async (messages: MessageType[]) => {
-    if (!user) return;
-
-    const setHistoryEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${user.uid}/set-history`;
-    await fetchWithCookies(setHistoryEndpoint, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${userIdToken}` },
-      body: JSON.stringify({
-        messages,
-      }),
-    });
-  };
-
-  const updateUserStats = async () => {
-    if (!user) return;
-
-    const updateStatsEndpoint = `${process.env.EXPO_PUBLIC_API_URL}/user/${user.uid}/update-stats`;
-    await fetchWithCookies(updateStatsEndpoint, {
-      headers: { Authorization: `Bearer ${userIdToken}` },
-      method: 'POST',
-    });
-  };
-
-  const onFinish = (
-    message: MessageType,
-    options: { finishReason: string },
-  ) => {
-    if (!message.content.length || options.finishReason !== 'stop') return;
-
-    if (!isPlayground && message.role === 'assistant') {
-      receiveAitMessage();
-      updateUserStats();
-
-      return;
-    }
-
-    switch (message.role) {
-      case 'user':
-        receiveUserPlaygroundMessage(message.content);
-        break;
-      case 'assistant':
-        receiveAitPlaygroundMessage(message.content);
-        break;
-      default:
-        break;
-    }
-  };
-
-  const body = isPlayground
-    ? {
-        freeMessageLength: aitPlaygroundMessages.length,
-        userPlaygroundMessages,
-      }
-    : { userName, userHistory };
-
-  const { messages, input, isLoading, handleSubmit, setInput, setMessages } =
-    useChat({
-      fetch: expoFetch as unknown as typeof globalThis.fetch,
-      api: process.env.EXPO_PUBLIC_CHAT_API_URL,
-      body,
-      onFinish,
-      onError: error => console.error(error, 'ERROR'),
-    });
-
-  useEffect(() => {
+  const handleLoadMore = useCallback(async () => {
     if (
-      userPlaygroundMessages.length ||
-      aitPlaygroundMessages.length ||
-      isLoading
-    ) {
-      scrollToBottom(false);
-      handleSetHistoryFromPlayground(
-        userPlaygroundMessages.map(message =>
-          createMessage({ role: 'user', content: message }),
-        ),
-      );
-    }
-  }, []);
+      !isUserSubscribed ||
+      status !== 'CanLoadMore' ||
+      isLoadingMoreRef.current
+    )
+      return;
+
+    isLoadingMoreRef.current = true;
+
+    loadMore(ChatConfig.messageCountPerPage);
+    isLoadingMoreRef.current = false;
+  }, [isUserSubscribed, loadMore, status]);
 
   useEffect(() => {
     setIsAitMessageLoading(isLoading);
   }, [isLoading]);
 
+  // Update the query when sessionMessageCount changes for non-subscribers
   useEffect(() => {
-    if (isInitializing || isSignupRequired || isSubscriptionRequired) return;
+    if (isPlayground) return;
 
-    handleSubmit({ preventDefault() {} }, { allowEmptySubmit: true });
+    if (
+      !isUserSubscribed &&
+      sessionMessageCount > ChatConfig.freemiumMessageCount
+    ) {
+      loadMore(sessionMessageCount - uiMessages.length);
+    }
+  }, [sessionMessageCount, isPlayground, isUserSubscribed, uiMessages.length]);
+
+  useEffect(() => {
+    console.log('status :>> ', status);
+    if (
+      isInitializing ||
+      isSignupRequired ||
+      isSubscriptionRequired ||
+      showSubscribe ||
+      status === 'LoadingFirstPage'
+    )
+      return;
+
+    const shouldSendGreetingMessage =
+      !lastMessage ||
+      (lastMessage.createdAt &&
+        Date.now() >= lastMessage.createdAt.getTime() + FIFTEEN_MINUTES_IN_MS);
+
+    if (!shouldSendGreetingMessage) return;
+
+    console.log('status: ', status);
+    console.log('lastMessage?.key: ', lastMessage?.key);
+
+    if (isPlayground) {
+      sendPlaygroundMessage({ threadId: threadConfig.threadId, message: '' });
+    } else {
+      sendMessage({
+        threadId: threadConfig.threadId,
+        message: '',
+        userName: nameInDb,
+        userTimezoneOffset,
+        isFirstSession,
+      });
+
+      if (!isUserSubscribed) {
+        setSessionMessageCount(prev => prev + 2);
+      }
+    }
     scrollToBottom();
-  }, [isInitializing, isSignupRequired, isSubscriptionRequired]);
+  }, [status, lastMessage?.key]);
 
   useEffect(() => {
-    if (!isPlayground) return;
+    if (!lastMessage) return;
 
-    setMessages([]);
-    setInput('');
-  }, [isPlayground]);
+    if (isPlayground) {
+      if (lastMessage?.role === 'assistant') {
+        receiveAitPlaygroundMessage(lastMessage.content);
+      } else if (lastMessage?.role === 'user') {
+        receiveUserPlaygroundMessage(lastMessage.content);
+      }
+    }
 
-  useEffect(() => {
+    if (lastMessage.role !== 'assistant') return;
+
+    receiveAitMessage();
+
     if (
       !isLoading ||
-      !messages.length ||
+      !uiMessages.length ||
       !messagesRef.current ||
       isUserScrollingRef.current ||
       isUserTouchingRef.current
     )
       return;
 
-    const lastMessage = messages[messages.length - 1];
-    if (lastMessage.role !== 'assistant') return;
-
     const currentLength = lastMessage.content.length;
 
     // Only scroll if content is actually growing (streaming)
     if (currentLength > lastContentLength.current) {
-      // Smooth scrolling with RAF to match token streaming rate
-      requestAnimationFrame(() => {
-        scrollToBottom(false);
-      });
+      scrollToBottom(false);
 
       lastContentLength.current = currentLength;
     }
-  }, [messages]);
+  }, [uiMessages.length]);
 
-  const filteredMessages = messages.filter(
-    message =>
-      message.role !== 'system' && message.content.length > 0 && !message.data,
+  useEffect(() => {
+    const keyboardShownListener = Keyboard.addListener(
+      'keyboardDidShow',
+      () => {
+        if (!isUserScrollingRef.current && isScrollEnabled && isTopScreen) {
+          scrollToBottom(false);
+        }
+      },
+    );
+
+    return () => {
+      keyboardShownListener.remove();
+    };
+  }, []);
+
+  const mapMessageToUI = (message: UIMessage, idx: number) => {
+    if (showUnlockHistory && idx === 0)
+      return (
+        <View className="flex min-h-28 items-center justify-center">
+          <Message
+            className="opacity-5"
+            key={message.key}
+            message={message}
+            data-message-id={message.key}
+          />
+          <View className="absolute z-10 flex flex-col items-center justify-center gap-6 py-12">
+            <Text className="font-poppins-medium text-2xl">
+              Unlock full chat history.
+            </Text>
+            <UpgradeButton />
+          </View>
+        </View>
+      );
+
+    const addDayIndicator =
+      idx === 0 ||
+      (uiMessages[idx - 1] &&
+        message.createdAt?.toLocaleDateString() !==
+          uiMessages[idx - 1].createdAt?.toLocaleDateString());
+
+    if (!addDayIndicator) {
+      return (
+        <Message
+          key={message.key}
+          message={message}
+          data-message-id={message.key}
+        />
+      );
+    }
+
+    const formattedDate = formatDate(new Date(message.createdAt));
+
+    return (
+      <View className="gap-2" key={`${formattedDate}-indicator-container`}>
+        <Text
+          key={`${formattedDate}-indicator`}
+          className="backdrop-blur-xs max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 text-xs font-semibold text-neutral-700 transition-opacity duration-300 md:text-sm"
+        >
+          {formattedDate}
+        </Text>
+        <Message
+          key={message.key}
+          message={message}
+          data-message-id={message.key}
+        />
+      </View>
+    );
+  };
+
+  const handleViewableItemsChanged = useCallback(
+    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
+      if (viewableItems.length > 0) {
+        // Get the first (topmost) visible message
+        const topMessage = viewableItems[0].item;
+        const date = formatDate(new Date(topMessage.createdAt));
+        setVisibleDate(date);
+        setIsDateVisible(true);
+
+        if (dateHighlighterVisibilityTimeoutRef.current) {
+          clearTimeout(dateHighlighterVisibilityTimeoutRef.current);
+        }
+
+        dateHighlighterVisibilityTimeoutRef.current = setTimeout(() => {
+          setIsDateVisible(false);
+        }, ChatConfig.dateHighlighterVisibleMs);
+      }
+    },
+    [],
   );
 
-  const mapMessagesToUI = (messagesToMap: MessageType[]) =>
-    messagesToMap.map(({ content, role, id }) => (
-      <Message role={role} content={content} key={id} />
-    ));
+  const viewabilityConfig = useRef({
+    itemVisiblePercentThreshold: 10,
+    minimumViewTime: 50,
+  }).current;
 
-  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
+  const handleScroll = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const { layoutMeasurement, contentOffset, contentSize } =
+        event.nativeEvent;
 
-    // Calculate how far we are from the bottom
-    const distanceFromBottom =
-      contentSize.height - (contentOffset.y + layoutMeasurement.height);
+      const distanceFromBottom =
+        contentSize.height - (contentOffset.y + layoutMeasurement.height);
 
-    // If user scrolled up more than 50px, consider it manual scrolling
-    if (distanceFromBottom > 50) {
-      isUserScrollingRef.current = true;
-    } else {
-      // User scrolled back to bottom, resume auto-scrolling
-      isUserScrollingRef.current = false;
-    }
-  };
+      if (distanceFromBottom > ChatConfig.flatListVerticalOffset) {
+        isUserScrollingRef.current = true;
+      } else {
+        isUserScrollingRef.current = false;
+      }
 
-  const handleContentSizeChange = () => {
+      const canLoadMore =
+        isUserSubscribed &&
+        status === 'CanLoadMore' &&
+        isLoadingMoreRef.current;
+
+      if (contentOffset.y < ChatConfig.flatListVerticalOffset && canLoadMore) {
+        handleLoadMore();
+      }
+    },
+    [],
+  );
+
+  const handleContentSizeChange = useCallback(() => {
     // If we're not in user-controlled scrolling mode, scroll to bottom
-    if (!isUserScrollingRef.current && messages.length > 0) {
+    if (!isUserScrollingRef.current && uiMessages.length > 0) {
       scrollToBottom(false);
     }
-  };
+  }, []);
 
   const handleMessageSubmit = (event: GestureResponderEvent) => {
+    console.log('handleMessageSubmit');
     event.preventDefault();
 
     if (isSendButtonDisabled) return;
 
     cancelAllScheduledNotifications();
     setNotificationsDismissedCount(0);
+    setInputText('');
 
-    handleSubmit(event);
-    handleSetNewHistory(createMessage({ content: input, role: 'user' }));
+    if (isPlayground) {
+      sendPlaygroundMessage({
+        threadId: threadConfig.threadId,
+        message: inputText,
+      });
+    } else {
+      sendMessage({
+        message: inputText,
+        threadId: threadConfig.threadId,
+        userName: nameInDb,
+        userTimezoneOffset,
+      });
+    }
 
     if (notificationsDismissedCount < 3) {
       scheduleInactivityNotification(
@@ -298,23 +439,47 @@ export default function Chat({
   };
 
   const isSendButtonDisabled =
-    isLoading || !input.trim().length || isSignupRequired;
+    isLoading || !inputText.trim().length || isSignupRequired;
+
+  const showUnlockHistory =
+    !isPlayground &&
+    !isUserSubscribed &&
+    !isFirstSession &&
+    uiMessages.length > ChatConfig.freemiumMessageCount - 1;
 
   return (
-    <SafeAreaView className="flex w-full flex-1 items-center py-2">
-      <KeyboardAvoidingView
-        className="h-full w-full flex-1 items-center"
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 64}
+    <SafeAreaView
+      edges={['top', 'left', 'right']}
+      className="flex w-full flex-1 items-center py-8"
+    >
+      <ImageBackground
+        resizeMode="cover"
+        className="flex w-full flex-1 flex-col"
+        source={bgImage}
       >
-        <ImageBackground
-          resizeMode="cover"
-          className="flex w-full flex-1 flex-col"
-          source={bgImage}
+        {isDateVisible ? (
+          <Animated.Text
+            entering={FadeIn.duration(300)}
+            exiting={FadeOut.duration(300)}
+            className="backdrop-blur-xs absolute top-20 z-20 w-fit self-center justify-self-center rounded-full bg-primary-light/90 px-3 py-1 text-sm text-neutral-700 transition-opacity duration-300"
+          >
+            {visibleDate}
+          </Animated.Text>
+        ) : null}
+        <KeyboardAvoidingView
+          className="grow-[1]"
+          behavior="padding"
+          keyboardVerticalOffset={96}
         >
-          <ScrollView
-            className="bg-transparent px-6 py-8"
-            contentContainerClassName="flex-col gap-4 min-h-full py-8 justify-end"
+          <FlatList
+            className="flex-1 py-2"
+            contentContainerClassName="flex-col px-6 gap-4 min-h-full py-8 justify-end"
+            data={uiMessages}
+            scrollEnabled={isScrollEnabled}
+            renderItem={({ index, item }) => mapMessageToUI(item, index)}
+            keyExtractor={item => item.key}
+            viewabilityConfig={viewabilityConfig}
+            onViewableItemsChanged={handleViewableItemsChanged}
             ref={messagesRef}
             onScroll={handleScroll}
             keyboardShouldPersistTaps="handled"
@@ -329,17 +494,15 @@ export default function Chat({
               setTimeout(() => {
                 if (
                   !isUserScrollingRef.current &&
-                  messages.length > 0 &&
+                  uiMessages.length > 0 &&
                   isLoading
                 ) {
                   scrollToBottom(false);
                 }
               }, 100);
             }}
-          >
-            {mapMessagesToUI(filteredMessages)}
-            {isAitMessageLoading ? <TypingIndicator /> : null}
-          </ScrollView>
+          />
+          {isAitMessageLoading ? <TypingIndicator /> : null}
           <View
             className={`mx-6 my-1 flex h-auto flex-row items-center ${isSubscriptionRequired ? 'justify-center' : 'justify-start'} gap-4`}
           >
@@ -355,9 +518,9 @@ export default function Chat({
                   editable={
                     !isLoading && !isSignupRequired && !isSubscriptionRequired
                   }
-                  value={input}
+                  value={inputText}
                   onChange={e => {
-                    setInput(e.nativeEvent.text);
+                    setInputText(e.nativeEvent.text);
                   }}
                 />
                 <TouchableOpacity
@@ -374,18 +537,11 @@ export default function Chat({
                 </TouchableOpacity>
               </>
             ) : (
-              <TouchableOpacity
-                onPress={() => setShowSubscribe(true)}
-                className="rounded-lg bg-primary px-4 py-2"
-              >
-                <Text className="font-poppins-semibold text-base text-white sm:text-lg">
-                  Get Unlimited Messaging!
-                </Text>
-              </TouchableOpacity>
+              <UpgradeButton />
             )}
           </View>
-        </ImageBackground>
-      </KeyboardAvoidingView>
+        </KeyboardAvoidingView>
+      </ImageBackground>
     </SafeAreaView>
   );
 }

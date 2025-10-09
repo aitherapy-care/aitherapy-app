@@ -19,13 +19,15 @@
       "@store/*": ["store/*"],
       "@lib/*": ["lib/*"],
       "@utils": ["lib/utils.ts"],
-      "@firebase/auth": ["./node_modules/@firebase/auth/dist/index.rn.d.ts"]
+      "@providers": ["providers/*"],
+      "@firebase/auth": ["./node_modules/@firebase/auth/dist/index.rn.d.ts"],
     }
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
     "images.d.ts",
+    "ai.d.ts",
     "nativewind-env.d.ts",
     ".expo/types/**/*.ts",
     "expo-env.d.ts",

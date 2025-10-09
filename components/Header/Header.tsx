@@ -7,7 +7,10 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 
 import { Link } from 'expo-router';
 
@@ -37,6 +40,10 @@ export default function Header() {
       Keyboard.dismiss();
     }
   };
+
+  const insets = useSafeAreaInsets();
+
+  console.log('insets.top :>> ', insets.top);
 
   const HeaderLeft = (
     <View className="flex flex-1 flex-row items-center gap-2">

@@ -2,7 +2,6 @@ import {
   forwardRef,
   RefObject,
   useCallback,
-  useEffect,
   useImperativeHandle,
   useRef,
   useState,
@@ -51,14 +50,13 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
     const [inputValue, setInputValue] = useState(`${value}`);
     const [hasError, setHasError] = useState(false);
     const [errorText, setErrorText] = useState('');
-    const [touched, setTouched] = useState(false);
 
     const inputRef = useRef<TextInput>(null);
 
     useImperativeHandle(ref, () => ({
       checkValidity: () => {
-        setTouched(true);
-        return handleValidity();
+        const isValid = handleValidity();
+        return isValid;
       },
       getValue: () => inputValue || '',
       getName: () => name || '',
@@ -68,7 +66,6 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
         setInputValue('');
         setErrorText('');
         setHasError(false);
-        setTouched(false);
       },
       focus: () => {
         inputRef.current?.focus();
@@ -111,12 +108,6 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
       setHasError(false);
       return true;
     }, [inputValue, mustBeSameWith, name, required, type]);
-
-    useEffect(() => {
-      if (touched) {
-        handleValidity();
-      }
-    }, [handleValidity, touched]);
 
     const errorElement = hasError && (
       <Text

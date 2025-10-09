@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>762372011562-887vg4d0uo81s0ga3qnbk46h7a3869ld.apps.googleusercontent.com</string>
+	<string>762372011562-n0isb53ndeem1hhs7od1nd75lf1teplv.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.762372011562-887vg4d0uo81s0ga3qnbk46h7a3869ld</string>
+	<string>com.googleusercontent.apps.762372011562-n0isb53ndeem1hhs7od1nd75lf1teplv</string>
 	<key>ANDROID_CLIENT_ID</key>
 	<string>762372011562-bqsvbb8voem2urmig3c7o8lv1vui9b9d.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
@@ -15,7 +15,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.aitherapy.aitherapy-ios</string>
+	<string>com.aitherapy.aitherapy-ios-staging</string>
 	<key>PROJECT_ID</key>
 	<string>aitherapy-staging</string>
 	<key>STORAGE_BUCKET</key>
@@ -31,7 +31,7 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:762372011562:ios:b457900ae5c44295b6f553</string>
+	<string>1:762372011562:ios:9635bb0a121f4c7db6f553</string>
 	<key>DATABASE_URL</key>
 	<string>https://aitherapy-staging-default-rtdb.firebaseio.com</string>
 </dict>

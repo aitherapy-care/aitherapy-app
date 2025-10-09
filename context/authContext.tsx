@@ -3,6 +3,7 @@ import {
   type Dispatch,
   type PropsWithChildren,
   type SetStateAction,
+  useContext,
   useEffect,
   useState,
 } from 'react';
@@ -27,20 +28,19 @@ type AuthContextProps = {
 
 export type AuthContextType = {
   user: User | null;
-  isUserLoggedIn: boolean;
   isInitializing: boolean;
+  isLoading: boolean;
+  isAuthenticated: boolean;
   isUserSubscribed: boolean;
   chatHistory: string;
   nameInDb: string;
   refreshUserSubscribed: () => void;
   showSubscribe: boolean;
   setShowSubscribe: Dispatch<SetStateAction<boolean>>;
-  userIdToken: string | null;
 };
 
 export const AuthContext = createContext<AuthContextType>({
   isInitializing: true,
-  isUserLoggedIn: false,
   isUserSubscribed: false,
   user: null,
   chatHistory: '',
@@ -48,8 +48,11 @@ export const AuthContext = createContext<AuthContextType>({
   refreshUserSubscribed: () => {},
   showSubscribe: false,
   setShowSubscribe: () => {},
-  userIdToken: null,
+  isAuthenticated: false,
+  isLoading: true,
 });
+
+export const useAuth = () => useContext(AuthContext);
 
 export default function AuthProvider({
   children,
@@ -61,10 +64,8 @@ export default function AuthProvider({
   const [showSubscribe, setShowSubscribe] = useState(false);
   const [chatHistory, setChatHistory] = useState('');
   const [nameInDb, setNameInDb] = useState('');
-  const [userIdToken, setUserIdToken] = useState<string | null>(null);
 
-  const { setTodaysMessageCount, setSubscriptionManagementURL } =
-    useUserStore();
+  const { setSubscriptionManagementURL } = useUserStore();
 
   const clean = () => {
     setIsUserSubscribed(false);
@@ -87,11 +88,6 @@ export default function AuthProvider({
     }
     const { customerInfo } = await Purchases.logIn(user.uid);
 
-    console.log(
-      'customerInfo.entitlements.active :>> ',
-      customerInfo.entitlements.active,
-    );
-
     if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {
       setIsUserSubscribed(true);
       setSubscriptionManagementURL(customerInfo.managementURL);
@@ -101,6 +97,8 @@ export default function AuthProvider({
   };
 
   const refreshUserSubscribed = async () => {
+    if (!user) return;
+
     try {
       const customerInfo = await Purchases.getCustomerInfo();
 
@@ -125,15 +123,9 @@ export default function AuthProvider({
 
     const idToken = await user.getIdToken();
 
-    setUserIdToken(idToken);
-
     const response = await expoFetch(
       `${process.env.EXPO_PUBLIC_API_URL}/login`,
-      {
-        headers: {
-          Authorization: `Bearer ${idToken}`,
-        },
-      },
+      { headers: { Authorization: `Bearer ${idToken}` } },
     );
 
     storeCookies(response);
@@ -142,21 +134,6 @@ export default function AuthProvider({
 
     const name = userSnapshot.data()?.name;
     setNameInDb(name || '');
-
-    const historyResponse = await expoFetch(
-      `${process.env.EXPO_PUBLIC_API_URL}/user/${user.uid}/get-history`,
-      { headers: { Authorization: `Bearer ${idToken}` } },
-    );
-    const historyData = await historyResponse.json();
-    setChatHistory(historyData?.userHistory);
-
-    const statsResponse = await expoFetch(
-      `${process.env.EXPO_PUBLIC_API_URL}/user/${user.uid}/get-stats`,
-      { headers: { Authorization: `Bearer ${idToken}` } },
-    );
-    const statsData = await statsResponse.json();
-
-    setTodaysMessageCount(statsData.lastDayMessages);
   };
 
   const handleAuthStateChanged: NextOrObserver<User> = async user => {
@@ -186,7 +163,8 @@ export default function AuthProvider({
     <AuthContext.Provider
       value={{
         isInitializing,
-        isUserLoggedIn: !!user,
+        isLoading: isInitializing,
+        isAuthenticated: !!user,
         user,
         isUserSubscribed,
         refreshUserSubscribed,
@@ -194,7 +172,6 @@ export default function AuthProvider({
         setShowSubscribe,
         chatHistory,
         nameInDb,
-        userIdToken,
       }}
     >
       {children}
