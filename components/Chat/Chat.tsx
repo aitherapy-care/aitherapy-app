@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import {
   useCallback,
   useContext,
@@ -14,6 +15,7 @@ import {
   Keyboard,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
+  Platform,
   Text,
   TextInput,
   TouchableOpacity,
@@ -95,11 +97,7 @@ export default function Chat({
 
   const { routes } = useRootNavigationState();
 
-  console.log('routes.length :>> ', routes.length);
-
   const isTopScreen = routes.length === 1;
-
-  console.log('isTopScreen :>> ', isTopScreen);
 
   const messagesRef = useRef<FlatList>(null);
   const dateHighlighterVisibilityTimeoutRef = useRef<ReturnType<
@@ -113,7 +111,8 @@ export default function Chat({
   const userTimezoneOffset = new Date().getTimezoneOffset() / 60;
 
   const {
-    receiveAitMessage,
+    aitPlaygroundMessages,
+    userPlaygroundMessages,
     receiveAitPlaygroundMessage,
     receiveUserPlaygroundMessage,
   } = useUserStore();
@@ -142,7 +141,14 @@ export default function Chat({
           ? ChatConfig.messageCountPerPage
           : sessionMessageCount,
     }),
-    [isPlayground, isUserSubscribed, isFirstSession],
+    [
+      isPlayground,
+      playgroundThreadId,
+      mainChatThreadId,
+      isUserSubscribed,
+      isFirstSession,
+      sessionMessageCount,
+    ],
   );
 
   const { isLoading, loadMore, results, status } = useThreadMessages(
@@ -151,17 +157,18 @@ export default function Chat({
     { initialNumItems: threadConfig.initialNumItems, stream: true },
   );
 
-  const uiMessages = useMemo(() => toUIMessages(results), [results]);
+  const uiMessages = toUIMessages(results);
+  const reversed = uiMessages.toReversed();
   const lastMessage = uiMessages.at(-1);
 
   const scrollToBottom = (animated: boolean = false) => {
-    if (!messagesRef.current) return;
+    if (!messagesRef.current || uiMessages.length === 0) return;
 
-    console.log('scrolling to bottom...');
+    // messagesRef.current.scrollToIndex({ index: 0, viewPosition: 0, animated });
 
-    messagesRef.current?.scrollToOffset({
+    messagesRef.current.scrollToOffset({
+      offset: 32,
       animated,
-      offset: Number.MAX_SAFE_INTEGER,
     });
   };
 
@@ -196,7 +203,6 @@ export default function Chat({
   }, [sessionMessageCount, isPlayground, isUserSubscribed, uiMessages.length]);
 
   useEffect(() => {
-    console.log('status :>> ', status);
     if (
       isInitializing ||
       isSignupRequired ||
@@ -213,9 +219,6 @@ export default function Chat({
 
     if (!shouldSendGreetingMessage) return;
 
-    console.log('status: ', status);
-    console.log('lastMessage?.key: ', lastMessage?.key);
-
     if (isPlayground) {
       sendPlaygroundMessage({ threadId: threadConfig.threadId, message: '' });
     } else {
@@ -226,10 +229,6 @@ export default function Chat({
         userTimezoneOffset,
         isFirstSession,
       });
-
-      if (!isUserSubscribed) {
-        setSessionMessageCount(prev => prev + 2);
-      }
     }
     scrollToBottom();
   }, [status, lastMessage?.key]);
@@ -237,7 +236,11 @@ export default function Chat({
   useEffect(() => {
     if (!lastMessage) return;
 
-    if (isPlayground) {
+    if (
+      isPlayground &&
+      uiMessages.length >
+        aitPlaygroundMessages.length + userPlaygroundMessages.length
+    ) {
       if (lastMessage?.role === 'assistant') {
         receiveAitPlaygroundMessage(lastMessage.content);
       } else if (lastMessage?.role === 'user') {
@@ -246,8 +249,6 @@ export default function Chat({
     }
 
     if (lastMessage.role !== 'assistant') return;
-
-    receiveAitMessage();
 
     if (
       !isLoading ||
@@ -278,13 +279,27 @@ export default function Chat({
       },
     );
 
+    const keyboardWillShowListener = Keyboard.addListener(
+      'keyboardWillShow',
+      () => {
+        if (!isUserScrollingRef.current && isScrollEnabled && isTopScreen) {
+          scrollToBottom(false);
+        }
+      },
+    );
+
     return () => {
       keyboardShownListener.remove();
+      keyboardWillShowListener.remove();
     };
   }, []);
 
   const mapMessageToUI = (message: UIMessage, idx: number) => {
-    if (showUnlockHistory && idx === 0)
+    // since the flatlist is inverted, last message is at index 0 and the first message is at the last index
+    const isFirstMessage = idx === uiMessages.length - 1;
+    const prevMessage = reversed[idx + 1] ?? null;
+
+    if (showUnlockHistory && isFirstMessage)
       return (
         <View className="flex min-h-28 items-center justify-center">
           <Message
@@ -303,10 +318,10 @@ export default function Chat({
       );
 
     const addDayIndicator =
-      idx === 0 ||
-      (uiMessages[idx - 1] &&
+      isFirstMessage ||
+      (prevMessage &&
         message.createdAt?.toLocaleDateString() !==
-          uiMessages[idx - 1].createdAt?.toLocaleDateString());
+          prevMessage.createdAt?.toLocaleDateString());
 
     if (!addDayIndicator) {
       return (
@@ -368,10 +383,10 @@ export default function Chat({
       const { layoutMeasurement, contentOffset, contentSize } =
         event.nativeEvent;
 
-      const distanceFromBottom =
+      const distanceFromTop =
         contentSize.height - (contentOffset.y + layoutMeasurement.height);
 
-      if (distanceFromBottom > ChatConfig.flatListVerticalOffset) {
+      if (contentOffset.y > ChatConfig.flatListVerticalOffset) {
         isUserScrollingRef.current = true;
       } else {
         isUserScrollingRef.current = false;
@@ -380,24 +395,27 @@ export default function Chat({
       const canLoadMore =
         isUserSubscribed &&
         status === 'CanLoadMore' &&
-        isLoadingMoreRef.current;
+        !isLoadingMoreRef.current;
 
-      if (contentOffset.y < ChatConfig.flatListVerticalOffset && canLoadMore) {
+      if (distanceFromTop < ChatConfig.flatListVerticalOffset && canLoadMore) {
         handleLoadMore();
       }
     },
-    [],
+    [handleLoadMore, isUserSubscribed, status],
   );
 
   const handleContentSizeChange = useCallback(() => {
     // If we're not in user-controlled scrolling mode, scroll to bottom
-    if (!isUserScrollingRef.current && uiMessages.length > 0) {
+    if (
+      !isUserScrollingRef.current &&
+      !isUserTouchingRef.current &&
+      uiMessages.length > 0
+    ) {
       scrollToBottom(false);
     }
   }, []);
 
   const handleMessageSubmit = (event: GestureResponderEvent) => {
-    console.log('handleMessageSubmit');
     event.preventDefault();
 
     if (isSendButtonDisabled) return;
@@ -412,6 +430,10 @@ export default function Chat({
         message: inputText,
       });
     } else {
+      if (!isUserSubscribed) {
+        setSessionMessageCount(prev => prev + 2);
+      }
+
       sendMessage({
         message: inputText,
         threadId: threadConfig.threadId,
@@ -450,7 +472,7 @@ export default function Chat({
   return (
     <SafeAreaView
       edges={['top', 'left', 'right']}
-      className="flex w-full flex-1 items-center py-8"
+      className="flex w-full flex-1 items-center pt-8"
     >
       <ImageBackground
         resizeMode="cover"
@@ -468,13 +490,16 @@ export default function Chat({
         ) : null}
         <KeyboardAvoidingView
           className="grow-[1]"
-          behavior="padding"
-          keyboardVerticalOffset={96}
+          behavior={
+            Platform.OS === 'ios' ? 'padding' : 'translate-with-padding'
+          }
+          keyboardVerticalOffset={64}
         >
           <FlatList
             className="flex-1 py-2"
-            contentContainerClassName="flex-col px-6 gap-4 min-h-full py-8 justify-end"
-            data={uiMessages}
+            contentContainerClassName="flex-col px-6 gap-4 min-h-full py-8 justify-start"
+            data={reversed}
+            inverted
             scrollEnabled={isScrollEnabled}
             renderItem={({ index, item }) => mapMessageToUI(item, index)}
             keyExtractor={item => item.key}

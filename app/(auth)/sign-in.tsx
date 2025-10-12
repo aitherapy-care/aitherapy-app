@@ -1,17 +1,21 @@
-import { useRef, useState } from 'react';
-import { Image, Platform, Pressable, Text, View } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import {
+  ActivityIndicator,
+  BackHandler,
+  Image,
+  Platform,
+  Pressable,
+  Text,
+  View,
+} from 'react-native';
 
-import { fetch as expoFetch } from 'expo/fetch';
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 
-import { storeCookies } from '@utils';
 import { ChevronLeft } from 'lucide-react-native';
 
 import type { LoginError } from '@ait-types/types';
 
 import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
-
-import { useUserStore } from '@store/userStore';
 
 import AppleAuthButton from '@components/AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
@@ -23,10 +27,24 @@ import aitLogoWhite from '@assets/images/ait-logo-white.png';
 
 export default function Signin() {
   const [triedEmail, setTriedEmail] = useState('');
+  const [isPending, setIsPending] = useState(false);
   const emailRef = useRef<AuthTextInputHandle>(null);
   const passwordRef = useRef<AuthTextInputHandle>(null);
 
-  const { setLoginMethod } = useUserStore();
+  const router = useRouter();
+
+  useEffect(() => {
+    const androidBackPressHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      () => {
+        router.replace('/');
+
+        return true;
+      },
+    );
+
+    return () => androidBackPressHandler.remove();
+  }, [router]);
 
   const handleSigninPress = async () => {
     const emailValue = emailRef.current?.getValue() || '';
@@ -40,23 +58,8 @@ export default function Signin() {
     }
 
     try {
-      const idToken = await signInUserWithEmailAndPassword(
-        emailValue,
-        passwordValue,
-      );
-
-      const response = await expoFetch(
-        `${process.env.EXPO_PUBLIC_API_URL}/login`,
-        {
-          headers: {
-            Authorization: `Bearer ${idToken}`,
-          },
-        },
-      );
-
-      setLoginMethod('password');
-
-      storeCookies(response);
+      setIsPending(true);
+      await signInUserWithEmailAndPassword(emailValue, passwordValue);
     } catch (error: any) {
       const errorValue = `${error.message}`
         .split(' ')[2]
@@ -71,12 +74,14 @@ export default function Signin() {
         emailRef.current?.setHasError(true);
         emailRef.current?.setErrorText('No user found with this email address');
       }
+    } finally {
+      setIsPending(false);
     }
   };
 
   return (
     <>
-      <Link href="/" asChild>
+      <Link href="/" asChild replace>
         <Pressable
           accessible
           accessibilityLabel="Go back"
@@ -154,12 +159,16 @@ export default function Signin() {
           </View>
         </View>
         <Pressable
-          className="flex w-full flex-row justify-center rounded-lg bg-white py-4 text-center"
+          className="flex w-full flex-row items-center justify-center gap-2 rounded-lg bg-white py-4 text-center disabled:opacity-70"
           onPress={handleSigninPress}
+          disabled={isPending}
         >
           <Text className="font-poppins-medium text-base text-primary sm:text-lg">
             Login
           </Text>
+          {isPending ? (
+            <ActivityIndicator size="small" color="#3664FD" />
+          ) : null}
         </Pressable>
         <Link
           href={
@@ -173,7 +182,11 @@ export default function Signin() {
         </Link>
         <Text className="mt-4 self-center font-poppins text-base text-white sm:text-lg">
           Don't have an account?{' '}
-          <Link className="underline" href={{ pathname: '/(auth)/sign-up' }}>
+          <Link
+            className="underline"
+            href={{ pathname: '/(auth)/sign-up' }}
+            replace
+          >
             Sign Up
           </Link>
         </Text>

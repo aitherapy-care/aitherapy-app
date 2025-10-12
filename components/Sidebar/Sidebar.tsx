@@ -1,6 +1,5 @@
-import React, { useContext } from 'react';
+import { useContext } from 'react';
 import { Dimensions, Image, Modal, Pressable, Text, View } from 'react-native';
-import Purchases from 'react-native-purchases';
 import Animated, { SlideInRight, SlideOutRight } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -11,7 +10,7 @@ import { Link } from 'expo-router';
 import { AuthContext } from '@context/authContext';
 import * as ExpoGoogleAuthentication from '@heartbot/expo-google-authentication';
 import aitLogo from '@images/ait-logo.png';
-import { MessageSquareHeart, UserCog } from 'lucide-react-native';
+import { MessageSquareHeart, UserCog, UserMinus } from 'lucide-react-native';
 
 import { signoutUser } from '@lib/firebase/auth';
 
@@ -31,10 +30,10 @@ export default function Sidebar({
   const { isUserSubscribed, user } = useContext(AuthContext);
 
   const {
-    clearTodaysMessages,
     subscriptionManagementURL,
-    loginMethod,
+    loginMethods,
     setMainChatThreadId,
+    setDeleteAccountModalStep,
   } = useUserStore();
 
   const insets = useSafeAreaInsets();
@@ -62,19 +61,24 @@ export default function Sidebar({
     await Linking.openURL(portalUrl);
   };
 
-  const handleLogoutPress = async () => {
-    if (!Purchases.isAnonymous()) {
-      await Purchases.logOut();
-    }
-
+  const handleDeleteAccountPress = () => {
+    setDeleteAccountModalStep('reauthentication');
     closeSidebar();
-    clearTodaysMessages();
+  };
+
+  const handleLogoutPress = async () => {
+    closeSidebar();
     signoutUser();
     setMainChatThreadId('');
 
-    if (loginMethod === 'google') {
+    if (loginMethods.includes('google.com')) {
       ExpoGoogleAuthentication.logout();
     }
+  };
+
+  const handleRequestClose = () => {
+    setDeleteAccountModalStep('closed');
+    closeSidebar();
   };
 
   const { height: screenHeight } = Dimensions.get('screen');
@@ -87,13 +91,13 @@ export default function Sidebar({
       statusBarTranslucent
       visible={isOpen}
       className="animate-fade-in"
-      onRequestClose={() => closeSidebar()}
+      onRequestClose={handleRequestClose}
     >
       <Pressable
         className="w-screen flex-1 flex-col items-end bg-black/50"
         style={{ minHeight: screenHeight }}
         onPress={event => {
-          event.target === event.currentTarget && closeSidebar();
+          event.target === event.currentTarget && handleRequestClose();
         }}
       >
         <Animated.View style={{ height: screenHeight }}>
@@ -102,7 +106,7 @@ export default function Sidebar({
             exiting={SlideOutRight.duration(300)}
             style={{
               height: screenHeight,
-              paddingTop: insets.top,
+              paddingTop: insets.top + 16,
             }}
             className="block w-[70vw] max-w-[70vw] flex-col items-start gap-4 bg-white sm:w-[33vw] sm:max-w-[33vw]"
           >
@@ -138,6 +142,15 @@ export default function Sidebar({
                   </Text>
                 </Pressable>
               </Link>
+              <Pressable
+                className="flex w-full flex-row items-center justify-start gap-2 p-4 active:bg-slate-200"
+                onPress={handleDeleteAccountPress}
+              >
+                <UserMinus size={24} color="#EF4444" />
+                <Text className="font-poppins-medium text-base text-red-500 sm:text-lg">
+                  Delete Account
+                </Text>
+              </Pressable>
             </View>
             <View className="flex flex-1 flex-col items-center justify-end gap-2 self-center justify-self-end py-12">
               <Pressable

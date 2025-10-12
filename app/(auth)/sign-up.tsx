@@ -1,18 +1,21 @@
-import React, { useRef } from 'react';
-import { Image, Platform, Pressable, Text, View } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import {
+  BackHandler,
+  Image,
+  Platform,
+  Pressable,
+  Text,
+  View,
+} from 'react-native';
 
-import { fetch as expoFetch } from 'expo/fetch';
-import { Link } from 'expo-router';
+import { Link, useRouter } from 'expo-router';
 
 import aitLogoWhite from '@images/ait-logo-white.png';
-import { storeCookies } from '@utils';
 import { ChevronLeft } from 'lucide-react-native';
 
 import type { SignupError } from '@ait-types/types';
 
 import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
-
-import { useUserStore } from '@store/userStore';
 
 import AppleAuthButton from '@components/AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
@@ -25,7 +28,20 @@ export default function Signup() {
   const emailRef = useRef<AuthTextInputHandle>(null);
   const passwordRef = useRef<AuthTextInputHandle>(null);
 
-  const { setLoginMethod } = useUserStore();
+  const router = useRouter();
+
+  useEffect(() => {
+    const androidBackPressHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      () => {
+        router.replace('/');
+
+        return true;
+      },
+    );
+
+    return () => androidBackPressHandler.remove();
+  }, [router]);
 
   const handleSignupPress = async () => {
     const nameValue = nameRef.current?.getValue() || '';
@@ -41,24 +57,11 @@ export default function Signup() {
     }
 
     try {
-      const idToken = await signUpUserWithEmailAndPassword(
+      await signUpUserWithEmailAndPassword(
         emailValue,
         passwordValue,
         nameValue,
       );
-
-      const response = await expoFetch(
-        `${process.env.EXPO_PUBLIC_API_URL}/login`,
-        {
-          headers: {
-            Authorization: `Bearer ${idToken}`,
-          },
-        },
-      );
-
-      setLoginMethod('password');
-
-      storeCookies(response);
     } catch (error: any) {
       const errorValue = `${error.message}`
         .split('auth/')[1]
@@ -76,7 +79,7 @@ export default function Signup() {
 
   return (
     <>
-      <Link href="/" asChild>
+      <Link href="/" asChild replace>
         <Pressable
           accessible
           accessibilityLabel="Go back"
@@ -201,7 +204,11 @@ export default function Signup() {
         </Text>
         <Text className="self-center font-poppins text-base text-white sm:text-lg">
           Already have an account?&nbsp;
-          <Link className="underline" href={{ pathname: '/(auth)/sign-in' }}>
+          <Link
+            className="underline"
+            href={{ pathname: '/(auth)/sign-in' }}
+            replace
+          >
             Log in
           </Link>
         </Text>

@@ -7,20 +7,17 @@ import {
   Text,
   View,
 } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { fetch as expoFetch } from 'expo/fetch';
 import { Link } from 'expo-router';
 
 import aitLogo from '@images/ait-logo.png';
-import { storeCookies } from '@utils';
 
 import type { SignupError } from '@ait-types/types';
 
 import { signUpUserWithEmailAndPassword } from '@lib/firebase/auth';
-
-import { useUserStore } from '@store/userStore';
 
 import AppleAuthButton from '../AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
@@ -28,7 +25,6 @@ import AuthTextInput, {
 } from '../AuthTextInput/AuthTextInput';
 import GoogleAuthButton from '../GoogleAuthButton/GoogleAuthButton';
 import type { Mode } from '@/app';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 type SignupOverlayProps = {
   setMode: Dispatch<SetStateAction<Mode>>;
@@ -40,8 +36,6 @@ const AnimatedKeyboardAwareScrollView = Animated.createAnimatedComponent(
 
 export default function SignupOverlay({ setMode }: SignupOverlayProps) {
   const [isPending, setIsPending] = useState(false);
-
-  const { setLoginMethod } = useUserStore();
 
   const nameRef = useRef<AuthTextInputHandle>(null);
   const emailRef = useRef<AuthTextInputHandle>(null);
@@ -73,24 +67,11 @@ export default function SignupOverlay({ setMode }: SignupOverlayProps) {
     setIsPending(true);
 
     try {
-      const idToken = await signUpUserWithEmailAndPassword(
+      await signUpUserWithEmailAndPassword(
         emailValue,
         passwordValue,
         nameValue,
       );
-
-      const response = await expoFetch(
-        `${process.env.EXPO_PUBLIC_API_URL}/login`,
-        {
-          headers: {
-            Authorization: `Bearer ${idToken}`,
-          },
-        },
-      );
-
-      setLoginMethod('password');
-
-      storeCookies(response);
     } catch (error: any) {
       setIsPending(false);
 

@@ -1,15 +1,10 @@
 import { Pressable, Text } from 'react-native';
 import Toast from 'react-native-toast-message';
 
-import { fetch as expoFetch } from 'expo/fetch';
-
 import * as ExpoGoogleAuthentication from '@heartbot/expo-google-authentication';
-import { storeCookies } from '@utils';
 import { GoogleAuthProvider } from 'firebase/auth';
 
 import { signInUserWithCredential } from '@lib/firebase/auth';
-
-import { useUserStore } from '@store/userStore';
 
 import GoogleLogoSvg from '@assets/images/google-auth.svg';
 
@@ -18,8 +13,6 @@ type GoogleAuthButtonProps = {
 };
 
 export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
-  const { setLoginMethod } = useUserStore();
-
   try {
     ExpoGoogleAuthentication.configure({
       webClientId: process.env.EXPO_PUBLIC_WEB_CLIENT_ID!,
@@ -39,22 +32,7 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
       const googleCredential = GoogleAuthProvider.credential(user.idToken);
 
-      const signInResult = await signInUserWithCredential(googleCredential);
-
-      const signInIdToken = await signInResult.user.getIdToken();
-
-      const response = await expoFetch(
-        `${process.env.EXPO_PUBLIC_API_URL}/login`,
-        {
-          headers: {
-            Authorization: `Bearer ${signInIdToken}`,
-          },
-        },
-      );
-
-      setLoginMethod('google');
-
-      storeCookies(response);
+      await signInUserWithCredential(googleCredential);
     } catch (error: unknown) {
       const { code, message } = error as { code: string; message: string };
 

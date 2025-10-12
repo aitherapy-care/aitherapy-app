@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Keyboard } from 'react-native';
+import { ActivityIndicator, Keyboard } from 'react-native';
 
 import { useMutation, useQuery } from 'convex/react';
 
@@ -21,6 +21,7 @@ export type Mode = 'signup' | 'login' | 'forgot-password';
 
 export default function Index() {
   const [mode, setMode] = useState<Mode>('signup');
+  const [isPending, setIsPending] = useState(false);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [isFirstSession, setIsFirstSession] = useState(false);
 
@@ -37,12 +38,10 @@ export default function Index() {
     playgroundLimitReachedDate,
     setPlaygroundLimitReached,
     clearPlaygroundMessages,
-    clearTodaysMessages,
     mainChatThreadId,
     playgroundThreadId,
     setMainChatThreadId,
     setPlaygroundThreadId,
-    setTodaysMessageCount,
   } = useUserStore();
 
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user?.uid });
@@ -50,19 +49,23 @@ export default function Index() {
   const createOrGetMainChatThread = useMutation(api.chat.createOrGetUserThread);
 
   const getMainChatThreadIdAndSet = async () => {
+    setIsPending(true);
     const { threadId } = await createOrGetMainChatThread({
       playgroundThreadId,
     });
     setMainChatThreadId(threadId);
+    setIsPending(false);
   };
 
   const getPlaygroundThreadIdAndSet = async () => {
+    setIsPending(true);
     setMainChatThreadId('');
 
     if (playgroundThreadId.length && !playgroundLimitReachedDate) return;
 
     const { threadId } = await createPlaygroundThread();
     setPlaygroundThreadId(threadId);
+    setIsPending(false);
   };
 
   useEffect(() => {
@@ -79,7 +82,6 @@ export default function Index() {
       playgroundLimitReachedDate + 24 * 60 * 60 * 100 < Date.now()
     ) {
       clearPlaygroundMessages();
-      clearTodaysMessages();
       setPlaygroundLimitReached(0);
 
       return;
@@ -99,15 +101,11 @@ export default function Index() {
 
     if (!playgroundThreadId && !playgroundThreadId.length) {
       getPlaygroundThreadIdAndSet();
-
-      return;
     }
   }, [user]);
 
   useEffect(() => {
     if (!usageStats || !usageStats?.lastDayMessages) return;
-
-    setTodaysMessageCount(usageStats.lastDayMessages);
 
     setIsFirstSession(
       usageStats.totalMessages < 2 ||
@@ -146,6 +144,8 @@ export default function Index() {
 
     return <ResetPasswordOverlay setMode={setMode} />;
   };
+
+  if (isPending) return <ActivityIndicator size="large" color="#3664FD" />;
 
   return (
     <>

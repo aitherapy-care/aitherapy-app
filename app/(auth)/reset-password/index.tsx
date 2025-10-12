@@ -72,7 +72,7 @@ export default function ResetPassword() {
 
   return (
     <>
-      <Link href="/(auth)/sign-in" asChild>
+      <Link href="/(auth)/sign-in" asChild replace>
         <Pressable
           accessible
           accessibilityLabel="Go back"

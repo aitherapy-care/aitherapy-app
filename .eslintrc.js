@@ -4,7 +4,7 @@ module.exports = {
   ignorePatterns: ['/dist/*'],
   plugins: ['simple-import-sort', 'prettier'],
   rules: {
-    'react-hooks/exhaustive-deps': 0,
+    'react-hooks/exhaustive-deps': 'warn',
     'prettier/prettier': 'error',
     'simple-import-sort/imports': [
       'error',

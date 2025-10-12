@@ -69,7 +69,7 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
         <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-full min-h-screen w-full bg-white opacity-95" />
         <View
           // style={{ paddingTop: statusBarHeight + 16 }}
-          className="z-30 flex w-[90vw] flex-col items-center justify-start gap-6"
+          className="z-30 flex w-[90vw] flex-col items-center justify-start gap-6 pt-16"
         >
           <View className="flex flex-row items-center gap-2">
             <Image

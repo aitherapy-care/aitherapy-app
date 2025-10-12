@@ -1,13 +1,9 @@
 import { Pressable, Text } from 'react-native';
 import Toast from 'react-native-toast-message';
 
-import { fetch as expoFetch } from 'expo/fetch';
 import * as AppleAuthentication from 'expo-apple-authentication';
 
-import { storeCookies } from '@utils';
 import { getAuth, OAuthProvider, signInWithCredential } from 'firebase/auth';
-
-import { useUserStore } from '@store/userStore';
 
 import AppleLogoSvg from '@assets/images/apple-auth.svg';
 import AppleLogoWhiteSvg from '@assets/images/apple-auth-white.svg';
@@ -19,8 +15,6 @@ type AppleAuthButtonProps = {
 export default function AppleAuthButton({
   whiteText = false,
 }: AppleAuthButtonProps) {
-  const { setLoginMethod } = useUserStore();
-
   const handlePress = async () => {
     try {
       const appleAuthResult = await AppleAuthentication.signInAsync({
@@ -35,25 +29,7 @@ export default function AppleAuthButton({
         idToken: appleAuthResult.identityToken || undefined,
       });
 
-      const signInResult = await signInWithCredential(
-        getAuth(),
-        appleCredential,
-      );
-
-      const signInIdToken = await signInResult.user.getIdToken();
-
-      const response = await expoFetch(
-        `${process.env.EXPO_PUBLIC_API_URL}/login`,
-        {
-          headers: {
-            Authorization: `Bearer ${signInIdToken}`,
-          },
-        },
-      );
-
-      setLoginMethod('apple');
-
-      storeCookies(response);
+      await signInWithCredential(getAuth(), appleCredential);
     } catch (err: unknown) {
       if ((err as any).code !== 'ERR_REQUEST_CANCELED') {
         Toast.show({

@@ -19,7 +19,7 @@ import type { NextOrObserver, User } from 'firebase/auth';
 import { onUserAuthStateChanged } from '@lib/firebase/auth';
 import { getUserDocumentByUserId } from '@lib/firebase/firestore';
 
-import { useUserStore } from '@store/userStore';
+import { LoginMethod, useUserStore } from '@store/userStore';
 
 type AuthContextProps = {
   isInitializing: boolean;
@@ -65,7 +65,7 @@ export default function AuthProvider({
   const [chatHistory, setChatHistory] = useState('');
   const [nameInDb, setNameInDb] = useState('');
 
-  const { setSubscriptionManagementURL } = useUserStore();
+  const { setSubscriptionManagementURL, setLoginMethods } = useUserStore();
 
   const clean = () => {
     setIsUserSubscribed(false);
@@ -122,6 +122,12 @@ export default function AuthProvider({
     if (!user) return;
 
     const idToken = await user.getIdToken();
+
+    setLoginMethods(
+      user.providerData.map(
+        providerData => providerData.providerId as LoginMethod,
+      ),
+    );
 
     const response = await expoFetch(
       `${process.env.EXPO_PUBLIC_API_URL}/login`,

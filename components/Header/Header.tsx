@@ -7,10 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Link } from 'expo-router';
 
@@ -18,6 +15,7 @@ import { AuthContext } from '@context/authContext';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import aitLogo from '@images/ait-logo.png';
 
+import DeleteAccountModal from '../Sidebar/DeleteAccountModal/DeleteAccountModal';
 import Sidebar from '../Sidebar/Sidebar';
 
 export default function Header() {
@@ -40,10 +38,6 @@ export default function Header() {
       Keyboard.dismiss();
     }
   };
-
-  const insets = useSafeAreaInsets();
-
-  console.log('insets.top :>> ', insets.top);
 
   const HeaderLeft = (
     <View className="flex flex-1 flex-row items-center gap-2">
@@ -81,18 +75,21 @@ export default function Header() {
           <View>
             <Sidebar isOpen={isSidebarOpen} closeSidebar={closeSidebar} />
           </View>
+          <View>
+            <DeleteAccountModal />
+          </View>
         </>
       ) : (
         <>
           <Text className="grow-[2] sm:grow-[4]" />
-          <Link href={{ pathname: '/(auth)/sign-in' }} asChild>
+          <Link href={{ pathname: '/(auth)/sign-in' }} asChild replace>
             <TouchableOpacity className="grow-[2] rounded-lg border-2 border-primary bg-white px-2 py-1 sm:grow-[1]">
               <Text className="w-full text-center font-poppins-bold text-base text-primary sm:text-lg">
                 Log In
               </Text>
             </TouchableOpacity>
           </Link>
-          <Link href={{ pathname: '/(auth)/sign-up' }} asChild>
+          <Link href={{ pathname: '/(auth)/sign-up' }} asChild replace>
             <TouchableOpacity className="grow-[3] rounded-lg border-2 border-primary bg-primary px-2 py-1 sm:grow-[1]">
               <Text className="w-full text-center font-poppins-bold text-base text-white sm:text-lg">
                 Sign Up

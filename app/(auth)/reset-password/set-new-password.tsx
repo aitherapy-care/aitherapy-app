@@ -64,7 +64,7 @@ export default function SetNewPassword() {
         position: 'bottom',
       });
 
-      router.push('/(auth)/sign-in');
+      router.replace('/(auth)/sign-in');
     } catch (error) {
       console.error('Error setting new password', error);
       setIsPending(false);

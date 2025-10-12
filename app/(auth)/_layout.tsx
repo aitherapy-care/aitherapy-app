@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { ActivityIndicator, ImageBackground, Platform } from 'react-native';
+import { ActivityIndicator, ImageBackground } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -30,8 +30,7 @@ export default function AuthLayout() {
     <SafeAreaView className="flex w-full flex-1 items-center">
       <KeyboardAvoidingView
         className="h-full w-full flex-1 items-center"
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        // keyboardVerticalOffset={64}
+        behavior="padding"
       >
         <ImageBackground
           source={bgImage}

@@ -7,19 +7,15 @@ import {
   Text,
   View,
 } from 'react-native';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { fetch as expoFetch } from 'expo/fetch';
-
 import aitLogo from '@images/ait-logo.png';
-import { storeCookies } from '@utils';
 
 import { LoginError } from '@ait-types/types';
 
 import { signInUserWithEmailAndPassword } from '@lib/firebase/auth';
-
-import { useUserStore } from '@store/userStore';
 
 import AppleAuthButton from '../AppleAuthButton/AppleAuthButton';
 import AuthTextInput, {
@@ -27,7 +23,6 @@ import AuthTextInput, {
 } from '../AuthTextInput/AuthTextInput';
 import GoogleAuthButton from '../GoogleAuthButton/GoogleAuthButton';
 import type { Mode } from '@/app';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 type LoginOverlayProps = {
   setMode: Dispatch<SetStateAction<Mode>>;
@@ -35,8 +30,6 @@ type LoginOverlayProps = {
 
 export default function LoginOverlay({ setMode }: LoginOverlayProps) {
   const [isPending, setIsPending] = useState(false);
-
-  const { setLoginMethod } = useUserStore();
 
   const emailRef = useRef<AuthTextInputHandle>(null);
   const passwordRef = useRef<AuthTextInputHandle>(null);
@@ -64,23 +57,7 @@ export default function LoginOverlay({ setMode }: LoginOverlayProps) {
     setIsPending(true);
 
     try {
-      const idToken = await signInUserWithEmailAndPassword(
-        emailValue,
-        passwordValue,
-      );
-
-      const response = await expoFetch(
-        `${process.env.EXPO_PUBLIC_API_URL}/login`,
-        {
-          headers: {
-            Authorization: `Bearer ${idToken}`,
-          },
-        },
-      );
-
-      setLoginMethod('password');
-
-      storeCookies(response);
+      await signInUserWithEmailAndPassword(emailValue, passwordValue);
     } catch (error: any) {
       setIsPending(false);
 
