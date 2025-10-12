@@ -50,7 +50,6 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
   return (
     <Animated.View
       entering={FadeIn.duration(300)}
-      // exiting={FadeOut.duration(300)}
       className="absolute bottom-0 left-0 right-0 top-0 z-20 flex h-full min-h-screen w-full flex-1 items-center"
       style={{ paddingTop: insets.top }}
     >
@@ -67,10 +66,7 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
         bounces={false}
       >
         <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-full min-h-screen w-full bg-white opacity-95" />
-        <View
-          // style={{ paddingTop: statusBarHeight + 16 }}
-          className="z-30 flex w-[90vw] flex-col items-center justify-start gap-6 pt-16"
-        >
+        <View className="z-30 flex w-[90vw] flex-col items-center justify-start gap-6 pt-16">
           <View className="flex flex-row items-center gap-2">
             <Image
               source={aitLogo}
