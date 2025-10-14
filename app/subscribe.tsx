@@ -1,5 +1,12 @@
 import { useEffect } from 'react';
-import { Dimensions, Image, Pressable, Text, View } from 'react-native';
+import {
+  Dimensions,
+  Image,
+  Keyboard,
+  Pressable,
+  Text,
+  View,
+} from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import Carousel from 'react-native-reanimated-carousel';
@@ -53,6 +60,10 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
 
   useEffect(() => {
     setHasAlreadyRedirectedToSubscribe(true);
+
+    if (Keyboard.isVisible()) {
+      Keyboard.dismiss();
+    }
   }, []);
 
   return (
