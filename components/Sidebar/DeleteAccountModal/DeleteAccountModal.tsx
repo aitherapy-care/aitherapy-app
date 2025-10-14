@@ -8,13 +8,7 @@ import { useUserStore } from '@store/userStore';
 import ConfirmationModalContent from './ConfirmationModalContent';
 import ReauthenticateModalContent from './ReauthenticateModalContent';
 
-type DeleteAccountModalProps = {
-  closeSidebar?: () => void;
-};
-
-export default function DeleteAccountModal({
-  closeSidebar,
-}: DeleteAccountModalProps) {
+export default function DeleteAccountModal() {
   const { deleteAccountModalStep, setDeleteAccountModalStep } = useUserStore();
 
   const isOpen = deleteAccountModalStep !== 'closed';

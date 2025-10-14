@@ -112,7 +112,7 @@ export default function LoginOverlay({ setMode }: LoginOverlayProps) {
             <Text className="text-center font-poppins-medium text-lg text-black sm:text-xl">
               Log In
             </Text>
-            <Text className="text-center text-sm text-light-text sm:text-base">
+            <Text className="text-center font-poppins text-sm text-light-text sm:text-base">
               Welcome back
             </Text>
           </View>
@@ -176,7 +176,7 @@ export default function LoginOverlay({ setMode }: LoginOverlayProps) {
             </Pressable>
             <View className="flex w-full justify-start gap-4 sm:w-1/2">
               <Pressable onPress={() => setMode('forgot-password')}>
-                <Text className="text-sm text-slate-600 underline underline-offset-1 sm:text-base">
+                <Text className="font-poppins text-sm text-slate-600 underline underline-offset-1 sm:text-base">
                   Forgot Password
                 </Text>
               </Pressable>

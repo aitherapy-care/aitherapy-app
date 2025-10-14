@@ -4,7 +4,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { router, Slot } from 'expo-router';
+import { Slot, useRouter } from 'expo-router';
 
 import { AuthContext } from '@context/authContext';
 
@@ -13,8 +13,10 @@ import bgImage from '@assets/images/auth-bg.png';
 export default function AuthLayout() {
   const { isAuthenticated, isInitializing } = useContext(AuthContext);
 
+  const router = useRouter();
+
   if (isAuthenticated) {
-    router.replace('/');
+    return router.dismiss();
   }
 
   if (isInitializing) {

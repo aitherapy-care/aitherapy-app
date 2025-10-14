@@ -25,7 +25,7 @@ export default function Message({ message, ...props }: MessageProps) {
         {visibleText}
       </Text>
       {message.createdAt ? (
-        <Text className="self-end text-xs text-gray-600 md:text-sm">
+        <Text className="self-end font-poppins text-xs text-gray-600 md:text-sm">
           {getInTwoDigits(message.createdAt.getHours().toString())}:
           {getInTwoDigits(message.createdAt.getMinutes().toString())}
         </Text>

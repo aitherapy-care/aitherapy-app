@@ -119,7 +119,7 @@ export default function SignupOverlay({ setMode }: SignupOverlayProps) {
           <Text className="text-center font-poppins-medium text-lg text-black sm:text-xl">
             Continue Talking for Free
           </Text>
-          <Text className="text-center text-sm text-light-text sm:text-base">
+          <Text className="text-center font-poppins text-sm text-light-text sm:text-base">
             Take the Next Step Toward a Clearer Mind
           </Text>
         </View>
@@ -197,7 +197,7 @@ export default function SignupOverlay({ setMode }: SignupOverlayProps) {
               Sign Up for Free
             </Text>
           </Pressable>
-          <Text className="self-start text-sm text-slate-400 sm:self-center">
+          <Text className="self-start font-poppins text-sm text-slate-400 sm:self-center">
             By signing up, you agree to Aitherapy&apos;s&nbsp;
             <Link
               href="https://www.aitherapy.care/privacy-policy"

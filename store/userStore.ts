@@ -6,6 +6,11 @@ import { mmkvStorage } from './mmkvStorage';
 export type LoginMethod = 'password' | 'google.com' | 'apple.com' | '';
 
 type DeleteAccountModalStep = 'closed' | 'reauthentication' | 'confirmation';
+export type RestorePurchasesModalState =
+  | 'closed'
+  | 'pending'
+  | 'success'
+  | 'failure';
 
 export type UserState = {
   aitPlaygroundMessages: string[];
@@ -18,6 +23,7 @@ export type UserState = {
   mainChatThreadId: string;
   isAccountDeletedRecently: boolean;
   deleteAccountModalStep: DeleteAccountModalStep;
+  restorePurchasesModalState: RestorePurchasesModalState;
 };
 
 export type UserActions = {
@@ -34,6 +40,7 @@ export type UserActions = {
   setMainChatThreadId: (threadId: string) => void;
   setIsAccountDeletedRecently: (isAccountDeletedRecently: boolean) => void;
   setDeleteAccountModalStep: (step: DeleteAccountModalStep) => void;
+  setRestorePurchasesModalState: (state: RestorePurchasesModalState) => void;
 };
 
 export type UserStore = UserState & UserActions;
@@ -49,6 +56,7 @@ export const initialState: UserState = {
   playgroundThreadId: '',
   isAccountDeletedRecently: false,
   deleteAccountModalStep: 'closed',
+  restorePurchasesModalState: 'closed',
 };
 
 export const useUserStore = create<UserStore>()(
@@ -82,6 +90,8 @@ export const useUserStore = create<UserStore>()(
         set(() => ({ isAccountDeletedRecently })),
       setDeleteAccountModalStep: (step: DeleteAccountModalStep) =>
         set(() => ({ deleteAccountModalStep: step })),
+      setRestorePurchasesModalState: (state: RestorePurchasesModalState) =>
+        set(() => ({ restorePurchasesModalState: state })),
     }),
     { name: 'user-storage', storage: createJSONStorage(() => mmkvStorage) },
   ),

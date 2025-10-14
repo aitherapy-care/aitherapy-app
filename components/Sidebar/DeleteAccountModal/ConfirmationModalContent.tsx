@@ -68,10 +68,10 @@ export default function ConfirmationModalContent() {
 
   return (
     <View className="gap-4">
-      <Text className="text-center text-lg font-bold">
+      <Text className="text-center font-poppins-bold text-lg">
         Delete Your Account?
       </Text>
-      <Text className="text-pretty py-4 text-center text-base">
+      <Text className="text-pretty py-4 text-center font-poppins text-base">
         This will permanently delete your Aitherapy account, including all your
         chat history and personal data. If you are a Premium member, your
         subscription will be automatically canceled. Once deleted, your account
@@ -82,25 +82,27 @@ export default function ConfirmationModalContent() {
           onPress={handleCancelPress}
           className="rounded-lg border border-black px-4 py-2"
         >
-          <Text className="text-base">Cancel</Text>
+          <Text className="font-poppins text-base">Cancel</Text>
         </Pressable>
         <Pressable
           disabled={isPending}
           onPress={handleDeleteAccountPress}
           className="flex flex-row items-center gap-2 rounded-lg border border-red-500 px-4 py-2 disabled:opacity-70"
         >
-          <Text className="text-base text-red-500">Delete My Account</Text>
+          <Text className="font-poppins text-base text-red-500">
+            Delete My Account
+          </Text>
           {isPending ? (
             <ActivityIndicator size="small" color="#FFFFFF" />
           ) : null}
         </Pressable>
       </View>
       {errorText.trim().length ? (
-        <Text className="text-pretty text-center text-base text-red-500">
+        <Text className="text-pretty text-center font-poppins text-base text-red-500">
           {errorText}
         </Text>
       ) : null}
-      <Text className="mt-6 text-pretty text-center text-base">
+      <Text className="mt-6 text-pretty text-center font-poppins text-base">
         We&apos;re sad to see you go. If there&apos;s anything we can do to
         improve your experience, please let us know before you leave.
       </Text>

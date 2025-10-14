@@ -1,5 +1,11 @@
 import { useContext, useEffect, useState } from 'react';
-import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import Purchases, {
   PURCHASES_ERROR_CODE,
   PurchasesError,
@@ -7,6 +13,8 @@ import Purchases, {
   PurchasesPackage,
 } from 'react-native-purchases';
 import Toast from 'react-native-toast-message';
+
+import { useRouter } from 'expo-router';
 
 import { AuthContext } from '@context/authContext';
 
@@ -25,8 +33,9 @@ export default function PlanSelect({ subscriptionRequired }: PlanSelectProps) {
   const [isInitializing, setIsInitializing] = useState(true);
   const [offering, setOffering] = useState<PurchasesOffering | null>(null);
 
-  const { refreshUserSubscribed, isUserSubscribed, setShowSubscribe } =
-    useContext(AuthContext);
+  const { refreshUserSubscribed, isUserSubscribed } = useContext(AuthContext);
+
+  const router = useRouter();
 
   const paywallConfig = subscriptionRequired
     ? paywallCopy.subscriptionRequired
@@ -52,7 +61,7 @@ export default function PlanSelect({ subscriptionRequired }: PlanSelectProps) {
       );
       refreshUserSubscribed();
       if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {
-        setShowSubscribe(false);
+        router.dismiss();
       }
     } catch (error: unknown) {
       if (
@@ -77,8 +86,8 @@ export default function PlanSelect({ subscriptionRequired }: PlanSelectProps) {
   useEffect(() => {
     if (!isUserSubscribed) return;
 
-    setShowSubscribe(false);
-  }, [isUserSubscribed]);
+    router.dismiss();
+  }, [isUserSubscribed, router]);
 
   if (isInitializing) {
     return (
@@ -99,9 +108,11 @@ export default function PlanSelect({ subscriptionRequired }: PlanSelectProps) {
         >
           <View className="flex flex-row items-center gap-2">
             <RadioButton selected={selectedPlan === 'monthly'} />
-            <Text className="text-lg font-bold sm:text-xl">Monthly</Text>
+            <Text className="font-poppins-bold text-base sm:text-lg">
+              Monthly
+            </Text>
           </View>
-          <Text className="text-lg font-bold sm:text-xl">
+          <Text className="font-poppins-semibold text-base sm:text-lg">
             {offering?.monthly?.product.pricePerMonthString} / Month
           </Text>
         </TouchableOpacity>
@@ -110,31 +121,33 @@ export default function PlanSelect({ subscriptionRequired }: PlanSelectProps) {
           activeOpacity={0.4}
           className="relative flex w-full flex-row items-center justify-between rounded-md border-4 border-primary px-4 pb-4 pt-8 text-[12px] font-bold sm:w-2/3"
         >
-          <Text className="absolute -right-1 top-0 rounded-bl-md bg-primary p-1 px-2 text-sm font-bold text-white sm:text-base">
+          <Text className="absolute -right-1 top-0 rounded-bl-md bg-primary p-1 px-2 font-poppins-semibold text-sm text-white sm:text-base">
             2 Months Free
           </Text>
           <View className="flex flex-row items-center gap-2">
             <RadioButton selected={selectedPlan === 'annual'} />
-            <Text className="text-lg font-bold sm:text-xl">Annual</Text>
+            <Text className="font-poppins-bold text-base sm:text-lg">
+              Annual
+            </Text>
           </View>
           <View className="flex flex-col gap-1">
-            <Text className="text-base font-bold sm:text-lg">
+            <Text className="font-poppins-semibold text-base sm:text-lg">
               {offering?.annual?.product.pricePerYearString} / Year
             </Text>
-            <Text className="text-sm sm:text-base">
+            <Text className="font-poppins text-sm sm:text-base">
               ({offering?.annual?.product.pricePerMonthString} / Month)
             </Text>
           </View>
         </TouchableOpacity>
       </View>
-      <TouchableOpacity
+      <Pressable
         onPress={subscribe}
-        className="flex rounded-3xl bg-primary px-16 py-3"
+        className="flex rounded-lg bg-primary px-16 py-3"
       >
-        <Text className="bg-primary text-center text-lg font-bold text-white sm:text-xl">
+        <Text className="bg-primary text-center font-poppins text-lg font-bold text-white sm:text-xl">
           {paywallConfig.CTA}
         </Text>
-      </TouchableOpacity>
+      </Pressable>
     </>
   );
 }

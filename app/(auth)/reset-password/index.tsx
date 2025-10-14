@@ -140,7 +140,7 @@ export default function ResetPassword() {
             className="flex w-full flex-row justify-center rounded-lg bg-white py-4 text-center"
             onPress={handleResetPress}
           >
-            <Text className="sm:Text-lg font-poppins-medium text-base text-primary">
+            <Text className="font-poppins-medium text-base text-primary sm:text-lg">
               Send Reset Link
             </Text>
           </Pressable>

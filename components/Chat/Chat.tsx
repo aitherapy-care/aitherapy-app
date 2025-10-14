@@ -120,7 +120,7 @@ export default function Chat({
   const { setNotificationsDismissedCount, notificationsDismissedCount } =
     useNotificationStore();
 
-  const { isInitializing, showSubscribe, isUserSubscribed, nameInDb } =
+  const { isInitializing, isUserSubscribed, nameInDb } =
     useContext(AuthContext);
 
   const { scheduleInactivityNotification, cancelAllScheduledNotifications } =
@@ -162,12 +162,10 @@ export default function Chat({
   const lastMessage = uiMessages.at(-1);
 
   const scrollToBottom = (animated: boolean = false) => {
-    if (!messagesRef.current || uiMessages.length === 0) return;
-
-    // messagesRef.current.scrollToIndex({ index: 0, viewPosition: 0, animated });
+    if (!messagesRef.current) return;
 
     messagesRef.current.scrollToOffset({
-      offset: 32,
+      offset: 0,
       animated,
     });
   };
@@ -207,7 +205,6 @@ export default function Chat({
       isInitializing ||
       isSignupRequired ||
       isSubscriptionRequired ||
-      showSubscribe ||
       status === 'LoadingFirstPage'
     )
       return;
@@ -279,43 +276,46 @@ export default function Chat({
       },
     );
 
-    const keyboardWillShowListener = Keyboard.addListener(
-      'keyboardWillShow',
-      () => {
-        if (!isUserScrollingRef.current && isScrollEnabled && isTopScreen) {
-          scrollToBottom(false);
-        }
-      },
-    );
-
     return () => {
       keyboardShownListener.remove();
-      keyboardWillShowListener.remove();
     };
   }, []);
 
   const mapMessageToUI = (message: UIMessage, idx: number) => {
     // since the flatlist is inverted, last message is at index 0 and the first message is at the last index
     const isFirstMessage = idx === uiMessages.length - 1;
+    const isSecondMessage = idx === uiMessages.length - 2;
     const prevMessage = reversed[idx + 1] ?? null;
 
-    if (showUnlockHistory && isFirstMessage)
-      return (
-        <View className="flex min-h-28 items-center justify-center">
+    if (showUnlockHistory) {
+      if (isFirstMessage) {
+        return (
           <Message
             className="opacity-5"
             key={message.key}
             message={message}
             data-message-id={message.key}
           />
-          <View className="absolute z-10 flex flex-col items-center justify-center gap-6 py-12">
-            <Text className="font-poppins-medium text-2xl">
-              Unlock full chat history.
-            </Text>
-            <UpgradeButton />
+        );
+      } else if (isSecondMessage) {
+        return (
+          <View className="mb-12 flex items-center justify-center">
+            <Message
+              className="opacity-5"
+              key={message.key}
+              message={message}
+              data-message-id={message.key}
+            />
+            <View className="absolute z-10 flex flex-col items-center justify-center gap-6 py-12">
+              <Text className="font-poppins-medium text-2xl">
+                Unlock full chat history.
+              </Text>
+              <UpgradeButton />
+            </View>
           </View>
-        </View>
-      );
+        );
+      }
+    }
 
     const addDayIndicator =
       isFirstMessage ||
@@ -339,7 +339,7 @@ export default function Chat({
       <View className="gap-2" key={`${formattedDate}-indicator-container`}>
         <Text
           key={`${formattedDate}-indicator`}
-          className="backdrop-blur-xs max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 text-xs font-semibold text-neutral-700 transition-opacity duration-300 md:text-sm"
+          className="backdrop-blur-xs max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 font-poppins-medium text-sm text-neutral-700 transition-opacity duration-300 md:text-sm"
         >
           {formattedDate}
         </Text>
@@ -467,12 +467,12 @@ export default function Chat({
     !isPlayground &&
     !isUserSubscribed &&
     !isFirstSession &&
-    uiMessages.length > ChatConfig.freemiumMessageCount - 1;
+    reversed.length > ChatConfig.freemiumMessageCount - 1;
 
   return (
     <SafeAreaView
-      edges={['top', 'left', 'right']}
-      className="flex w-full flex-1 items-center pt-8"
+      edges={['top', 'bottom', 'left', 'right']}
+      className="flex w-full flex-1 items-center pb-2 pt-8"
     >
       <ImageBackground
         resizeMode="cover"
@@ -483,7 +483,7 @@ export default function Chat({
           <Animated.Text
             entering={FadeIn.duration(300)}
             exiting={FadeOut.duration(300)}
-            className="backdrop-blur-xs absolute top-20 z-20 w-fit self-center justify-self-center rounded-full bg-primary-light/90 px-3 py-1 text-sm text-neutral-700 transition-opacity duration-300"
+            className="backdrop-blur-xs absolute top-20 z-20 w-fit self-center justify-self-center rounded-full bg-primary-light/90 px-3 py-1 font-poppins-medium text-sm text-neutral-700"
           >
             {visibleDate}
           </Animated.Text>
@@ -498,6 +498,7 @@ export default function Chat({
           <FlatList
             className="flex-1 py-2"
             contentContainerClassName="flex-col px-6 gap-4 min-h-full py-8 justify-start"
+            ListFooterComponent={() => <View className="h-px" />}
             data={reversed}
             inverted
             scrollEnabled={isScrollEnabled}
@@ -519,7 +520,7 @@ export default function Chat({
               setTimeout(() => {
                 if (
                   !isUserScrollingRef.current &&
-                  uiMessages.length > 0 &&
+                  reversed.length > 0 &&
                   isLoading
                 ) {
                   scrollToBottom(false);
@@ -534,12 +535,12 @@ export default function Chat({
             {!isSubscriptionRequired ? (
               <>
                 <TextInput
-                  className="h-auto max-h-32 flex-1 rounded-xl border-[1px] border-slate-400 bg-white px-4 py-2 pb-2 text-base focus:border-primary sm:text-lg"
+                  className="h-auto max-h-32 min-h-12 flex-1 rounded-xl border-[1px] border-slate-400 bg-white px-4 py-2 pb-2 text-base focus:border-primary sm:text-lg"
                   placeholder="Message aitherapy..."
                   placeholderTextColor="#706E81"
                   multiline
                   disableFullscreenUI
-                  textAlignVertical="top"
+                  textAlignVertical="center"
                   editable={
                     !isLoading && !isSignupRequired && !isSubscriptionRequired
                   }

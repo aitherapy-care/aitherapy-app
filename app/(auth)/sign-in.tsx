@@ -37,7 +37,7 @@ export default function Signin() {
     const androidBackPressHandler = BackHandler.addEventListener(
       'hardwareBackPress',
       () => {
-        router.replace('/');
+        router.dismiss();
 
         return true;
       },
@@ -45,6 +45,10 @@ export default function Signin() {
 
     return () => androidBackPressHandler.remove();
   }, [router]);
+
+  const handleBackPress = () => {
+    router.dismiss();
+  };
 
   const handleSigninPress = async () => {
     const emailValue = emailRef.current?.getValue() || '';
@@ -81,19 +85,18 @@ export default function Signin() {
 
   return (
     <>
-      <Link href="/" asChild replace>
-        <Pressable
-          accessible
-          accessibilityLabel="Go back"
-          accessibilityHint="Navigate to the previous screen"
-          className="absolute left-4 top-10 flex flex-row items-center justify-center"
-        >
-          <ChevronLeft color="white" size={16} />
-          <Text className="font-poppins text-sm text-white sm:text-base">
-            Back
-          </Text>
-        </Pressable>
-      </Link>
+      <Pressable
+        accessible
+        accessibilityLabel="Go back"
+        accessibilityHint="Navigate to the previous screen"
+        className="absolute left-4 top-10 flex flex-row items-center justify-center"
+        onPress={handleBackPress}
+      >
+        <ChevronLeft color="white" size={16} />
+        <Text className="font-poppins text-sm text-white sm:text-base">
+          Back
+        </Text>
+      </Pressable>
       <View className="flex h-full w-full flex-col items-start justify-center gap-5 sm:w-1/2">
         <View className="ml-4 flex w-[80%] flex-col gap-5 self-center">
           <View className="flex flex-row items-center justify-start gap-5">

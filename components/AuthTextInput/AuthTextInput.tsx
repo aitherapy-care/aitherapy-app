@@ -111,7 +111,7 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
 
     const errorElement = hasError && (
       <Text
-        className={`mt-2 max-w-xs text-sm sm:text-base ${lightMode ? 'font-poppins-semibold text-white' : 'text-red-500'} text-red-500`}
+        className={`mt-2 max-w-xs text-sm sm:text-base ${lightMode ? 'font-poppins-semibold text-white' : 'font-poppins text-red-500'}`}
       >
         {errorText}
       </Text>

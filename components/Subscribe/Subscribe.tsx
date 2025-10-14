@@ -1,24 +1,24 @@
-import { useContext } from 'react';
 import { Dimensions, Image, Pressable, Text, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import Carousel from 'react-native-reanimated-carousel';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AuthContext } from '@context/authContext';
-import starImage from '@images/star.png';
+import { useRouter } from 'expo-router';
+
 import avatarOne from '@images/userReviews/avatar-1.png';
 import avatarTwo from '@images/userReviews/avatar-2.png';
 import avatarThree from '@images/userReviews/avatar-3.png';
 import avatarFour from '@images/userReviews/avatar-4.png';
 import avatarFive from '@images/userReviews/avatar-5.png';
-import { X } from 'lucide-react-native';
+import { History, Infinity, Star, X } from 'lucide-react-native';
 
 import aitLogo from '@assets/images/ait-logo.png';
 
 import { paywallCopy } from './config';
 
 import PlanSelect from './PlanSelect';
+import SubscribeFooter from './SubscribeFooter';
 import quotes from './userReviews.json';
 
 type SubscribeProps = {
@@ -31,17 +31,13 @@ const height = Dimensions.get('screen').height;
 const avatars = [avatarOne, avatarTwo, avatarThree, avatarFour, avatarFive];
 
 const stars = [...Array(5)].map((_, index) => (
-  <Image
-    key={`star-${index}`}
-    className="mr-1 inline-block h-6 w-6"
-    source={starImage}
-  />
+  <Star key={`star-${index}`} className="mr-1" size={14} color="#3664FD" />
 ));
 
 export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
-  const { setShowSubscribe } = useContext(AuthContext);
-
   const insets = useSafeAreaInsets();
+
+  const router = useRouter();
 
   const paywallConfig = subscriptionRequired
     ? paywallCopy.subscriptionRequired
@@ -50,12 +46,13 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
   return (
     <Animated.View
       entering={FadeIn.duration(300)}
-      className="absolute bottom-0 left-0 right-0 top-0 z-20 flex h-full min-h-screen w-full flex-1 items-center"
-      style={{ paddingTop: insets.top }}
+      className="absolute bottom-0 left-0 right-0 top-0 z-10 flex h-full min-h-screen w-full flex-1 items-center bg-white"
+      style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}
     >
       <Pressable
-        className="absolute right-6 top-16 z-50 text-gray-500"
-        onPress={() => setShowSubscribe(false)}
+        className="absolute right-6 z-50 text-gray-500"
+        style={{ top: insets.top + 16 }}
+        onPress={() => router.dismiss()}
       >
         <X size={24} color="#6B7280" />
       </Pressable>
@@ -65,14 +62,13 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
         keyboardShouldPersistTaps="handled"
         bounces={false}
       >
-        <View className="absolute bottom-0 left-0 right-0 top-0 z-20 h-full min-h-screen w-full bg-white opacity-95" />
-        <View className="z-30 flex w-[90vw] flex-col items-center justify-start gap-6 pt-16">
+        <View className="z-30 flex w-[90vw] flex-col items-center justify-start gap-6 pt-6">
           <View className="flex flex-row items-center gap-2">
             <Image
               source={aitLogo}
               className="h-[24px] w-[30px] sm:h-[36px] sm:w-[50px]"
             />
-            <Text className="font-poppins-bold text-2xl leading-loose sm:text-3xl">
+            <Text className="font-poppins-bold text-2xl sm:text-3xl">
               <Text className="color-primary">ai</Text>therapy
             </Text>
           </View>
@@ -80,10 +76,22 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
             <Text className="text-center font-poppins-semibold text-lg text-black sm:text-xl">
               {paywallConfig.headline}
             </Text>
-            <View className="rounded-lg border-2 border-primary p-4">
-              <Text className="text-center font-poppins-medium text-sm leading-6 text-black sm:text-base">
-                {paywallConfig.body}
-              </Text>
+            <Text className="text-balance px-6 text-center font-poppins-medium text-sm leading-6 text-black sm:text-base">
+              {paywallConfig.body}
+            </Text>
+            <View className="flex flex-col gap-2 px-12">
+              <View className="flex flex-row items-center gap-2">
+                <Infinity size={20} color="#3664FD" />
+                <Text className="text-left font-poppins-medium text-sm text-black sm:text-base">
+                  Unlimited access to your AI CBT coach
+                </Text>
+              </View>
+              <View className="flex flex-row items-center gap-2">
+                <History size={20} color="#3664FD" />
+                <Text className="text-left font-poppins-medium text-sm text-black sm:text-base">
+                  Full history of your past conversations to track your progress
+                </Text>
+              </View>
             </View>
           </View>
           <Carousel
@@ -101,7 +109,7 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
                 className="flex h-full flex-col items-center justify-between gap-2 rounded-3xl bg-card py-4"
               >
                 <View className="flex flex-row">{stars}</View>
-                <Text className="px-6 text-center font-poppins-medium text-xs leading-7 sm:text-base">
+                <Text className="px-6 text-center font-poppins-medium text-xs leading-6 sm:text-base">
                   "{reviewer.quote}"
                 </Text>
                 <View className="flex items-center justify-self-end">
@@ -117,6 +125,7 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
             )}
           />
           <PlanSelect />
+          <SubscribeFooter />
         </View>
       </ScrollView>
     </Animated.View>

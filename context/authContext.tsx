@@ -35,8 +35,7 @@ export type AuthContextType = {
   chatHistory: string;
   nameInDb: string;
   refreshUserSubscribed: () => void;
-  showSubscribe: boolean;
-  setShowSubscribe: Dispatch<SetStateAction<boolean>>;
+  setIsUserSubscribed: Dispatch<SetStateAction<boolean>>;
 };
 
 export const AuthContext = createContext<AuthContextType>({
@@ -46,8 +45,7 @@ export const AuthContext = createContext<AuthContextType>({
   chatHistory: '',
   nameInDb: '',
   refreshUserSubscribed: () => {},
-  showSubscribe: false,
-  setShowSubscribe: () => {},
+  setIsUserSubscribed: () => {},
   isAuthenticated: false,
   isLoading: true,
 });
@@ -61,7 +59,6 @@ export default function AuthProvider({
 }: AuthContextProps) {
   const [user, setUser] = useState<User | null>(null);
   const [isUserSubscribed, setIsUserSubscribed] = useState(false);
-  const [showSubscribe, setShowSubscribe] = useState(false);
   const [chatHistory, setChatHistory] = useState('');
   const [nameInDb, setNameInDb] = useState('');
 
@@ -173,9 +170,8 @@ export default function AuthProvider({
         isAuthenticated: !!user,
         user,
         isUserSubscribed,
+        setIsUserSubscribed,
         refreshUserSubscribed,
-        showSubscribe,
-        setShowSubscribe,
         chatHistory,
         nameInDb,
       }}

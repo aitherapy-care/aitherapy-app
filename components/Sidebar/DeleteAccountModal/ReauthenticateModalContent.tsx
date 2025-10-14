@@ -116,13 +116,13 @@ export default function ReauthenticateModalContent() {
       <Text className="text-center font-poppins-bold text-lg">
         Reauthenticate
       </Text>
-      <Text className="text-pretty text-center text-base">
+      <Text className="text-pretty text-center font-poppins text-base">
         Deleting your account is a security-sensitive operation that requires
         you to verify your identity as this account&apos;s owner.
       </Text>
       {loginMethods.length > 1 ? (
         <View className="flex flex-col items-center justify-center gap-2 md:flex-row">
-          <Text className="text-base">
+          <Text className="font-poppins text-base">
             Please select sign in method to verify:&nbsp;
           </Text>
 
@@ -137,7 +137,9 @@ export default function ReauthenticateModalContent() {
       <View className="mt-6 w-2/3 flex-col items-center justify-center gap-6">
         {selectedLoginMethod === 'password' ? (
           <>
-            <Text className="text-base">Enter your password to verify: </Text>
+            <Text className="font-poppins text-base">
+              Enter your password to verify:{' '}
+            </Text>
             <AuthTextInput
               ref={passwordRef}
               fullWidth
@@ -166,7 +168,7 @@ export default function ReauthenticateModalContent() {
       </View>
       {selectedLoginMethod !== 'password' && errorText.trim().length ? (
         <View>
-          <Text className="mt-4 text-pretty text-center text-sm text-red-500 md:text-base">
+          <Text className="mt-4 text-pretty text-center font-poppins text-sm text-red-500 md:text-base">
             {errorText}
           </Text>
         </View>

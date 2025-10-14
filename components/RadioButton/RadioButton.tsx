@@ -6,8 +6,8 @@ type RadioButtonProps = {
 
 export default function RadioButton({ selected }: RadioButtonProps) {
   return (
-    <View className="h-6 w-6 items-center justify-center rounded-xl border-2 border-black">
-      {selected ? <View className="h-3 w-3 rounded-md bg-black" /> : null}
+    <View className="h-4 w-4 items-center justify-center rounded-xl border-2 border-black">
+      {selected ? <View className="h-2 w-2 rounded-md bg-black" /> : null}
     </View>
   );
 }

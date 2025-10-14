@@ -1,20 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Keyboard } from 'react-native';
 
+import { useRouter } from 'expo-router';
+
 import { useMutation, useQuery } from 'convex/react';
 
 import { useAuth } from '@context/authContext';
 
+import { useAppDataStore } from '@store/appDataStore';
 import { useUserStore } from '@store/userStore';
 
 import Chat from '@components/Chat/Chat';
 import LoginOverlay from '@components/Chat/LoginOverlay';
+import ResetPasswordOverlay from '@components/Chat/ResetPasswordOverlay';
 import SignupOverlay from '@components/Chat/SignupOverlay';
-import Subscribe from '@components/Subscribe/Subscribe';
 
 import { FREE_MESSAGE_COUNT, PLAYGROUND_MESSAGE_COUNT } from '@config';
 
-import ResetPasswordOverlay from '@/components/Chat/ResetPasswordOverlay';
 import { api } from '@/convex/_generated/api';
 
 export type Mode = 'signup' | 'login' | 'forgot-password';
@@ -25,13 +27,7 @@ export default function Index() {
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [isFirstSession, setIsFirstSession] = useState(false);
 
-  const {
-    user,
-    isUserSubscribed,
-    showSubscribe,
-    setShowSubscribe,
-    isInitializing,
-  } = useAuth();
+  const { user, isUserSubscribed, isInitializing } = useAuth();
 
   const {
     aitPlaygroundMessages,
@@ -43,6 +39,10 @@ export default function Index() {
     setMainChatThreadId,
     setPlaygroundThreadId,
   } = useUserStore();
+
+  const { hasAlreadyRedirectedToSubscribe } = useAppDataStore();
+
+  const router = useRouter();
 
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user?.uid });
   const createPlaygroundThread = useMutation(api.chat.createPlaygroundThread);
@@ -118,12 +118,9 @@ export default function Index() {
       usageStats.lastDayMessages < FREE_MESSAGE_COUNT
     ) {
       setSubscriptionRequired(false);
-      setShowSubscribe(false);
 
       return;
     }
-
-    setShowSubscribe(true);
 
     if (Keyboard.isVisible()) {
       Keyboard.dismiss();
@@ -147,18 +144,19 @@ export default function Index() {
 
   if (isPending) return <ActivityIndicator size="large" color="#3664FD" />;
 
+  if (user && subscriptionRequired && !hasAlreadyRedirectedToSubscribe) {
+    return router.push('/subscribe');
+  }
+
   return (
     <>
       {showSignupOverlay ? getOverlayByMode() : null}
-      {showSubscribe ? (
-        <Subscribe subscriptionRequired={subscriptionRequired} />
-      ) : null}
       {user && mainChatThreadId && mainChatThreadId.trim().length ? (
         <Chat
           isSubscriptionRequired={subscriptionRequired}
           mainChatThreadId={mainChatThreadId}
           isFirstSession={isFirstSession}
-          isScrollEnabled={!showSignupOverlay && !showSubscribe}
+          isScrollEnabled={!showSignupOverlay}
         />
       ) : null}
 
@@ -168,7 +166,7 @@ export default function Index() {
           isFirstSession={false}
           isPlayground
           playgroundThreadId={playgroundThreadId}
-          isScrollEnabled={!showSignupOverlay && !showSubscribe}
+          isScrollEnabled={!showSignupOverlay}
         />
       ) : null}
     </>

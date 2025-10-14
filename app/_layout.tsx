@@ -68,6 +68,13 @@ export default function RootLayout() {
                   name="index"
                 />
                 <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+                <Stack.Screen
+                  name="subscribe"
+                  options={{
+                    headerShown: false,
+                    presentation: 'transparentModal',
+                  }}
+                />
               </Stack>
             </SafeAreaProvider>
             <Toast />

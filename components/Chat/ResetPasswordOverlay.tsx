@@ -126,7 +126,7 @@ export default function ResetPasswordOverlay({ setMode }: LoginOverlayProps) {
                 Reset Password
               </Text>
               {!isEmailSent ? (
-                <Text className="text-center text-sm text-light-text sm:text-base">
+                <Text className="text-center font-poppins text-sm text-light-text sm:text-base">
                   Enter your email to reset
                 </Text>
               ) : null}
