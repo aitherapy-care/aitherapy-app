@@ -29,6 +29,7 @@ export default function DeleteAccountModal() {
       statusBarTranslucent
       visible={isOpen}
       onRequestClose={handleModalCloseRequest}
+      animationType="none"
     >
       <KeyboardAvoidingView
         className="h-full w-full flex-1 items-center"

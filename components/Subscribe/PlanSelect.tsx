@@ -144,7 +144,7 @@ export default function PlanSelect({ subscriptionRequired }: PlanSelectProps) {
         onPress={subscribe}
         className="flex rounded-lg bg-primary px-16 py-3"
       >
-        <Text className="bg-primary text-center font-poppins text-lg font-bold text-white sm:text-xl">
+        <Text className="bg-primary text-center font-poppins-semibold text-lg text-white sm:text-xl">
           {paywallConfig.CTA}
         </Text>
       </Pressable>

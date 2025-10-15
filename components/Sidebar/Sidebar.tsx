@@ -16,6 +16,7 @@ import { signoutUser } from '@lib/firebase/auth';
 
 import { useAppDataStore } from '@store/appDataStore';
 import { useUserStore } from '@store/userStore';
+import DeleteAccountModal from './DeleteAccountModal/DeleteAccountModal';
 
 type SidebarProps = {
   isOpen?: boolean;
@@ -65,10 +66,7 @@ export default function Sidebar({
   };
 
   const handleDeleteAccountPress = () => {
-    closeSidebar();
-    setTimeout(() => {
-      setDeleteAccountModalStep('reauthentication');
-    }, 250);
+    setDeleteAccountModalStep('reauthentication');
   };
 
   const handleLogoutPress = async () => {
@@ -96,9 +94,11 @@ export default function Sidebar({
       transparent
       statusBarTranslucent
       visible={isOpen}
+      animationType="none"
       className="animate-fade-in"
       onRequestClose={handleRequestClose}
     >
+      <DeleteAccountModal />
       <Pressable
         className="w-screen flex-1 flex-col items-end bg-black/50"
         style={{ minHeight: screenHeight }}

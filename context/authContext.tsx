@@ -72,7 +72,6 @@ export default function AuthProvider({
 
   const getUserSubscriptionInfo = async (user: User) => {
     Purchases.setLogLevel(Purchases.LOG_LEVEL.DEBUG);
-    Purchases.setEmail(user.email);
 
     if (Platform.OS === 'ios') {
       Purchases.configure({
@@ -83,6 +82,8 @@ export default function AuthProvider({
         apiKey: process.env.EXPO_PUBLIC_REVENUECAT_GOOGLE_PUBLIC_API_KEY!,
       });
     }
+
+    Purchases.setEmail(user.email);
     const { customerInfo } = await Purchases.logIn(user.uid);
 
     if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {

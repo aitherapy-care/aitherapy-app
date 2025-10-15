@@ -11,7 +11,7 @@ import { Text, TextInput, View } from 'react-native';
 export type InputType = 'name' | 'email' | 'password';
 
 type AuthTextInputProps = React.ComponentPropsWithoutRef<typeof TextInput> & {
-  mustBeSameWith?: RefObject<AuthTextInputHandle>;
+  mustBeSameWith?: RefObject<AuthTextInputHandle | null>;
   fullWidth?: boolean;
   name: string;
   required?: boolean;

@@ -21,6 +21,8 @@ module.exports = wrapWithReanimatedMetroConfig(
         ...resolver,
         assetExts: resolver.assetExts.filter(ext => ext !== 'svg'),
         sourceExts: [...resolver.sourceExts, 'svg'],
+        resolverMainFields: ['react-native', 'browser', 'main'],
+        unstable_enablePackageExports: false,
       };
 
       return config;

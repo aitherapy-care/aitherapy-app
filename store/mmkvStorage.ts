@@ -1,5 +1,7 @@
 import { MMKV } from 'react-native-mmkv';
 
+import { Buffer } from 'buffer';
+
 import { getRandomValues } from 'expo-crypto';
 
 export const storage = new MMKV();

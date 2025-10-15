@@ -268,7 +268,7 @@ export default function Chat({
 
   useEffect(() => {
     const keyboardShownListener = Keyboard.addListener(
-      'keyboardDidShow',
+      'keyboardWillShow',
       () => {
         if (!isUserScrollingRef.current && isScrollEnabled && isTopScreen) {
           scrollToBottom(false);
@@ -493,7 +493,7 @@ export default function Chat({
           behavior={
             Platform.OS === 'ios' ? 'padding' : 'translate-with-padding'
           }
-          keyboardVerticalOffset={64}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 96 : 64}
         >
           <FlatList
             className="flex-1 py-2"

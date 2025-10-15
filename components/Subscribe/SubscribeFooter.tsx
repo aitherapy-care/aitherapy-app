@@ -28,6 +28,7 @@ export default function SubscribeFooter() {
       }
     } catch (error: any) {
       console.error(error);
+      setRestorePurchasesModalState('closed');
     }
   };
 
@@ -40,7 +41,7 @@ export default function SubscribeFooter() {
         >
           Terms and Conditions
         </Link>
-        <Text className="font-poppins text-[10px] text-slate-600">
+        <Text className="font-poppins text-[6px] text-slate-600">
           {'\u2B24'}
         </Text>
         <Link
@@ -49,7 +50,7 @@ export default function SubscribeFooter() {
         >
           Privacy Policy
         </Link>
-        <Text className="font-poppins text-[10px] text-slate-600">
+        <Text className="font-poppins text-[6px] text-slate-600">
           {'\u2B24'}
         </Text>
         <Pressable onPress={handleRestorePress}>
