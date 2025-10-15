@@ -87,9 +87,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace 'com.aitherapy.aitherapystaging'
+    namespace 'com.aitherapy.aitherapy'
     defaultConfig {
-        applicationId 'com.aitherapy.aitherapystaging'
+        applicationId 'com.aitherapy.aitherapy'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 26

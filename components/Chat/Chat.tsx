@@ -268,7 +268,7 @@ export default function Chat({
 
   useEffect(() => {
     const keyboardShownListener = Keyboard.addListener(
-      'keyboardWillShow',
+      'keyboardDidShow',
       () => {
         if (!isUserScrollingRef.current && isScrollEnabled && isTopScreen) {
           scrollToBottom(false);
