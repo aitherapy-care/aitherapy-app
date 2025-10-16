@@ -276,8 +276,18 @@ export default function Chat({
       },
     );
 
+    const keyboardWillShowListener = Keyboard.addListener(
+      'keyboardWillShow',
+      () => {
+        if (!isUserScrollingRef.current && isScrollEnabled && isTopScreen) {
+          scrollToBottom(false);
+        }
+      },
+    );
+
     return () => {
       keyboardShownListener.remove();
+      keyboardWillShowListener.remove();
     };
   }, []);
 

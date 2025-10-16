@@ -8,7 +8,6 @@ import { AuthContext } from '@context/authContext';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import aitLogo from '@images/ait-logo.png';
 
-import DeleteAccountModal from '../Sidebar/DeleteAccountModal/DeleteAccountModal';
 import Sidebar from '../Sidebar/Sidebar';
 
 export default function Header() {
@@ -60,9 +59,6 @@ export default function Header() {
           </Pressable>
           <View>
             <Sidebar isOpen={isSidebarOpen} closeSidebar={closeSidebar} />
-          </View>
-          <View>
-            <DeleteAccountModal />
           </View>
         </>
       ) : (
