@@ -100,10 +100,10 @@ export default function Signup() {
           <View className="flex flex-row items-center justify-start gap-5">
             <Image source={aitLogoWhite} className="h-16 w-20" />
             <View className="flex flex-col">
-              <Text className="font-poppins-medium text-2xl text-white sm:text-3xl">
+              <Text className="font-poppins-semibold text-2xl text-white sm:text-3xl">
                 Sign Up
               </Text>
-              <Text className="font-poppins text-lg leading-6 text-white sm:text-xl">
+              <Text className="font-poppins-medium text-lg leading-6 text-white sm:text-xl">
                 It's Free, Forever
               </Text>
             </View>
@@ -114,7 +114,7 @@ export default function Signup() {
         <View className="flex-row items-center">
           <View className="h-[1px] flex-1 bg-white" />
           <View>
-            <Text className="mx-2 text-center font-poppins text-sm text-white sm:text-base">
+            <Text className="mx-2 text-center font-poppins text-white text-base">
               &nbsp;or&nbsp;
             </Text>
           </View>
@@ -184,11 +184,11 @@ export default function Signup() {
           className="flex w-full flex-row justify-center rounded-lg bg-white py-4 text-center disabled:opacity-70"
           onPress={handleSignupPress}
         >
-          <Text className="font-poppins-medium text-base text-primary sm:text-lg">
+          <Text className="font-poppins-semibold text-lg text-primary sm:text-xl">
             Sign Up
           </Text>
         </Pressable>
-        <Text className="self-center text-balance font-poppins text-sm text-white sm:text-base">
+        <Text className="self-center text-balance font-poppins-medium text-sm text-white sm:text-base">
           By signing up, you agree to Aitherapy&apos;s&nbsp;
           <Link
             className="underline"

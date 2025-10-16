@@ -12,7 +12,9 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 import Carousel from 'react-native-reanimated-carousel';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+
+import { useAppDataStore } from '@store/appDataStore';
 
 import avatarOne from '@images/userReviews/avatar-1.png';
 import avatarTwo from '@images/userReviews/avatar-2.png';
@@ -20,8 +22,7 @@ import avatarThree from '@images/userReviews/avatar-3.png';
 import avatarFour from '@images/userReviews/avatar-4.png';
 import avatarFive from '@images/userReviews/avatar-5.png';
 import { History, Infinity, Star, X } from 'lucide-react-native';
-
-import { useAppDataStore } from '@store/appDataStore';
+import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { paywallCopy } from '@components/Subscribe/config';
 import PlanSelect from '@components/Subscribe/PlanSelect';
@@ -35,12 +36,19 @@ type SubscribeProps = {
 };
 
 const width = Dimensions.get('screen').width;
+const carouselWidth = width < 640 ? width * 9 / 10 : Math.max(width / 2, 354);
 const height = Dimensions.get('screen').height;
 
 const avatars = [avatarOne, avatarTwo, avatarThree, avatarFour, avatarFive];
 
 const stars = [...Array(5)].map((_, index) => (
-  <Star key={`star-${index}`} className="mr-1" size={14} color="#3664FD" />
+  <Ionicons
+    name="star"
+    key={`star-${index}`}
+    className="mr-1"
+    size={14}
+    color="#3664FD"
+  />
 ));
 
 export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
@@ -49,6 +57,7 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
   const insets = useSafeAreaInsets();
 
   const router = useRouter();
+  const { autoRedirected } = useLocalSearchParams();
 
   const paywallConfig = subscriptionRequired
     ? paywallCopy.subscriptionRequired
@@ -59,10 +68,12 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
   };
 
   useEffect(() => {
-    setHasAlreadyRedirectedToSubscribe(true);
-
     if (Keyboard.isVisible()) {
       Keyboard.dismiss();
+    }
+
+    if (autoRedirected === 'true') {
+      setHasAlreadyRedirectedToSubscribe(true);
     }
   }, []);
 
@@ -85,7 +96,7 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
         keyboardShouldPersistTaps="handled"
         bounces={false}
       >
-        <View className="flex w-[90vw] flex-col items-center justify-start gap-6 pt-6">
+        <View className="flex w-[90vw] flex-col items-center justify-start gap-6 pt-6 sm:justify-center">
           <View className="flex flex-row items-center gap-2">
             <Image
               source={aitLogo}
@@ -118,7 +129,7 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
             </View>
           </View>
           <Carousel
-            width={width - 48}
+            width={carouselWidth}
             height={height / 4}
             loop
             autoPlay
@@ -129,10 +140,10 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
             renderItem={({ index, item: reviewer }) => (
               <View
                 key={quotes[index].id}
-                className="flex h-full flex-col items-center justify-between gap-2 rounded-3xl bg-card py-4"
+                className="flex h-full flex-col items-center justify-between gap-2 rounded-lg bg-card py-4"
               >
                 <View className="flex flex-row">{stars}</View>
-                <Text className="px-6 text-center font-poppins-medium text-xs leading-6 sm:text-base">
+                <Text className="px-6 text-center font-poppins-medium text-xs leading-6 sm:text-base sm:text-pretty">
                   "{reviewer.quote}"
                 </Text>
                 <View className="flex items-center justify-self-end">

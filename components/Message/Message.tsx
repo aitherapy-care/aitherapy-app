@@ -19,13 +19,13 @@ export default function Message({ message, ...props }: MessageProps) {
 
   return (
     <View
-      className={`${message.role === 'user' ? 'self-end bg-white' : 'self-start bg-primary-light'} w-fit rounded-lg px-4 py-3 md:max-w-[70%] ${props.className || ''}`}
+      className={`${message.role === 'user' ? 'self-end bg-white' : 'self-start bg-primary-light'} w-fit gap-1 rounded-lg px-4 py-3 sm:max-w-[70%] ${props.className || ''}`}
     >
-      <Text className="break-words font-poppins-medium text-sm sm:text-base">
-        {visibleText}
+      <Text className="break-words font-poppins-medium text-base sm:text-lg">
+        {visibleText.trim()}
       </Text>
       {message.createdAt ? (
-        <Text className="self-end font-poppins text-xs text-gray-600 md:text-sm">
+        <Text className="self-end font-poppins text-sm text-gray-600 sm:text-base">
           {getInTwoDigits(message.createdAt.getHours().toString())}:
           {getInTwoDigits(message.createdAt.getMinutes().toString())}
         </Text>

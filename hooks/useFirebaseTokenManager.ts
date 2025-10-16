@@ -4,7 +4,7 @@ import { isTokenExpired } from '@utils';
 import type { User } from 'firebase/auth';
 
 export function useFirebaseTokenManager(user: User | null) {
-  const refreshIntervalIdRef = useRef<NodeJS.Timeout | null>();
+  const refreshIntervalIdRef = useRef<number | null>(null);
 
   const tokenCache = useRef<{
     token: string;

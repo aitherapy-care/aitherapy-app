@@ -121,11 +121,10 @@ export default function ReauthenticateModalContent() {
         you to verify your identity as this account&apos;s owner.
       </Text>
       {loginMethods.length > 1 ? (
-        <View className="flex flex-col items-center justify-center gap-2 md:flex-row">
+        <View className="flex flex-col justify-center gap-2 sm:flex-row">
           <Text className="font-poppins text-base">
             Please select sign in method to verify:&nbsp;
           </Text>
-
           <Picker
             selectedValue={selectedLoginMethod}
             onValueChange={handleLoginMethodPickerValueChange}
@@ -168,7 +167,7 @@ export default function ReauthenticateModalContent() {
       </View>
       {selectedLoginMethod !== 'password' && errorText.trim().length ? (
         <View>
-          <Text className="mt-4 text-pretty text-center font-poppins text-sm text-red-500 md:text-base">
+          <Text className="mt-4 text-pretty text-center font-poppins text-sm text-red-500 sm:text-base">
             {errorText}
           </Text>
         </View>

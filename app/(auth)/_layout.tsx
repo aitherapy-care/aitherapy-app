@@ -30,14 +30,14 @@ export default function AuthLayout() {
 
   return (
     <SafeAreaView className="flex w-full flex-1 items-center">
-      <KeyboardAvoidingView
-        className="h-full w-full flex-1 items-center"
-        behavior="padding"
+      <ImageBackground
+        source={bgImage}
+        resizeMode="cover"
+        className="flex w-full flex-1 flex-col"
       >
-        <ImageBackground
-          source={bgImage}
-          resizeMode="cover"
-          className="flex w-full flex-1 flex-col"
+        <KeyboardAvoidingView
+          className="h-full w-full flex-1 items-start"
+          behavior="padding"
         >
           <ScrollView
             className="h-full w-full flex-1"
@@ -47,8 +47,8 @@ export default function AuthLayout() {
           >
             <Slot />
           </ScrollView>
-        </ImageBackground>
-      </KeyboardAvoidingView>
+        </KeyboardAvoidingView>
+      </ImageBackground>
     </SafeAreaView>
   );
 }

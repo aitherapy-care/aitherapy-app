@@ -102,10 +102,10 @@ export default function Signin() {
           <View className="flex flex-row items-center justify-start gap-5">
             <Image source={aitLogoWhite} className="h-16 w-20" />
             <View className="flex flex-col">
-              <Text className="font-poppins-medium text-2xl text-white sm:text-3xl">
+              <Text className="font-poppins-semibold text-2xl text-white sm:text-3xl">
                 Log In
               </Text>
-              <Text className="font-poppins text-lg leading-6 text-white sm:text-xl">
+              <Text className="font-poppins-medium text-lg text-white sm:text-xl">
                 Welcome back
               </Text>
             </View>
@@ -116,7 +116,7 @@ export default function Signin() {
         <View className="flex-row items-center">
           <View className="h-[1px] flex-1 bg-white" />
           <View>
-            <Text className="mx-2 text-center font-poppins text-sm text-white sm:text-base">
+            <Text className="mx-2 text-center font-poppins text-base text-white">
               &nbsp;or&nbsp;
             </Text>
           </View>
@@ -166,7 +166,7 @@ export default function Signin() {
           onPress={handleSigninPress}
           disabled={isPending}
         >
-          <Text className="font-poppins-medium text-base text-primary sm:text-lg">
+          <Text className="font-poppins-semibold text-lg text-primary sm:text-xl">
             Login
           </Text>
           {isPending ? (
@@ -179,7 +179,7 @@ export default function Signin() {
               ? `/(auth)/reset-password?email=${triedEmail}`
               : '/(auth)/reset-password'
           }
-          className="mt-2 self-center font-poppins text-sm text-white underline"
+          className="mt-2 self-center font-poppins text-base text-white underline"
         >
           Forgot password?
         </Link>

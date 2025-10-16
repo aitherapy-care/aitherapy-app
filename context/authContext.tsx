@@ -19,7 +19,8 @@ import type { NextOrObserver, User } from 'firebase/auth';
 import { onUserAuthStateChanged } from '@lib/firebase/auth';
 import { getUserDocumentByUserId } from '@lib/firebase/firestore';
 
-import { LoginMethod, useUserStore } from '@store/userStore';
+import { type LoginMethod, useUserStore } from '@store/userStore';
+import { useAppDataStore } from '@store/appDataStore';
 
 type AuthContextProps = {
   isInitializing: boolean;
@@ -63,6 +64,7 @@ export default function AuthProvider({
   const [nameInDb, setNameInDb] = useState('');
 
   const { setSubscriptionManagementURL, setLoginMethods } = useUserStore();
+  const { setHasAlreadyRedirectedToSubscribe } = useAppDataStore();
 
   const clean = () => {
     setIsUserSubscribed(false);
@@ -142,6 +144,7 @@ export default function AuthProvider({
 
   const handleAuthStateChanged: NextOrObserver<User> = async user => {
     setUser(user);
+    setHasAlreadyRedirectedToSubscribe(false);
 
     if (!user) {
       clean();

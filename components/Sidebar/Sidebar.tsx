@@ -14,7 +14,6 @@ import { MessageSquareHeart, UserCog, UserMinus } from 'lucide-react-native';
 
 import { signoutUser } from '@lib/firebase/auth';
 
-import { useAppDataStore } from '@store/appDataStore';
 import { useUserStore } from '@store/userStore';
 import DeleteAccountModal from './DeleteAccountModal/DeleteAccountModal';
 
@@ -37,8 +36,6 @@ export default function Sidebar({
     setMainChatThreadId,
     setDeleteAccountModalStep,
   } = useUserStore();
-
-  const { setHasAlreadyRedirectedToSubscribe } = useAppDataStore();
 
   const insets = useSafeAreaInsets();
 
@@ -71,13 +68,13 @@ export default function Sidebar({
 
   const handleLogoutPress = async () => {
     closeSidebar();
-    signoutUser();
     setMainChatThreadId('');
-    setHasAlreadyRedirectedToSubscribe(false);
 
     if (loginMethods.includes('google.com')) {
       ExpoGoogleAuthentication.logout();
     }
+
+    signoutUser();
   };
 
   const handleRequestClose = () => {

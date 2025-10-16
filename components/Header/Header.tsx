@@ -27,10 +27,10 @@ export default function Header() {
     <View className="flex flex-1 flex-row items-center gap-2">
       <Image
         source={aitLogo}
-        className="h-[16px] w-[20px] sm:h-[24px] sm:w-[30px]"
+        className="h-6 w-[1.875rem] sm:h-8 sm:w-10"
       />
       <Text
-        className="grow font-poppins-bold text-lg leading-loose sm:text-xl"
+        className="grow font-poppins-bold text-xl leading-loose sm:text-2xl"
         style={{ fontWeight: 'semibold' }}
       >
         <Text className="color-primary">ai</Text>
@@ -85,7 +85,7 @@ export default function Header() {
 
   return (
     <SafeAreaView
-      className={`absolute left-0 right-0 top-0 flex w-full flex-row justify-between bg-white px-4`}
+      className={`absolute left-0 right-0 top-0 flex w-full flex-row justify-between bg-white px-4 py-1`}
       edges={['left', 'right', 'top']}
     >
       {HeaderLeft}

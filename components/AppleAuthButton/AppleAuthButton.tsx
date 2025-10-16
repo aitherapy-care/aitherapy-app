@@ -47,9 +47,9 @@ export default function AppleAuthButton({
       onPress={handlePress}
     >
       {whiteText ? (
-        <AppleLogoWhiteSvg width={20} height={20} />
+        <AppleLogoWhiteSvg width={24} height={24} />
       ) : (
-        <AppleLogoSvg width={20} height={20} />
+        <AppleLogoSvg width={24} height={24} />
       )}
       <Text
         className={`font-poppins-semibold text-lg sm:text-xl ${whiteText ? 'text-white' : 'text-black'}`}

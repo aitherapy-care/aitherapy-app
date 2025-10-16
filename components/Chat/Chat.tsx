@@ -205,6 +205,7 @@ export default function Chat({
       isInitializing ||
       isSignupRequired ||
       isSubscriptionRequired ||
+      !isScrollEnabled ||
       status === 'LoadingFirstPage'
     )
       return;
@@ -349,7 +350,7 @@ export default function Chat({
       <View className="gap-2" key={`${formattedDate}-indicator-container`}>
         <Text
           key={`${formattedDate}-indicator`}
-          className="backdrop-blur-xs max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 font-poppins-medium text-sm text-neutral-700 transition-opacity duration-300 md:text-sm"
+          className="backdrop-blur-xs max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 font-poppins-semibold text-sm text-neutral-700 transition-opacity duration-300 sm:text-sm"
         >
           {formattedDate}
         </Text>
@@ -482,7 +483,7 @@ export default function Chat({
   return (
     <SafeAreaView
       edges={['top', 'bottom', 'left', 'right']}
-      className="flex w-full flex-1 items-center pb-2 pt-8"
+      className="flex w-full flex-1 items-center pb-1 pt-8"
     >
       <ImageBackground
         resizeMode="cover"
@@ -493,7 +494,7 @@ export default function Chat({
           <Animated.Text
             entering={FadeIn.duration(300)}
             exiting={FadeOut.duration(300)}
-            className="backdrop-blur-xs absolute top-20 z-20 w-fit self-center justify-self-center rounded-full bg-primary-light/90 px-3 py-1 font-poppins-medium text-sm text-neutral-700"
+            className="backdrop-blur-xs absolute top-20 z-20 w-fit self-center justify-self-center rounded-full bg-primary-light/90 px-3 py-1 font-poppins-semibold text-sm text-neutral-700"
           >
             {visibleDate}
           </Animated.Text>
@@ -504,6 +505,7 @@ export default function Chat({
             Platform.OS === 'ios' ? 'padding' : 'translate-with-padding'
           }
           keyboardVerticalOffset={Platform.OS === 'ios' ? 96 : 64}
+          enabled={isScrollEnabled}
         >
           <FlatList
             className="flex-1 py-2"
@@ -545,8 +547,8 @@ export default function Chat({
             {!isSubscriptionRequired ? (
               <>
                 <TextInput
-                  className="h-auto max-h-32 min-h-12 flex-1 rounded-xl border-[1px] border-slate-400 bg-white px-4 py-2 pb-2 text-base focus:border-primary sm:text-lg"
-                  placeholder="Message aitherapy..."
+                  className="h-auto max-h-32 min-h-12 flex-1 rounded-xl border border-slate-400 bg-white px-4 py-2 text-lg focus:border-primary"
+                  placeholder="Message Aitherapy..."
                   placeholderTextColor="#706E81"
                   multiline
                   disableFullscreenUI
