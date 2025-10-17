@@ -55,6 +55,8 @@ export default function ReauthenticateModalContent() {
         <Picker.Item
           label={getLoginMethodDisplayName(loginMethod)}
           value={loginMethod}
+          color='#000'
+          style={{ color: 'black' }}
         />
       )),
     [loginMethods],

@@ -34,7 +34,7 @@ export default function SubscribeFooter() {
 
   return (
     <>
-      <View className="flex w-full max-w-md flex-row items-center justify-between self-end">
+      <View className="flex w-full max-w-md flex-row items-center justify-center gap-2 self-end">
         <Link
           href="https://www.aitherapy.care/terms-and-conditions"
           className="font-poppins text-xs text-slate-600"
