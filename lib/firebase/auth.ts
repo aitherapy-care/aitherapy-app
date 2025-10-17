@@ -127,7 +127,7 @@ export async function signoutUser() {
   }
 
   await signOut(auth);
-  await expoFetch('/api/logout');
+  await expoFetch(`${process.env.EXPO_PUBLIC_API_URL}/logout`);
 }
 
 export async function getTokenResult(forceRefresh?: boolean) {
