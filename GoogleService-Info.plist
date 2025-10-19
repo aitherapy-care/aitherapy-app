@@ -3,9 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>257035617369-9bflpirjsivucgls1tneb4mgr482nv9t.apps.googleusercontent.com</string>
+	<string>257035617369-c2cp2f2f5q21a9jpb3c3qr0841o90i3l.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.257035617369-9bflpirjsivucgls1tneb4mgr482nv9t</string>
+	<string>com.googleusercontent.apps.257035617369-c2cp2f2f5q21a9jpb3c3qr0841o90i3l</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>257035617369-hvo94ada5nvpgl2t1ukp7v01fm2g01o7.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
 	<string>AIzaSyBg3ObfHGnemR_OyXXzo1NapAk6I5HCCZg</string>
 	<key>GCM_SENDER_ID</key>
@@ -13,7 +15,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.aitherapy.aitherapy</string>
+	<string>com.aitherapy.aitherapy-ios</string>
 	<key>PROJECT_ID</key>
 	<string>aitherapy-prod</string>
 	<key>STORAGE_BUCKET</key>
@@ -29,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:257035617369:ios:21b0526b851c5b49a89d48</string>
+	<string>1:257035617369:ios:f80752effe3232bea89d48</string>
 </dict>
 </plist>
