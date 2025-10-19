@@ -125,10 +125,10 @@ const AuthTextInput = forwardRef<AuthTextInputHandle, AuthTextInputProps>(
           ref={inputRef}
           disableFullscreenUI
           placeholder={placeholder}
-          className={`border-[1px] font-poppins text-base sm:text-lg ${lightMode ? 'rounded-xl bg-white/15 p-6 text-white' : 'h-14 rounded-lg bg-input-bg px-6 py-2'} ${hasError ? (lightMode ? 'border-white' : 'border-red-500') : lightMode ? 'border-white' : 'border-primary-opaque'}`}
           value={inputValue}
           onChangeText={setInputValue}
           {...props}
+          className={`border-[1px] font-poppins text-base sm:text-lg ${lightMode ? 'rounded-xl bg-white/15 p-6 text-white' : 'h-14 rounded-lg bg-input-bg px-6 py-2'} ${hasError ? (lightMode ? 'border-white' : 'border-red-500') : lightMode ? 'border-white' : 'border-primary-opaque'} ${props.className}`}
         />
         {errorElement}
       </View>

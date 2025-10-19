@@ -73,7 +73,7 @@ export default function AuthProvider({
   };
 
   const getUserSubscriptionInfo = async (user: User) => {
-    Purchases.setLogLevel(Purchases.LOG_LEVEL.DEBUG);
+    Purchases.setLogLevel(Purchases.LOG_LEVEL.ERROR);
 
     if (Platform.OS === 'ios') {
       Purchases.configure({

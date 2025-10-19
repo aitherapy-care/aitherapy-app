@@ -127,6 +127,13 @@ export default function Index() {
     }
 
     setSubscriptionRequired(true);
+
+    if (!hasAlreadyRedirectedToSubscribe) {
+      router.push({
+        pathname: '/subscribe',
+        params: { autoRedirected: 'true' },
+      });
+    }
   }, [usageStats?.lastDayMessages, isUserSubscribed]);
 
   const showSignupOverlay =
@@ -143,13 +150,6 @@ export default function Index() {
   };
 
   if (isPending) return <ActivityIndicator size="large" color="#3664FD" />;
-
-  if (!!user && subscriptionRequired && !hasAlreadyRedirectedToSubscribe) {
-    return router.push({
-      pathname: '/subscribe',
-      params: { autoRedirected: 'true' },
-    });
-  }
 
   return (
     <>

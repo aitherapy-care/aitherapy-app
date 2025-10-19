@@ -21,7 +21,7 @@ import avatarTwo from '@images/userReviews/avatar-2.png';
 import avatarThree from '@images/userReviews/avatar-3.png';
 import avatarFour from '@images/userReviews/avatar-4.png';
 import avatarFive from '@images/userReviews/avatar-5.png';
-import { History, Infinity, Star, X } from 'lucide-react-native';
+import { History, Infinity, X } from 'lucide-react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
 import { paywallCopy } from '@components/Subscribe/config';
@@ -31,12 +31,8 @@ import quotes from '@components/Subscribe/userReviews.json';
 
 import aitLogo from '@assets/images/ait-logo.png';
 
-type SubscribeProps = {
-  subscriptionRequired?: boolean;
-};
-
 const width = Dimensions.get('screen').width;
-const carouselWidth = width < 640 ? width * 9 / 10 : Math.max(width / 2, 354);
+const carouselWidth = width < 640 ? (width * 9) / 10 : Math.max(width / 2, 354);
 const height = Dimensions.get('screen').height;
 
 const avatars = [avatarOne, avatarTwo, avatarThree, avatarFour, avatarFive];
@@ -51,7 +47,7 @@ const stars = [...Array(5)].map((_, index) => (
   />
 ));
 
-export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
+export default function Subscribe() {
   const { setHasAlreadyRedirectedToSubscribe } = useAppDataStore();
 
   const insets = useSafeAreaInsets();
@@ -59,9 +55,10 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
   const router = useRouter();
   const { autoRedirected } = useLocalSearchParams();
 
-  const paywallConfig = subscriptionRequired
-    ? paywallCopy.subscriptionRequired
-    : paywallCopy.userInitiated;
+  const paywallConfig =
+    autoRedirected === 'true'
+      ? paywallCopy.subscriptionRequired
+      : paywallCopy.userInitiated;
 
   const handleClosePress = () => {
     router.dismiss();
@@ -107,7 +104,7 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
             </Text>
           </View>
           <View className="flex flex-col gap-2">
-            <Text className="text-center font-poppins-semibold text-lg text-black sm:text-xl">
+            <Text className="text-center text-pretty font-poppins-semibold text-lg text-black sm:text-xl">
               {paywallConfig.headline}
             </Text>
             <Text className="text-balance px-6 text-center font-poppins-medium text-sm leading-6 text-black sm:text-base">
@@ -143,7 +140,7 @@ export default function Subscribe({ subscriptionRequired }: SubscribeProps) {
                 className="flex h-full flex-col items-center justify-between gap-2 rounded-lg bg-card py-4"
               >
                 <View className="flex flex-row">{stars}</View>
-                <Text className="px-6 text-center font-poppins-medium text-xs leading-6 sm:text-base sm:text-pretty">
+                <Text className="px-6 text-center font-poppins-medium text-xs leading-6 sm:text-pretty sm:text-base">
                   "{reviewer.quote}"
                 </Text>
                 <View className="flex items-center justify-self-end">
