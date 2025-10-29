@@ -26,7 +26,7 @@ import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useRootNavigationState } from 'expo-router';
+import { Link, useRootNavigationState } from 'expo-router';
 
 import { useAction, useMutation } from 'convex/react';
 
@@ -579,6 +579,16 @@ export default function Chat({
             )}
           </View>
         </KeyboardAvoidingView>
+          {!isSubscriptionRequired ? (
+            <View className='shrink'>
+              <Text
+                className={`font-poppins text-xs mx-6 text-pretty ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} sm:text-sm`}
+              >
+                Aitherapy uses <Link href="https://www.aitherapy.care/how-aitherapy-works" className='underline'>CBT techniques</Link> to help you manage thoughts and
+                emotions.
+              </Text>
+            </View>
+          ) : null}
       </ImageBackground>
     </SafeAreaView>
   );
