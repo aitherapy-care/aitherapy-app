@@ -1,6 +1,6 @@
 import { Text, View, type ViewProps } from 'react-native';
 
-import { type UIMessage, useSmoothText } from '@convex-dev/agent/dist/react';
+import { UIMessage, useSmoothText } from '@convex-dev/agent/react';
 
 type MessageProps = {
   message: UIMessage;
@@ -13,7 +13,7 @@ function getInTwoDigits(num?: string) {
 }
 
 export default function Message({ message, ...props }: MessageProps) {
-  const [visibleText] = useSmoothText(message.content, {
+  const [visibleText] = useSmoothText(message.text, {
     startStreaming: message.status === 'streaming',
   });
 
@@ -24,10 +24,15 @@ export default function Message({ message, ...props }: MessageProps) {
       <Text className="break-words font-poppins-medium text-base sm:text-lg">
         {visibleText.trim()}
       </Text>
-      {message.createdAt ? (
+      {message._creationTime ? (
         <Text className="self-end font-poppins text-sm text-gray-600 sm:text-base">
-          {getInTwoDigits(message.createdAt.getHours().toString())}:
-          {getInTwoDigits(message.createdAt.getMinutes().toString())}
+          {getInTwoDigits(
+            new Date(message._creationTime).getHours().toString(),
+          )}
+          :
+          {getInTwoDigits(
+            new Date(message._creationTime).getMinutes().toString(),
+          )}
         </Text>
       ) : null}
     </View>

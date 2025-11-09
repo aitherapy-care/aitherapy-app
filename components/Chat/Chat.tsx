@@ -32,9 +32,9 @@ import { useAction, useMutation } from 'convex/react';
 
 import {
   toUIMessages,
-  UIMessage,
+  type UIMessage,
   useThreadMessages,
-} from '@convex-dev/agent/dist/react';
+} from '@convex-dev/agent/react';
 import bgImage from '@images/chat-bg.png';
 import chatSendIcon from '@images/chat-send-icon.png';
 import chatSendIconDisabled from '@images/chat-send-icon-disabled.png';
@@ -212,8 +212,10 @@ export default function Chat({
 
     const shouldSendGreetingMessage =
       !lastMessage ||
-      (lastMessage.createdAt &&
-        Date.now() >= lastMessage.createdAt.getTime() + FIFTEEN_MINUTES_IN_MS);
+      (lastMessage._creationTime &&
+        Date.now() >=
+          new Date(lastMessage._creationTime).getTime() +
+            FIFTEEN_MINUTES_IN_MS);
 
     if (!shouldSendGreetingMessage) return;
 
@@ -240,9 +242,9 @@ export default function Chat({
         aitPlaygroundMessages.length + userPlaygroundMessages.length
     ) {
       if (lastMessage?.role === 'assistant') {
-        receiveAitPlaygroundMessage(lastMessage.content);
+        receiveAitPlaygroundMessage(lastMessage.key);
       } else if (lastMessage?.role === 'user') {
-        receiveUserPlaygroundMessage(lastMessage.content);
+        receiveUserPlaygroundMessage(lastMessage.key);
       }
     }
 
@@ -257,7 +259,7 @@ export default function Chat({
     )
       return;
 
-    const currentLength = lastMessage.content.length;
+    const currentLength = lastMessage.text.length;
 
     // Only scroll if content is actually growing (streaming)
     if (currentLength > lastContentLength.current) {
@@ -331,8 +333,8 @@ export default function Chat({
     const addDayIndicator =
       isFirstMessage ||
       (prevMessage &&
-        message.createdAt?.toLocaleDateString() !==
-          prevMessage.createdAt?.toLocaleDateString());
+        new Date(message._creationTime).toLocaleDateString() !==
+          new Date(prevMessage._creationTime).toLocaleDateString());
 
     if (!addDayIndicator) {
       return (
@@ -344,7 +346,7 @@ export default function Chat({
       );
     }
 
-    const formattedDate = formatDate(new Date(message.createdAt));
+    const formattedDate = formatDate(new Date(message._creationTime));
 
     return (
       <View className="gap-2" key={`${formattedDate}-indicator-container`}>
@@ -368,7 +370,7 @@ export default function Chat({
       if (viewableItems.length > 0) {
         // Get the first (topmost) visible message
         const topMessage = viewableItems[0].item;
-        const date = formatDate(new Date(topMessage.createdAt));
+        const date = formatDate(new Date(topMessage._creationTime));
         setVisibleDate(date);
         setIsDateVisible(true);
 
@@ -579,16 +581,22 @@ export default function Chat({
             )}
           </View>
         </KeyboardAvoidingView>
-          {!isSubscriptionRequired ? (
-            <View className='shrink'>
-              <Text
-                className={`font-poppins text-xs mx-6 text-pretty ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} sm:text-sm`}
+        {!isSubscriptionRequired ? (
+          <View className="shrink">
+            <Text
+              className={`mx-6 text-pretty font-poppins text-xs ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} sm:text-sm`}
+            >
+              Aitherapy uses{' '}
+              <Link
+                href="https://www.aitherapy.care/how-aitherapy-works"
+                className="underline"
               >
-                Aitherapy uses <Link href="https://www.aitherapy.care/how-aitherapy-works" className='underline'>CBT techniques</Link> to help you manage thoughts and
-                emotions.
-              </Text>
-            </View>
-          ) : null}
+                CBT techniques
+              </Link>{' '}
+              to help you manage thoughts and emotions.
+            </Text>
+          </View>
+        ) : null}
       </ImageBackground>
     </SafeAreaView>
   );
