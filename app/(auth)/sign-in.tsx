@@ -162,7 +162,7 @@ export default function Signin() {
           </View>
         </View>
         <Pressable
-          className="flex w-full flex-row items-center justify-center gap-2 rounded-lg bg-white py-4 text-center disabled:opacity-70"
+          className="flex w-full flex-row items-center justify-center gap-2 rounded-full bg-white py-4 text-center disabled:opacity-70"
           onPress={handleSigninPress}
           disabled={isPending}
         >

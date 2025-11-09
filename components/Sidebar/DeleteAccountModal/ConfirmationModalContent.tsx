@@ -80,14 +80,14 @@ export default function ConfirmationModalContent() {
       <View className="flex flex-row justify-center gap-8">
         <Pressable
           onPress={handleCancelPress}
-          className="rounded-lg border border-black px-4 py-2"
+          className="rounded-full border border-black px-4 py-2"
         >
           <Text className="font-poppins text-base">Cancel</Text>
         </Pressable>
         <Pressable
           disabled={isPending}
           onPress={handleDeleteAccountPress}
-          className="flex flex-row items-center gap-2 rounded-lg border border-red-500 px-4 py-2 disabled:opacity-70"
+          className="flex flex-row items-center gap-2 rounded-md border border-red-500 px-4 py-2 disabled:opacity-70"
         >
           <Text className="font-poppins text-base text-red-500">
             Delete My Account

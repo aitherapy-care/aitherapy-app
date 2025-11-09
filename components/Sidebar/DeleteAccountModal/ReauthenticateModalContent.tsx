@@ -157,7 +157,7 @@ export default function ReauthenticateModalContent() {
         <Pressable
           disabled={!selectedLoginMethod || isPending}
           onPress={handleConfirmIdentityPress}
-          className="flex-row gap-2 rounded-lg bg-primary px-4 py-2 text-white disabled:opacity-70"
+          className="flex-row gap-2 rounded-md bg-primary px-4 py-2 text-white disabled:opacity-70"
         >
           <Text className="font-poppins-semibold text-base text-white">
             Confirm Identity

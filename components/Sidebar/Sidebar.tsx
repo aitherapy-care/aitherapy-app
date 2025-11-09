@@ -157,10 +157,10 @@ export default function Sidebar({
             </View>
             <View className="flex flex-1 flex-col items-center justify-end gap-2 self-center justify-self-end py-12">
               <Pressable
-                className="w-full rounded-full bg-primary"
+                className="w-full rounded-md bg-white border-primary"
                 onPress={handleLogoutPress}
               >
-                <Text className="px-4 py-2 font-poppins-medium text-base text-white sm:text-lg">
+                <Text className="px-4 py-2 font-poppins-medium text-base text-primary sm:text-lg">
                   Log Out
                 </Text>
               </Pressable>

@@ -181,7 +181,7 @@ export default function Signup() {
           </View>
         </View>
         <Pressable
-          className="flex w-full flex-row justify-center rounded-lg bg-white py-4 text-center disabled:opacity-70"
+          className="flex w-full flex-row justify-center rounded-full bg-white py-4 text-center disabled:opacity-70"
           onPress={handleSignupPress}
         >
           <Text className="font-poppins-semibold text-lg text-primary sm:text-xl">

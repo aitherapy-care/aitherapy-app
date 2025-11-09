@@ -161,7 +161,7 @@ export default function ResetPasswordOverlay({ setMode }: LoginOverlayProps) {
               </View>
               {!isEmailSent ? (
                 <Pressable
-                  className="h-14 w-[90%] rounded-lg bg-primary px-20 py-4 sm:w-1/2"
+                  className="h-14 w-[90%] rounded-full bg-primary px-20 py-4 sm:w-1/2"
                   onPress={handleResetPress}
                 >
                   <Text className="min-w-full text-center font-poppins-medium text-base text-white sm:text-lg">

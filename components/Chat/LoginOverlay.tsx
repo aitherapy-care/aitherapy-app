@@ -170,7 +170,7 @@ export default function LoginOverlay({ setMode }: LoginOverlayProps) {
             />
           </View>
           <Pressable
-            className="h-14 w-full items-center justify-center rounded-lg bg-primary px-20 py-2 sm:w-1/2"
+            className="h-14 w-full items-center justify-center rounded-full bg-primary px-20 py-2 sm:w-1/2"
             onPress={handleLoginPress}
           >
             <Text className="text-center font-poppins-semibold text-lg text-white sm:text-xl">

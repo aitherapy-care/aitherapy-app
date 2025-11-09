@@ -194,7 +194,7 @@ export default function SignupOverlay({ setMode }: SignupOverlayProps) {
             />
           </View>
           <Pressable
-            className="h-14 w-full items-center justify-center rounded-lg bg-primary px-10 py-2 sm:w-1/2"
+            className="h-14 w-full items-center justify-center rounded-full bg-primary px-10 py-2 sm:w-1/2"
             onPress={handleSignupPress}
           >
             <Text className="min-w-full text-center font-poppins-semibold text-lg text-white sm:text-lg">

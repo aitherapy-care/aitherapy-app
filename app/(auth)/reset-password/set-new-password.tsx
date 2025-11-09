@@ -160,7 +160,7 @@ export default function SetNewPassword() {
             lightMode
           />
           <Pressable
-            className="flex w-full flex-row justify-center rounded-lg bg-white py-4 text-center"
+            className="flex w-full flex-row justify-center rounded-full bg-white py-4 text-center"
             onPress={handleSetNewPassword}
           >
             <Text className="font-poppins-medium text-base text-primary sm:text-lg">

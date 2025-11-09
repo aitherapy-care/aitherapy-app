@@ -47,7 +47,7 @@ export default function Header() {
             <Link
               href="/subscribe"
               asChild
-              className="rounded-lg bg-primary px-4 py-1"
+              className="rounded-full bg-primary px-4 py-1"
             >
               <Text className="text-center font-poppins-semibold text-base text-white sm:text-lg">
                 Upgrade

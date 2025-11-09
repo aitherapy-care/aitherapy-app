@@ -142,7 +142,7 @@ export default function PlanSelect({ subscriptionRequired }: PlanSelectProps) {
       </View>
       <Pressable
         onPress={subscribe}
-        className="flex rounded-lg bg-primary px-16 py-3"
+        className="flex rounded-full bg-primary px-16 py-3"
       >
         <Text className="bg-primary text-center font-poppins-semibold text-lg text-white sm:text-xl">
           {paywallConfig.CTA}

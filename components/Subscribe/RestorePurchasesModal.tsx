@@ -47,7 +47,7 @@ function FailureContent() {
       <View className="flex flex-row gap-4">
         <Pressable
           onPress={handleSendEmailPress}
-          className="flex justify-center rounded-lg bg-primary px-4 py-1"
+          className="flex justify-center rounded-full bg-primary px-4 py-1"
         >
           <Text className="font-poppins-medium text-base text-white">
             Send Email
@@ -55,7 +55,7 @@ function FailureContent() {
         </Pressable>
         <Pressable
           onPress={handleCancelPress}
-          className="flex justify-center rounded-lg border-2 border-black px-4 py-1"
+          className="flex justify-center rounded-md border-2 border-black px-4 py-1"
         >
           <Text className="font-poppins-medium text-base text-black">
             Cancel
@@ -87,7 +87,7 @@ function SuccessContent() {
       <View className="flex flex-row justify-center gap-4">
         <Pressable
           onPress={handleContinueProgressPress}
-          className="flex justify-center rounded-lg bg-primary px-4 py-1"
+          className="flex justify-center rounded-full bg-primary px-4 py-1"
         >
           <Text className="font-poppins-medium text-base text-white">
             Keep Your Progress Going
