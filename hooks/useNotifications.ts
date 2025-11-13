@@ -65,7 +65,8 @@ export default function useNotifications() {
           },
           importance: AndroidImportance.HIGH,
           sound: 'notification_sound',
-          smallIcon: 'notification_icon',
+          smallIcon: 'ic_small_icon',
+          color: '#3664FD',
         },
         ios: {
           sound: 'notification_sound.wav',

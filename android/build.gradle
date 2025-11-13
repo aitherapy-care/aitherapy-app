@@ -25,13 +25,6 @@ allprojects {
     }
 
 // @generated end notifeeAndroidWorkaround
-// @generated begin notifieeAndroidWorkaround - expo prebuild (DO NOT MODIFY) sync-0e75cfcaeb22e37f891ede3e4f3643f599f4f21e
-
-    maven { 
-        url "$rootDir/../node_modules/@notifee/react-native/android/libs" 
-    }
-
-// @generated end notifieeAndroidWorkaround
   }
 }
 
