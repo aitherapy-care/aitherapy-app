@@ -1,12 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import {
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
   type GestureResponderEvent,
@@ -31,6 +24,7 @@ import { Link, useRootNavigationState } from 'expo-router';
 
 import { useAction, useMutation } from 'convex/react';
 
+import { useAuth } from '@context/authContext';
 import {
   toUIMessages,
   type UIMessage,
@@ -40,7 +34,6 @@ import bgImage from '@images/chat-bg.png';
 import chatSendIcon from '@images/chat-send-icon.png';
 import chatSendIconDisabled from '@images/chat-send-icon-disabled.png';
 import { formatDate } from '@utils';
-import { AuthContext } from 'context/authContext';
 
 import { useNotificationStore } from '@store/notificationStore';
 import { useUserStore } from '@store/userStore';
@@ -61,6 +54,7 @@ type ChatProps =
       isFirstSession: boolean;
       isSubscriptionRequired?: boolean;
       isScrollEnabled: boolean;
+      hasFreePremiumDays: boolean;
       isPlayground?: never;
       isSignupRequired?: never;
       playgroundThreadId?: never;
@@ -70,6 +64,7 @@ type ChatProps =
       isSignupRequired: boolean;
       isFirstSession: boolean;
       isScrollEnabled: boolean;
+      hasFreePremiumDays?: never;
       playgroundThreadId: string;
       userName?: never;
       userHistory?: never;
@@ -87,6 +82,7 @@ export default function Chat({
   playgroundThreadId,
   isFirstSession = false,
   isScrollEnabled = true,
+  hasFreePremiumDays = false,
 }: ChatProps) {
   const [inputText, setInputText] = useState('');
   const [isAitMessageLoading, setIsAitMessageLoading] = useState(true);
@@ -122,7 +118,9 @@ export default function Chat({
   const { setNotificationsDismissedCount, notificationsDismissedCount } =
     useNotificationStore();
 
-  const { isInitializing, isUserPremium, nameInDb } = useContext(AuthContext);
+  const { isInitializing, isUserPremium, nameInDb } = useAuth();
+
+  const hasPremiumAccess = isUserPremium || hasFreePremiumDays;
 
   const { scheduleInactivityNotification, cancelAllScheduledNotifications } =
     useNotifications();
@@ -138,7 +136,7 @@ export default function Chat({
       threadId: isPlayground ? playgroundThreadId : mainChatThreadId,
       initialNumItems: isPlayground
         ? ChatConfig.messageCountPerPage
-        : isUserPremium || isFirstSession
+        : hasPremiumAccess || isFirstSession
           ? ChatConfig.messageCountPerPage
           : sessionMessageCount,
     }),
@@ -146,7 +144,7 @@ export default function Chat({
       isPlayground,
       playgroundThreadId,
       mainChatThreadId,
-      isUserPremium,
+      hasPremiumAccess,
       isFirstSession,
       sessionMessageCount,
     ],
@@ -172,14 +170,18 @@ export default function Chat({
   };
 
   const handleLoadMore = useCallback(async () => {
-    if (!isUserPremium || status !== 'CanLoadMore' || isLoadingMoreRef.current)
+    if (
+      !hasPremiumAccess ||
+      status !== 'CanLoadMore' ||
+      isLoadingMoreRef.current
+    )
       return;
 
     isLoadingMoreRef.current = true;
 
     loadMore(ChatConfig.messageCountPerPage);
     isLoadingMoreRef.current = false;
-  }, [isUserPremium, loadMore, status]);
+  }, [hasPremiumAccess, loadMore, status]);
 
   useEffect(() => {
     setIsAitMessageLoading(isLoading);
@@ -190,12 +192,12 @@ export default function Chat({
     if (isPlayground) return;
 
     if (
-      !isUserPremium &&
-      sessionMessageCount > ChatConfig.freemiumMessageCount
+      !hasPremiumAccess &&
+      sessionMessageCount >= ChatConfig.freemiumMessageCount
     ) {
       loadMore(sessionMessageCount - uiMessages.length);
     }
-  }, [sessionMessageCount, isPlayground, isUserPremium, uiMessages.length]);
+  }, [sessionMessageCount, isPlayground, hasPremiumAccess, uiMessages.length]);
 
   useEffect(() => {
     if (
@@ -296,20 +298,10 @@ export default function Chat({
   const mapMessageToUI = (message: UIMessage, idx: number) => {
     // since the flatlist is inverted, last message is at index 0 and the first message is at the last index
     const isFirstMessage = idx === uiMessages.length - 1;
-    const isSecondMessage = idx === uiMessages.length - 2;
     const prevMessage = reversed[idx + 1] ?? null;
 
     if (showUnlockHistory) {
       if (isFirstMessage) {
-        return (
-          <Message
-            className="opacity-5"
-            key={message.key}
-            message={message}
-            data-message-id={message.key}
-          />
-        );
-      } else if (isSecondMessage) {
         return (
           <View className="mb-12 flex items-center justify-center">
             <Message
@@ -405,13 +397,15 @@ export default function Chat({
       }
 
       const canLoadMore =
-        isUserPremium && status === 'CanLoadMore' && !isLoadingMoreRef.current;
+        hasPremiumAccess &&
+        status === 'CanLoadMore' &&
+        !isLoadingMoreRef.current;
 
       if (distanceFromTop < ChatConfig.flatListVerticalOffset && canLoadMore) {
         handleLoadMore();
       }
     },
-    [handleLoadMore, isUserPremium, status],
+    [handleLoadMore, hasPremiumAccess, status],
   );
 
   const handleContentSizeChange = useCallback(() => {
@@ -440,7 +434,7 @@ export default function Chat({
         message: inputText,
       });
     } else {
-      if (!isUserPremium) {
+      if (!hasPremiumAccess) {
         setSessionMessageCount(prev => prev + 2);
       }
 
@@ -476,9 +470,9 @@ export default function Chat({
 
   const showUnlockHistory =
     !isPlayground &&
-    !isUserPremium &&
+    !hasPremiumAccess &&
     !isFirstSession &&
-    reversed.length > ChatConfig.freemiumMessageCount - 1;
+    reversed.length >= ChatConfig.freemiumMessageCount - 1;
 
   return (
     <SafeAreaView

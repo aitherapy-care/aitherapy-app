@@ -117,10 +117,7 @@ export default function Index() {
   useEffect(() => {
     if (!usageStats || !usageStats?.lastDayMessages) return;
 
-    setIsFirstSession(
-      usageStats.totalMessages < 2 ||
-        (usageStats.totalMessages < 6 && !!usageStats.playgroundMessages),
-    );
+    setIsFirstSession(usageStats.totalMessages < 3);
 
     if (
       !user ||
@@ -177,6 +174,7 @@ export default function Index() {
           mainChatThreadId={mainChatThreadId}
           isFirstSession={isFirstSession}
           isScrollEnabled={!showSignupOverlay}
+          hasFreePremiumDays={hasFreePremiumDays}
         />
       ) : null}
 
