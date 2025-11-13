@@ -37,14 +37,14 @@ const config: AppJSONConfig = {
   expo: {
     name: getAppName(),
     slug: 'aitherapy',
-    version: '1.3.1',
+    version: '1.3.2',
     orientation: 'portrait',
     icon: './assets/images/icon.png',
     scheme: 'aitherapy',
     userInterfaceStyle: 'automatic',
     newArchEnabled: true,
     ios: {
-      buildNumber: '1301',
+      buildNumber: '1302',
       supportsTablet: true,
       bundleIdentifier: getUniqueIdentifier('ios'),
       googleServicesFile:
@@ -57,7 +57,7 @@ const config: AppJSONConfig = {
       },
     },
     android: {
-      versionCode: 40,
+      versionCode: 41,
       adaptiveIcon: {
         foregroundImage: './assets/images/adaptive-icon.png',
         backgroundColor: '#ffffff',
