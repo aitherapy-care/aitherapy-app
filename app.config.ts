@@ -91,6 +91,7 @@ const config: AppJSONConfig = {
         'com.android.vending.BILLING',
         'android.permission.SCHEDULE_EXACT_ALARM',
       ],
+      blockedPermissions: ['com.google.android.gms.permission.AD_ID'],
     },
     web: {
       bundler: 'metro',
