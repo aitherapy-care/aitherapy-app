@@ -18,6 +18,8 @@ export type UserState = {
   userPlaygroundMessages: string[];
   askedNotificationPermission: boolean;
   subscriptionManagementURL: string | null;
+  referralCode: string;
+  inviterReferralCode: string;
   loginMethods: LoginMethod[];
   playgroundThreadId: string;
   mainChatThreadId: string;
@@ -35,6 +37,8 @@ export type UserActions = {
   setSubscriptionManagementURL: (
     subscriptionManagementURL: string | null,
   ) => void;
+  setReferralCode: (code: string) => void;
+  setInviterReferralCode: (code: string) => void;
   setLoginMethods: (loginMethod: LoginMethod[]) => void;
   setPlaygroundThreadId: (threadId: string) => void;
   setMainChatThreadId: (threadId: string) => void;
@@ -51,6 +55,8 @@ export const initialState: UserState = {
   askedNotificationPermission: false,
   playgroundLimitReachedDate: null,
   subscriptionManagementURL: '',
+  referralCode: '',
+  inviterReferralCode: '',
   loginMethods: [],
   mainChatThreadId: '',
   playgroundThreadId: '',
@@ -82,6 +88,9 @@ export const useUserStore = create<UserStore>()(
       ) => set(() => ({ subscriptionManagementURL })),
       setLoginMethods: (loginMethods: LoginMethod[]) =>
         set(() => ({ loginMethods })),
+      setReferralCode: (code: string) => set(() => ({ referralCode: code })),
+      setInviterReferralCode: (code: string) =>
+        set(() => ({ inviterReferralCode: code })),
       setPlaygroundThreadId: (threadId: string) =>
         set(() => ({ playgroundThreadId: threadId })),
       setMainChatThreadId: (threadId: string) =>

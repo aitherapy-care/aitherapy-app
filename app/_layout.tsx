@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator } from 'react-native';
+import appsFlyer from 'react-native-appsflyer';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import {
@@ -20,8 +21,10 @@ import Header from '@components/Header/Header';
 import './global.css';
 import '../globals';
 import { ConvexClientProvider } from '@/providers/ConvexClientProvider';
+import { useUserStore } from '@/store/userStore';
 
 if (__DEV__) {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   require('../ReactotronConfig');
 }
 
@@ -30,6 +33,8 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [isInitializing, setIsInitializing] = useState(true);
+
+  const { setInviterReferralCode } = useUserStore();
 
   const [fontsLoaded, error] = useFonts({
     'Poppins-Bold': require('../assets/fonts/Poppins-Bold.ttf'),
@@ -45,6 +50,41 @@ export default function RootLayout() {
       SplashScreen.hideAsync();
     }
   }, [fontsLoaded, error, isInitializing]);
+
+  useEffect(() => {
+    appsFlyer.initSdk(
+      {
+        devKey: process.env.APPSFLYER_DEV_KEY! || '79bN3LsCqxV7Lo5tCUty3L',
+        appId: process.env.EXPO_PUBLIC_IOS_APP_ID,
+        isDebug: process.env.APP_VARIANT! !== 'production',
+        onInstallConversionDataListener: true,
+        onDeepLinkListener: true,
+      },
+      result => {
+        console.log('AppsFlyer SDK initialized:', result);
+      },
+      error => {
+        console.error('AppsFlyer SDK init error:', error);
+      },
+    );
+
+    const removeInstallListener = appsFlyer.onInstallConversionData(res => {
+      if (!res?.data?.ref) return;
+
+      setInviterReferralCode(res.data.ref);
+    });
+
+    const removeDeepLinkListener = appsFlyer.onDeepLink(res => {
+      if (!res?.data?.ref) return;
+
+      setInviterReferralCode(res.data.ref);
+    });
+
+    return () => {
+      removeInstallListener();
+      removeDeepLinkListener();
+    };
+  }, []);
 
   if (!fontsLoaded && !error) return <ActivityIndicator />;
 

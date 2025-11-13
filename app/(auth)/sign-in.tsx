@@ -63,7 +63,10 @@ export default function Signin() {
 
     try {
       setIsPending(true);
-      await signInUserWithEmailAndPassword(emailValue, passwordValue);
+      await signInUserWithEmailAndPassword({
+        email: emailValue,
+        password: passwordValue,
+      });
     } catch (error: any) {
       const errorValue = `${error.message}`
         .split(' ')[2]

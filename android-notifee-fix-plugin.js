@@ -13,7 +13,7 @@ module.exports = expoConfig => {
   return withProjectBuildGradle(expoConfig, async config => {
     const { contents } = generateCode.mergeContents({
       newSrc: notifeeAndroidWorkaroundCode,
-      tag: 'notifieeAndroidWorkaround',
+      tag: 'notifeeAndroidWorkaround',
       src: config.modResults.contents,
       anchor: /maven\s*\{\s*url\s*'https:\/\/www\.jitpack\.io'\s*\}/,
       comment: '//',

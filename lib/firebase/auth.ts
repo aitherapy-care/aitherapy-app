@@ -3,6 +3,8 @@ import Purchases from 'react-native-purchases';
 import { fetch as expoFetch } from 'expo/fetch';
 import * as AppleAuthentication from 'expo-apple-authentication';
 
+import { ConvexHttpClient } from 'convex/browser';
+
 import * as ExpoGoogleAuthentication from '@heartbot/expo-google-authentication';
 import ReactNativeAsyncStorage from '@react-native-async-storage/async-storage';
 import {
@@ -32,15 +34,64 @@ import type { LoginMethod } from '@store/userStore';
 
 import { firebaseApp } from './firebase';
 import { setUserDocument } from './firestore';
+import { api } from '@/convex/_generated/api';
 
 export const auth = initializeAuth(firebaseApp, {
   persistence: getReactNativePersistence(ReactNativeAsyncStorage),
 });
+const convexClient = new ConvexHttpClient(process.env.EXPO_PUBLIC_CONVEX_URL!);
 
-export async function signInUserWithEmailAndPassword(
-  email: string,
-  password: string,
+export async function checkAndSetMissingReferralCodeForUser(
+  uid: string,
+  idToken: string,
 ) {
+  convexClient.setAuth(idToken);
+
+  const userReferralCodeData = await convexClient.query(
+    api.referralCodes.getReferralCodeOfUser,
+    { userId: uid },
+  );
+
+  if (!userReferralCodeData) {
+    await convexClient.mutation(api.referralCodes.createUniqueReferralCode, {
+      userId: uid,
+      fingerprint: '',
+    });
+  }
+}
+
+export async function rewardReferral(
+  inviterReferralCode: string,
+  referralClaimedAtUTCHour: number,
+) {
+  const referralCodeData = await convexClient.query(
+    api.referralCodes.getReferralCodeData,
+    { referralCode: inviterReferralCode },
+  );
+
+  if (!referralCodeData) {
+    console.error('No user found to reward with this referral code');
+
+    return;
+  }
+
+  await convexClient.mutation(
+    api.freePremiumDays.rewardUserWithAFreePremiumDay,
+    {
+      fingerprint: '',
+      userId: referralCodeData.userId,
+      utcHourForFreePremiumExpiration: referralClaimedAtUTCHour,
+    },
+  );
+}
+
+export async function signInUserWithEmailAndPassword({
+  email,
+  password,
+}: {
+  email: string;
+  password: string;
+}) {
   try {
     await signInWithEmailAndPassword(auth, email, password);
 
@@ -48,6 +99,8 @@ export async function signInUserWithEmailAndPassword(
 
     const { uid } = auth.currentUser;
     const idToken = await auth.currentUser?.getIdToken();
+
+    await checkAndSetMissingReferralCodeForUser(uid, idToken);
 
     await setUserDocument(uid, { lastLogin: new Date() });
 
@@ -57,11 +110,19 @@ export async function signInUserWithEmailAndPassword(
   }
 }
 
-export async function signUpUserWithEmailAndPassword(
-  email: string,
-  password: string,
-  name: string,
-) {
+export async function signUpUserWithEmailAndPassword({
+  email,
+  name,
+  password,
+  inviterReferralCode,
+  referralClaimedAtUTCHour,
+}: {
+  email: string;
+  password: string;
+  name: string;
+  inviterReferralCode?: string;
+  referralClaimedAtUTCHour?: number;
+}) {
   if (!email || !password) throw new Error('Email and password are required');
 
   try {
@@ -72,6 +133,13 @@ export async function signUpUserWithEmailAndPassword(
     );
     const idToken = await user.getIdToken();
 
+    convexClient.setAuth(idToken);
+
+    await convexClient.mutation(api.referralCodes.createUniqueReferralCode, {
+      fingerprint: '',
+      userId: user.uid,
+    });
+
     await setUserDocument(user.uid, {
       email,
       name,
@@ -79,6 +147,16 @@ export async function signUpUserWithEmailAndPassword(
       signupDate: serverTimestamp(),
       signupMethods: arrayUnion('emailAndPassword'),
     });
+
+    if (
+      !inviterReferralCode ||
+      !inviterReferralCode?.length ||
+      referralClaimedAtUTCHour === undefined
+    ) {
+      return idToken;
+    }
+
+    await rewardReferral(inviterReferralCode, referralClaimedAtUTCHour);
 
     return idToken;
   } catch (error) {

@@ -11,7 +11,7 @@ import RestorePurchasesModal from './RestorePurchasesModal';
 
 export default function SubscribeFooter() {
   const { setRestorePurchasesModalState } = useUserStore();
-  const { setIsUserSubscribed } = useAuth();
+  const { setIsUserPremium } = useAuth();
 
   const handleRestorePress = async () => {
     setRestorePurchasesModalState('pending');
@@ -22,7 +22,7 @@ export default function SubscribeFooter() {
 
       if (hasActivePurchases) {
         setRestorePurchasesModalState('success');
-        setIsUserSubscribed(true);
+        setIsUserPremium(true);
       } else {
         setRestorePurchasesModalState('failure');
       }

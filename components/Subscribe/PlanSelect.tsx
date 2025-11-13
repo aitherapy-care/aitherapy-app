@@ -33,7 +33,7 @@ export default function PlanSelect({ subscriptionRequired }: PlanSelectProps) {
   const [isInitializing, setIsInitializing] = useState(true);
   const [offering, setOffering] = useState<PurchasesOffering | null>(null);
 
-  const { refreshUserSubscribed, isUserSubscribed } = useContext(AuthContext);
+  const { refreshUserSubscribed, isUserPremium } = useContext(AuthContext);
 
   const router = useRouter();
 
@@ -84,10 +84,10 @@ export default function PlanSelect({ subscriptionRequired }: PlanSelectProps) {
   }, []);
 
   useEffect(() => {
-    if (!isUserSubscribed) return;
+    if (!isUserPremium) return;
 
     router.dismiss();
-  }, [isUserSubscribed, router]);
+  }, [isUserPremium, router]);
 
   if (isInitializing) {
     return (

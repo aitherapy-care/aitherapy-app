@@ -7,6 +7,7 @@ import {
   Text,
   View,
 } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -23,7 +24,6 @@ import AuthTextInput, {
 } from '../AuthTextInput/AuthTextInput';
 import GoogleAuthButton from '../GoogleAuthButton/GoogleAuthButton';
 import type { Mode } from '@/app';
-import { ScrollView } from 'react-native-gesture-handler';
 
 type LoginOverlayProps = {
   setMode: Dispatch<SetStateAction<Mode>>;
@@ -61,7 +61,10 @@ export default function LoginOverlay({ setMode }: LoginOverlayProps) {
     setIsPending(true);
 
     try {
-      await signInUserWithEmailAndPassword(emailValue, passwordValue);
+      await signInUserWithEmailAndPassword({
+        email: emailValue,
+        password: passwordValue,
+      });
     } catch (error: any) {
       setIsPending(false);
 

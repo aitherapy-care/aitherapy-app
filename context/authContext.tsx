@@ -15,12 +15,16 @@ import { fetch as expoFetch } from 'expo/fetch';
 
 import { storeCookies } from '@utils';
 import type { NextOrObserver, User } from 'firebase/auth';
+import { onSnapshot } from 'firebase/firestore';
 
 import { onUserAuthStateChanged } from '@lib/firebase/auth';
-import { getUserDocumentByUserId } from '@lib/firebase/firestore';
+import {
+  getUserDocumentByUserId,
+  getUserDocumentReferenceByUserId,
+} from '@lib/firebase/firestore';
 
-import { type LoginMethod, useUserStore } from '@store/userStore';
 import { useAppDataStore } from '@store/appDataStore';
+import { type LoginMethod, useUserStore } from '@store/userStore';
 
 type AuthContextProps = {
   isInitializing: boolean;
@@ -32,21 +36,21 @@ export type AuthContextType = {
   isInitializing: boolean;
   isLoading: boolean;
   isAuthenticated: boolean;
-  isUserSubscribed: boolean;
+  isUserPremium: boolean;
   chatHistory: string;
   nameInDb: string;
   refreshUserSubscribed: () => void;
-  setIsUserSubscribed: Dispatch<SetStateAction<boolean>>;
+  setIsUserPremium: Dispatch<SetStateAction<boolean>>;
 };
 
 export const AuthContext = createContext<AuthContextType>({
   isInitializing: true,
-  isUserSubscribed: false,
+  isUserPremium: false,
   user: null,
   chatHistory: '',
   nameInDb: '',
   refreshUserSubscribed: () => {},
-  setIsUserSubscribed: () => {},
+  setIsUserPremium: () => {},
   isAuthenticated: false,
   isLoading: true,
 });
@@ -59,7 +63,7 @@ export default function AuthProvider({
   setIsInitializing,
 }: AuthContextProps) {
   const [user, setUser] = useState<User | null>(null);
-  const [isUserSubscribed, setIsUserSubscribed] = useState(false);
+  const [isUserPremium, setIsUserPremium] = useState(false);
   const [chatHistory, setChatHistory] = useState('');
   const [nameInDb, setNameInDb] = useState('');
 
@@ -67,7 +71,7 @@ export default function AuthProvider({
   const { setHasAlreadyRedirectedToSubscribe } = useAppDataStore();
 
   const clean = () => {
-    setIsUserSubscribed(false);
+    setIsUserPremium(false);
     setChatHistory('');
     setNameInDb('');
   };
@@ -89,10 +93,10 @@ export default function AuthProvider({
     const { customerInfo } = await Purchases.logIn(user.uid);
 
     if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {
-      setIsUserSubscribed(true);
+      setIsUserPremium(true);
       setSubscriptionManagementURL(customerInfo.managementURL);
     } else {
-      setIsUserSubscribed(false);
+      setIsUserPremium(false);
     }
   };
 
@@ -103,10 +107,10 @@ export default function AuthProvider({
       const customerInfo = await Purchases.getCustomerInfo();
 
       if (typeof customerInfo.entitlements.active['Premium'] !== 'undefined') {
-        setIsUserSubscribed(true);
+        setIsUserPremium(true);
         setSubscriptionManagementURL(customerInfo.managementURL);
       } else {
-        setIsUserSubscribed(false);
+        setIsUserPremium(false);
       }
     } catch (err: unknown) {
       Toast.show({
@@ -161,10 +165,29 @@ export default function AuthProvider({
   };
 
   useEffect(() => {
-    const subscriber = onUserAuthStateChanged(handleAuthStateChanged);
+    const unsubscribe = onUserAuthStateChanged(handleAuthStateChanged);
 
-    return subscriber;
+    return unsubscribe;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (!user?.uid) return;
+
+    const userDocReference = getUserDocumentReferenceByUserId(user.uid);
+
+    const unsubscribe = onSnapshot(userDocReference, docSnapshot => {
+      const data = docSnapshot.data();
+
+      if (!data) return;
+
+      if (isUserPremium !== !!data.isSubscriptionActive) {
+        setIsUserPremium(!!data.isSubscriptionActive);
+      }
+    });
+
+    return unsubscribe;
+  }, [isUserPremium, user?.uid]);
 
   return (
     <AuthContext.Provider
@@ -173,8 +196,8 @@ export default function AuthProvider({
         isLoading: isInitializing,
         isAuthenticated: !!user,
         user,
-        isUserSubscribed,
-        setIsUserSubscribed,
+        isUserPremium: isUserPremium,
+        setIsUserPremium: setIsUserPremium,
         refreshUserSubscribed,
         chatHistory,
         nameInDb,

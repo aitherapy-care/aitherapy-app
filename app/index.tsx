@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ActivityIndicator, Keyboard } from 'react-native';
 
 import { useRouter } from 'expo-router';
@@ -27,7 +27,7 @@ export default function Index() {
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
   const [isFirstSession, setIsFirstSession] = useState(false);
 
-  const { user, isUserSubscribed, isInitializing } = useAuth();
+  const { user, isUserPremium, isInitializing } = useAuth();
 
   const {
     aitPlaygroundMessages,
@@ -38,6 +38,7 @@ export default function Index() {
     playgroundThreadId,
     setMainChatThreadId,
     setPlaygroundThreadId,
+    setReferralCode,
   } = useUserStore();
 
   const { hasAlreadyRedirectedToSubscribe } = useAppDataStore();
@@ -47,6 +48,18 @@ export default function Index() {
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user?.uid });
   const createPlaygroundThread = useMutation(api.chat.createPlaygroundThread);
   const createOrGetMainChatThread = useMutation(api.chat.createOrGetUserThread);
+  console.log('user?.uid :>> ', user?.uid);
+  const referralCode = useQuery(api.referralCodes.getReferralCodeOfUser, {
+    userId: user?.uid,
+  });
+  console.log('referralCode :>> ', referralCode);
+  const freePremiumData = useQuery(
+    api.freePremiumDays.getFreePremiumDaysOfUser,
+    { userId: user?.uid },
+  );
+
+  const hasFreePremiumDays =
+    (freePremiumData?.remainingFreePremiumDayCount ?? 0) > 0;
 
   const getMainChatThreadIdAndSet = async () => {
     setIsPending(true);
@@ -95,7 +108,6 @@ export default function Index() {
   useEffect(() => {
     if (user) {
       getMainChatThreadIdAndSet();
-
       return;
     }
 
@@ -114,8 +126,9 @@ export default function Index() {
 
     if (
       !user ||
-      isUserSubscribed ||
-      usageStats.lastDayMessages < FREE_MESSAGE_COUNT
+      isUserPremium ||
+      usageStats.lastDayMessages < FREE_MESSAGE_COUNT ||
+      hasFreePremiumDays
     ) {
       setSubscriptionRequired(false);
 
@@ -134,7 +147,13 @@ export default function Index() {
         params: { autoRedirected: 'true' },
       });
     }
-  }, [usageStats?.lastDayMessages, isUserSubscribed]);
+  }, [usageStats?.lastDayMessages, isUserPremium, hasFreePremiumDays]);
+
+  useEffect(() => {
+    if (!referralCode) return;
+
+    setReferralCode(referralCode.code);
+  }, [referralCode?.code]);
 
   const showSignupOverlay =
     !isInitializing &&

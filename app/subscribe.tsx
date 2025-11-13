@@ -14,15 +14,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useLocalSearchParams, useRouter } from 'expo-router';
 
-import { useAppDataStore } from '@store/appDataStore';
-
+import Ionicons from '@expo/vector-icons/Ionicons';
 import avatarOne from '@images/userReviews/avatar-1.png';
 import avatarTwo from '@images/userReviews/avatar-2.png';
 import avatarThree from '@images/userReviews/avatar-3.png';
 import avatarFour from '@images/userReviews/avatar-4.png';
 import avatarFive from '@images/userReviews/avatar-5.png';
 import { History, Infinity, X } from 'lucide-react-native';
-import Ionicons from '@expo/vector-icons/Ionicons';
+
+import { useAppDataStore } from '@store/appDataStore';
 
 import { paywallCopy } from '@components/Subscribe/config';
 import PlanSelect from '@components/Subscribe/PlanSelect';
@@ -104,7 +104,7 @@ export default function Subscribe() {
             </Text>
           </View>
           <View className="flex flex-col gap-2">
-            <Text className="text-center text-pretty font-poppins-semibold text-lg text-black sm:text-xl">
+            <Text className="text-pretty text-center font-poppins-semibold text-lg text-black sm:text-xl">
               {paywallConfig.headline}
             </Text>
             <Text className="text-balance px-6 text-center font-poppins-medium text-sm leading-6 text-black sm:text-base">

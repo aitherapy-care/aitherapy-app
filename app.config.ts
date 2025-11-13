@@ -75,11 +75,20 @@ const config: AppJSONConfig = {
           data: [
             {
               scheme: 'https',
-              host: 'www.aitherapy.care',
+              host: '*.aitherapy.care',
               path: '/',
             },
           ],
           category: ['BROWSABLE', 'DEFAULT'],
+        },
+        {
+          action: 'VIEW',
+          autoVerify: true,
+          category: ['DEFAULT', 'BROWSABLE'],
+          data: {
+            scheme: 'https',
+            host: 'aitherapy.onelink.me',
+          },
         },
       ],
       package: getUniqueIdentifier(),
@@ -96,6 +105,7 @@ const config: AppJSONConfig = {
     plugins: [
       'expo-router',
       'expo-apple-authentication',
+      'expo-localization',
       [
         '@heartbot/expo-google-authentication',
         {
@@ -121,6 +131,20 @@ const config: AppJSONConfig = {
             targetSdkVersion: 35,
             buildToolsVersion: '35.0.0',
           },
+        },
+      ],
+      [
+        'expo-secure-store',
+        {
+          configureAndroidBackup: true,
+        },
+      ],
+      ['./android-appsflyer-plugin'],
+      [
+        'react-native-appsflyer',
+        {
+          appsFlyerDevKey: process.env.APPSFLYER_DEV_KEY,
+          appId: process.env.EXPO_PUBLIC_IOS_APP_ID,
         },
       ],
       ['./android-manifest-plugin'],

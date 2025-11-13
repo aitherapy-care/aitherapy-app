@@ -3,8 +3,19 @@ import Toast from 'react-native-toast-message';
 
 import * as ExpoGoogleAuthentication from '@heartbot/expo-google-authentication';
 import { GoogleAuthProvider } from 'firebase/auth';
+import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
-import { signInUserWithCredential } from '@lib/firebase/auth';
+import {
+  checkAndSetMissingReferralCodeForUser,
+  rewardReferral,
+  signInUserWithCredential,
+} from '@lib/firebase/auth';
+import {
+  getUserDocumentByUserId,
+  setUserDocument,
+} from '@lib/firebase/firestore';
+
+import { useUserStore } from '@store/userStore';
 
 import GoogleLogoSvg from '@assets/images/google-auth.svg';
 
@@ -26,13 +37,58 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
     });
   }
 
+  const { playgroundThreadId, inviterReferralCode } = useUserStore();
+
   const handlePress = async () => {
     try {
       const user = await ExpoGoogleAuthentication.login();
 
       const googleCredential = GoogleAuthProvider.credential(user.idToken);
 
-      await signInUserWithCredential(googleCredential);
+      const {
+        user: { email, getIdToken, uid },
+      } = await signInUserWithCredential(googleCredential);
+
+      if (!email) return;
+
+      const idToken = (await getIdToken()) || '';
+
+      await checkAndSetMissingReferralCodeForUser(uid, idToken);
+
+      const userSnapshot = await getUserDocumentByUserId(uid);
+      const userData = userSnapshot.data();
+
+      if (userSnapshot.exists() && userData) {
+        setUserDocument(uid, {
+          email,
+          lastLogin: serverTimestamp(),
+          signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
+          signupMethods: userSnapshot.exists()
+            ? arrayUnion('google')
+            : ['google'],
+          playgroundThreadId,
+        });
+
+        return idToken;
+      }
+
+      setUserDocument(uid, {
+        email,
+        lastLogin: serverTimestamp(),
+        signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
+        signupMethods: userSnapshot.exists()
+          ? arrayUnion('google')
+          : ['google'],
+        playgroundThreadId,
+      });
+
+      if (!inviterReferralCode || !inviterReferralCode?.length) {
+        return;
+      }
+
+      const referralClaimedAtUTCHour = new Date().getUTCHours();
+
+      await rewardReferral(inviterReferralCode, referralClaimedAtUTCHour);
     } catch (error: unknown) {
       const { code, message } = error as { code: string; message: string };
 
@@ -78,7 +134,7 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
   return (
     <Pressable
-      className={`flex h-12 w-full flex-row items-center justify-center gap-2 rounded-full ${whiteText ? 'bg-primary active:opacity-90' : 'bg-white active:bg-slate-200'} px-8 py-2`}
+      className={`flex h-14 w-full flex-row items-center justify-center gap-2 rounded-full ${whiteText ? 'bg-primary active:opacity-90' : 'bg-white active:bg-slate-200'} px-8 py-2`}
       onPress={handlePress}
     >
       <GoogleLogoSvg width={24} height={24} />

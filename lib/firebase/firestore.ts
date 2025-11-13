@@ -13,7 +13,7 @@ import type { FirebaseUser } from './types';
 
 const db = getFirestore(firebaseApp);
 
-const getUserDocumentReferenceByUserId = (
+export const getUserDocumentReferenceByUserId = (
   uid: string,
 ): DocumentReference<FirebaseUser> =>
   doc(db, `users`, uid) as DocumentReference<FirebaseUser>;

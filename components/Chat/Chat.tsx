@@ -26,6 +26,7 @@ import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { getLocales } from 'expo-localization';
 import { Link, useRootNavigationState } from 'expo-router';
 
 import { useAction, useMutation } from 'convex/react';
@@ -96,8 +97,9 @@ export default function Chat({
   );
 
   const { routes } = useRootNavigationState();
-
   const isTopScreen = routes.length === 1;
+
+  const deviceLanguage = getLocales()[0].languageCode;
 
   const messagesRef = useRef<FlatList>(null);
   const dateHighlighterVisibilityTimeoutRef = useRef<ReturnType<
@@ -120,8 +122,7 @@ export default function Chat({
   const { setNotificationsDismissedCount, notificationsDismissedCount } =
     useNotificationStore();
 
-  const { isInitializing, isUserSubscribed, nameInDb } =
-    useContext(AuthContext);
+  const { isInitializing, isUserPremium, nameInDb } = useContext(AuthContext);
 
   const { scheduleInactivityNotification, cancelAllScheduledNotifications } =
     useNotifications();
@@ -137,7 +138,7 @@ export default function Chat({
       threadId: isPlayground ? playgroundThreadId : mainChatThreadId,
       initialNumItems: isPlayground
         ? ChatConfig.messageCountPerPage
-        : isUserSubscribed || isFirstSession
+        : isUserPremium || isFirstSession
           ? ChatConfig.messageCountPerPage
           : sessionMessageCount,
     }),
@@ -145,7 +146,7 @@ export default function Chat({
       isPlayground,
       playgroundThreadId,
       mainChatThreadId,
-      isUserSubscribed,
+      isUserPremium,
       isFirstSession,
       sessionMessageCount,
     ],
@@ -171,18 +172,14 @@ export default function Chat({
   };
 
   const handleLoadMore = useCallback(async () => {
-    if (
-      !isUserSubscribed ||
-      status !== 'CanLoadMore' ||
-      isLoadingMoreRef.current
-    )
+    if (!isUserPremium || status !== 'CanLoadMore' || isLoadingMoreRef.current)
       return;
 
     isLoadingMoreRef.current = true;
 
     loadMore(ChatConfig.messageCountPerPage);
     isLoadingMoreRef.current = false;
-  }, [isUserSubscribed, loadMore, status]);
+  }, [isUserPremium, loadMore, status]);
 
   useEffect(() => {
     setIsAitMessageLoading(isLoading);
@@ -193,20 +190,22 @@ export default function Chat({
     if (isPlayground) return;
 
     if (
-      !isUserSubscribed &&
+      !isUserPremium &&
       sessionMessageCount > ChatConfig.freemiumMessageCount
     ) {
       loadMore(sessionMessageCount - uiMessages.length);
     }
-  }, [sessionMessageCount, isPlayground, isUserSubscribed, uiMessages.length]);
+  }, [sessionMessageCount, isPlayground, isUserPremium, uiMessages.length]);
 
   useEffect(() => {
+    console.log('status :>> ', status);
     if (
       isInitializing ||
       isSignupRequired ||
       isSubscriptionRequired ||
       !isScrollEnabled ||
-      status === 'LoadingFirstPage'
+      status === 'LoadingFirstPage' ||
+      status === 'LoadingMore'
     )
       return;
 
@@ -219,6 +218,8 @@ export default function Chat({
 
     if (!shouldSendGreetingMessage) return;
 
+    console.log('here1');
+
     if (isPlayground) {
       sendPlaygroundMessage({ threadId: threadConfig.threadId, message: '' });
     } else {
@@ -228,6 +229,7 @@ export default function Chat({
         userName: nameInDb,
         userTimezoneOffset,
         isFirstSession,
+        userLanguage: deviceLanguage,
       });
     }
     scrollToBottom();
@@ -406,15 +408,13 @@ export default function Chat({
       }
 
       const canLoadMore =
-        isUserSubscribed &&
-        status === 'CanLoadMore' &&
-        !isLoadingMoreRef.current;
+        isUserPremium && status === 'CanLoadMore' && !isLoadingMoreRef.current;
 
       if (distanceFromTop < ChatConfig.flatListVerticalOffset && canLoadMore) {
         handleLoadMore();
       }
     },
-    [handleLoadMore, isUserSubscribed, status],
+    [handleLoadMore, isUserPremium, status],
   );
 
   const handleContentSizeChange = useCallback(() => {
@@ -443,7 +443,7 @@ export default function Chat({
         message: inputText,
       });
     } else {
-      if (!isUserSubscribed) {
+      if (!isUserPremium) {
         setSessionMessageCount(prev => prev + 2);
       }
 
@@ -452,6 +452,7 @@ export default function Chat({
         threadId: threadConfig.threadId,
         userName: nameInDb,
         userTimezoneOffset,
+        userLanguage: deviceLanguage,
       });
     }
 
@@ -478,7 +479,7 @@ export default function Chat({
 
   const showUnlockHistory =
     !isPlayground &&
-    !isUserSubscribed &&
+    !isUserPremium &&
     !isFirstSession &&
     reversed.length > ChatConfig.freemiumMessageCount - 1;
 
@@ -496,7 +497,7 @@ export default function Chat({
           <Animated.Text
             entering={FadeIn.duration(300)}
             exiting={FadeOut.duration(300)}
-            className="backdrop-blur-xs absolute top-20 z-20 w-fit self-center justify-self-center rounded-full bg-primary-light/90 px-3 py-1 font-poppins-semibold text-sm text-neutral-700"
+            className="backdrop-blur-xs absolute top-12 z-20 w-fit self-center justify-self-center rounded-full bg-primary-light/90 px-3 py-1 font-poppins-semibold text-sm text-neutral-700"
           >
             {visibleDate}
           </Animated.Text>
@@ -510,8 +511,8 @@ export default function Chat({
           enabled={isScrollEnabled}
         >
           <FlatList
-            className="flex-1 py-2"
-            contentContainerClassName="flex-col px-6 gap-4 min-h-full py-8 justify-start"
+            className="flex-1"
+            contentContainerClassName="flex-col px-6 gap-4 min-h-full py-4 justify-start"
             ListFooterComponent={() => <View className="h-px" />}
             data={reversed}
             inverted
@@ -582,9 +583,9 @@ export default function Chat({
           </View>
         </KeyboardAvoidingView>
         {!isSubscriptionRequired ? (
-          <View className="shrink">
+          <View className="mt-2 shrink">
             <Text
-              className={`mx-6 text-pretty font-poppins text-xs ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} sm:text-sm`}
+              className={`mx-6 text-pretty text-center font-poppins text-[9px] leading-3 ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} sm:text-sm`}
             >
               Aitherapy uses{' '}
               <Link
@@ -593,7 +594,8 @@ export default function Chat({
               >
                 CBT techniques
               </Link>{' '}
-              to help you manage thoughts and emotions.
+              to help you manage thoughts and emotions. Your chats are private
+              and protected with HIPAA safeguards.
             </Text>
           </View>
         ) : null}
