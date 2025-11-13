@@ -43,10 +43,6 @@ const config: AppJSONConfig = {
     scheme: 'aitherapy',
     userInterfaceStyle: 'automatic',
     newArchEnabled: true,
-    notification: {
-      icon: './assets/images/ait-logo.png',
-      color: '#3664FD',
-    },
     ios: {
       buildNumber: '1301',
       supportsTablet: true,
