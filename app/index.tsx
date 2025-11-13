@@ -48,11 +48,9 @@ export default function Index() {
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user?.uid });
   const createPlaygroundThread = useMutation(api.chat.createPlaygroundThread);
   const createOrGetMainChatThread = useMutation(api.chat.createOrGetUserThread);
-  console.log('user?.uid :>> ', user?.uid);
   const referralCode = useQuery(api.referralCodes.getReferralCodeOfUser, {
     userId: user?.uid,
   });
-  console.log('referralCode :>> ', referralCode);
   const freePremiumData = useQuery(
     api.freePremiumDays.getFreePremiumDaysOfUser,
     { userId: user?.uid },

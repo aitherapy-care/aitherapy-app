@@ -45,13 +45,15 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
       const googleCredential = GoogleAuthProvider.credential(user.idToken);
 
-      const {
-        user: { email, getIdToken, uid },
-      } = await signInUserWithCredential(googleCredential);
+      const signInResult = await signInUserWithCredential(googleCredential);
 
-      if (!email) return;
+      const { user: userResult } = signInResult;
 
-      const idToken = (await getIdToken()) || '';
+      const { email, getIdToken, uid } = userResult;
+
+      if (!email || !uid) return;
+
+      const idToken = await getIdToken();
 
       await checkAndSetMissingReferralCodeForUser(uid, idToken);
 

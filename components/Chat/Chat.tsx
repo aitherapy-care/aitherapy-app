@@ -198,7 +198,6 @@ export default function Chat({
   }, [sessionMessageCount, isPlayground, isUserPremium, uiMessages.length]);
 
   useEffect(() => {
-    console.log('status :>> ', status);
     if (
       isInitializing ||
       isSignupRequired ||
@@ -217,8 +216,6 @@ export default function Chat({
             FIFTEEN_MINUTES_IN_MS);
 
     if (!shouldSendGreetingMessage) return;
-
-    console.log('here1');
 
     if (isPlayground) {
       sendPlaygroundMessage({ threadId: threadConfig.threadId, message: '' });
@@ -371,7 +368,7 @@ export default function Chat({
     ({ viewableItems }: { viewableItems: ViewToken[] }) => {
       if (viewableItems.length > 0) {
         // Get the first (topmost) visible message
-        const topMessage = viewableItems[0].item;
+        const topMessage = viewableItems[viewableItems.length - 1].item;
         const date = formatDate(new Date(topMessage._creationTime));
         setVisibleDate(date);
         setIsDateVisible(true);
