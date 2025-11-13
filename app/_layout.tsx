@@ -54,7 +54,7 @@ export default function RootLayout() {
   useEffect(() => {
     appsFlyer.initSdk(
       {
-        devKey: process.env.APPSFLYER_DEV_KEY! || '79bN3LsCqxV7Lo5tCUty3L',
+        devKey: process.env.APPSFLYER_DEV_KEY!,
         appId: process.env.EXPO_PUBLIC_IOS_APP_ID,
         isDebug: process.env.APP_VARIANT! !== 'production',
         onInstallConversionDataListener: true,
