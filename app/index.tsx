@@ -117,7 +117,12 @@ export default function Index() {
   useEffect(() => {
     if (!usageStats || !usageStats?.lastDayMessages) return;
 
-    setIsFirstSession(usageStats.totalMessages < 3);
+    setIsFirstSession(
+      !!(
+        usageStats.totalMessages < 2 ||
+        (usageStats.totalMessages < 6 && usageStats.playgroundMessages)
+      ),
+    );
 
     if (
       !user ||
@@ -142,7 +147,12 @@ export default function Index() {
         params: { autoRedirected: 'true' },
       });
     }
-  }, [usageStats?.lastDayMessages, isUserPremium, hasFreePremiumDays]);
+  }, [
+    usageStats?.lastDayMessages,
+    usageStats?.totalMessages,
+    isUserPremium,
+    hasFreePremiumDays,
+  ]);
 
   useEffect(() => {
     if (!referralCode) return;

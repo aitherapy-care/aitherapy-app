@@ -48,6 +48,12 @@ export default function InviteModal({ isOpen, setIsOpen }: InviteModalProps) {
     if (Platform.OS === 'ios') {
       await Clipboard.setUrlAsync(inviteLink);
 
+      Toast.show({
+        type: 'success',
+        text1: 'Invitation link copied successfully!',
+        topOffset: 64,
+      });
+
       return;
     }
 

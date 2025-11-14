@@ -29,8 +29,8 @@ export type UserState = {
 };
 
 export type UserActions = {
-  receiveAitPlaygroundMessage: (message: string) => void;
-  receiveUserPlaygroundMessage: (message: string) => void;
+  receiveAitPlaygroundMessage: (messageId: string) => void;
+  receiveUserPlaygroundMessage: (messageId: string) => void;
   setPlaygroundLimitReached: (limitReached: number) => void;
   clearPlaygroundMessages: () => void;
   setAskedNotificationStatus: (asked: boolean) => void;
@@ -69,13 +69,17 @@ export const useUserStore = create<UserStore>()(
   persist(
     set => ({
       ...initialState,
-      receiveAitPlaygroundMessage: (message: string) =>
+      receiveAitPlaygroundMessage: (messageId: string) =>
         set(state => ({
-          aitPlaygroundMessages: [...state.aitPlaygroundMessages, message],
+          aitPlaygroundMessages: [
+            ...new Set([...state.aitPlaygroundMessages, messageId]),
+          ],
         })),
-      receiveUserPlaygroundMessage: (message: string) =>
+      receiveUserPlaygroundMessage: (messageId: string) =>
         set(state => ({
-          userPlaygroundMessages: [...state.userPlaygroundMessages, message],
+          userPlaygroundMessages: [
+            ...new Set([...state.userPlaygroundMessages, messageId]),
+          ],
         })),
       clearPlaygroundMessages: () =>
         set(() => ({ aitPlaygroundMessages: [], userPlaygroundMessages: [] })),

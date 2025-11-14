@@ -3,7 +3,12 @@ import Toast from 'react-native-toast-message';
 
 import * as AppleAuthentication from 'expo-apple-authentication';
 
-import { getAuth, OAuthProvider, signInWithCredential } from 'firebase/auth';
+import {
+  getAuth,
+  getIdTokenResult,
+  OAuthProvider,
+  signInWithCredential,
+} from 'firebase/auth';
 import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
 import {
@@ -42,13 +47,12 @@ export default function AppleAuthButton({
         idToken: appleAuthResult.identityToken || undefined,
       });
 
-      const {
-        user: { email, getIdToken, uid },
-      } = await signInWithCredential(getAuth(), appleCredential);
+      const { user } = await signInWithCredential(getAuth(), appleCredential);
+      const { email, uid } = user;
 
       if (!email) return;
 
-      const idToken = (await getIdToken()) || '';
+      const idToken = (await getIdTokenResult(user)).token || '';
 
       await checkAndSetMissingReferralCodeForUser(uid, idToken);
 
@@ -85,7 +89,11 @@ export default function AppleAuthButton({
 
       await rewardReferral(inviterReferralCode, referralClaimedAtUTCHour);
     } catch (err: unknown) {
-      if ((err as any).code !== 'ERR_REQUEST_CANCELED') {
+      if (
+        !['ERR_REQUEST_CANCELED', 'ERR_REQUEST_UNKNOWN'].includes(
+          (err as any).code,
+        )
+      ) {
         Toast.show({
           type: 'error',
           text1: 'Error',

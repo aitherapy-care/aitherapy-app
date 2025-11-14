@@ -101,6 +101,7 @@ export default function Chat({
   const dateHighlighterVisibilityTimeoutRef = useRef<ReturnType<
     typeof setTimeout
   > | null>(null);
+  const isInitialLoadRef = useRef(true);
   const isUserScrollingRef = useRef(false); // used to prevent automatical scrolling when the user is scrolling
   const isUserTouchingRef = useRef(false); // used to prevent automatical scrolling when the user is touching and holding
   const lastContentLength = useRef(0);
@@ -199,14 +200,17 @@ export default function Chat({
     }
   }, [sessionMessageCount, isPlayground, hasPremiumAccess, uiMessages.length]);
 
+  const canSendMessage =
+    !isInitializing &&
+    !isSignupRequired &&
+    !isSubscriptionRequired &&
+    isScrollEnabled;
+
   useEffect(() => {
     if (
-      isInitializing ||
-      isSignupRequired ||
-      isSubscriptionRequired ||
-      !isScrollEnabled ||
+      !canSendMessage ||
       status === 'LoadingFirstPage' ||
-      status === 'LoadingMore'
+      !isInitialLoadRef.current
     )
       return;
 
@@ -232,7 +236,8 @@ export default function Chat({
       });
     }
     scrollToBottom();
-  }, [status, lastMessage?.key]);
+    isInitialLoadRef.current = false;
+  }, [status, lastMessage]);
 
   useEffect(() => {
     if (!lastMessage) return;
@@ -303,7 +308,7 @@ export default function Chat({
     if (showUnlockHistory) {
       if (isFirstMessage) {
         return (
-          <View className="mb-12 flex items-center justify-center">
+          <View className="flex items-center justify-center">
             <Message
               className="opacity-5"
               key={message.key}
@@ -586,7 +591,14 @@ export default function Chat({
                 CBT techniques
               </Link>{' '}
               to help you manage thoughts and emotions. Your chats are private
-              and protected with HIPAA safeguards.
+              and protected with
+              <Link
+                href="https://www.aitherapy.care/data-privacy"
+                className="underline"
+              >
+                HIPAA safeguards
+              </Link>
+              .
             </Text>
           </View>
         ) : null}

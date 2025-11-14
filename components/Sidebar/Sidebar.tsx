@@ -131,10 +131,22 @@ export default function Sidebar({
     if (Platform.OS === 'ios') {
       await Clipboard.setUrlAsync(inviteLink);
 
+      Toast.show({
+        type: 'success',
+        text1: 'Invitation link copied successfully!',
+        topOffset: 64,
+      });
+
       return;
     }
 
     await Clipboard.setStringAsync(inviteLink);
+
+    Toast.show({
+      type: 'success',
+      text1: 'Invitation link copied successfully!',
+    });
+    console.log('toast shown');
   };
 
   const handleRequestClose = () => {
@@ -173,7 +185,6 @@ export default function Sidebar({
             }}
             className="block w-[70vw] max-w-[70vw] flex-col items-start gap-4 bg-white sm:w-[33vw] sm:max-w-[33vw]"
           >
-            <Toast />
             <Image source={aitLogo} className="h-[40px] w-[50px] self-center" />
             <Text
               numberOfLines={1}
@@ -275,6 +286,7 @@ export default function Sidebar({
           </Animated.View>
         </Animated.View>
       </Pressable>
+      <Toast />
     </Modal>
   );
 }

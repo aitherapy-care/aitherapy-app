@@ -2,7 +2,7 @@ import { Pressable, Text } from 'react-native';
 import Toast from 'react-native-toast-message';
 
 import * as ExpoGoogleAuthentication from '@heartbot/expo-google-authentication';
-import { GoogleAuthProvider } from 'firebase/auth';
+import { getIdTokenResult, GoogleAuthProvider } from 'firebase/auth';
 import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
 import {
@@ -41,19 +41,19 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
   const handlePress = async () => {
     try {
-      const user = await ExpoGoogleAuthentication.login();
+      const loginResult = await ExpoGoogleAuthentication.login();
 
-      const googleCredential = GoogleAuthProvider.credential(user.idToken);
+      const googleCredential = GoogleAuthProvider.credential(
+        loginResult.idToken,
+      );
 
-      const signInResult = await signInUserWithCredential(googleCredential);
+      const { user } = await signInUserWithCredential(googleCredential);
 
-      const { user: userResult } = signInResult;
-
-      const { email, getIdToken, uid } = userResult;
+      const { email, uid } = user;
 
       if (!email || !uid) return;
 
-      const idToken = await getIdToken();
+      const idToken = (await getIdTokenResult(user)).token || '';
 
       await checkAndSetMissingReferralCodeForUser(uid, idToken);
 
