@@ -211,8 +211,8 @@ export default function Sidebar({
                   className="flex flex-row items-center justify-center gap-2 rounded-full bg-primary px-4 py-2"
                   onPress={handleSharePress}
                 >
-                  <Share2 size={16} color="#ffffff" />
-                  <Text className="font-poppins-semibold text-base text-white">
+                  <Share2 size={14} color="#ffffff" />
+                  <Text className="font-poppins-semibold text-sm text-white">
                     Share
                   </Text>
                 </Pressable>
@@ -220,8 +220,8 @@ export default function Sidebar({
                   className="flex flex-row items-center justify-center gap-2 rounded-full bg-primary px-4 py-2"
                   onPress={copyToClipboard}
                 >
-                  <Copy size={16} color="#ffffff" />
-                  <Text className="font-poppins-semibold text-base text-white">
+                  <Copy size={14} color="#ffffff" />
+                  <Text className="font-poppins-semibold text-sm text-white">
                     Copy Link
                   </Text>
                 </Pressable>
