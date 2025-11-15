@@ -51,7 +51,6 @@ import { api } from '@/convex/_generated/api';
 type ChatProps =
   | {
       mainChatThreadId: string;
-      isFirstSession: boolean;
       isSubscriptionRequired?: boolean;
       isScrollEnabled: boolean;
       hasFreePremiumDays: boolean;
@@ -62,7 +61,6 @@ type ChatProps =
   | {
       isPlayground: boolean;
       isSignupRequired: boolean;
-      isFirstSession: boolean;
       isScrollEnabled: boolean;
       hasFreePremiumDays?: never;
       playgroundThreadId: string;
@@ -80,7 +78,6 @@ export default function Chat({
   isSubscriptionRequired,
   mainChatThreadId,
   playgroundThreadId,
-  isFirstSession = false,
   isScrollEnabled = true,
   hasFreePremiumDays = false,
 }: ChatProps) {
@@ -111,10 +108,13 @@ export default function Chat({
 
   const {
     aitPlaygroundMessages,
+    authenticatedSessionCount,
     userPlaygroundMessages,
     receiveAitPlaygroundMessage,
     receiveUserPlaygroundMessage,
   } = useUserStore();
+
+  const isFirstSession = authenticatedSessionCount === 0;
 
   const { setNotificationsDismissedCount, notificationsDismissedCount } =
     useNotificationStore();
@@ -539,7 +539,10 @@ export default function Chat({
               }, 100);
             }}
           />
-          {isAitMessageLoading ? <TypingIndicator /> : null}
+          {lastMessage?.status === 'pending' ||
+          lastMessage?.status === 'streaming' ? (
+            <TypingIndicator />
+          ) : null}
           <View
             className={`mx-6 my-1 flex h-auto flex-row items-center ${isSubscriptionRequired ? 'justify-center' : 'justify-start'} gap-4`}
           >
@@ -579,7 +582,7 @@ export default function Chat({
           </View>
         </KeyboardAvoidingView>
         {!isSubscriptionRequired ? (
-          <View className="mt-2 shrink">
+          <View className="mb-1 mt-2 shrink">
             <Text
               className={`mx-6 text-pretty text-center font-poppins text-[9px] leading-3 ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} sm:text-sm`}
             >

@@ -93,7 +93,7 @@ export default function SignupOverlay({ setMode }: SignupOverlayProps) {
     <AnimatedKeyboardAvoidingView
       entering={FadeIn.duration(300)}
       exiting={FadeOut.duration(400)}
-      className="absolute inset-0 z-20 flex flex-1 items-center justify-start"
+      className="absolute inset-0 z-20 flex h-full flex-1 items-center justify-start"
       behavior="height"
       style={{ paddingTop: insets.top }}
     >
@@ -108,6 +108,7 @@ export default function SignupOverlay({ setMode }: SignupOverlayProps) {
         bounces={false}
         className="z-30 min-h-full w-full px-[5vw]"
         contentContainerClassName="items-center gap-8 py-12"
+        keyboardShouldPersistTaps="handled"
       >
         <View className="flex flex-row items-center gap-2 sm:gap-3">
           <Image
@@ -183,6 +184,7 @@ export default function SignupOverlay({ setMode }: SignupOverlayProps) {
               placeholder="Password"
               placeholderTextColor="#706E81"
               autoComplete="password"
+              autoCapitalize="none"
               textContentType="oneTimeCode"
               passwordRules="minLength: 8;"
               secureTextEntry

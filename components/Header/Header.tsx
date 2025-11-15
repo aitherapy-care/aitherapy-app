@@ -1,10 +1,10 @@
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import { Image, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Link } from 'expo-router';
 
-import { AuthContext } from '@context/authContext';
+import { useAuth } from '@context/authContext';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import aitLogo from '@images/ait-logo.png';
 
@@ -15,7 +15,7 @@ export default function Header() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
 
-  const { user, isUserPremium } = useContext(AuthContext);
+  const { user, isUserPremium } = useAuth();
 
   const closeSidebar = () => {
     setIsSidebarOpen(false);

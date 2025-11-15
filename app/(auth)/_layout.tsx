@@ -1,4 +1,3 @@
-import { useContext } from 'react';
 import { ActivityIndicator, ImageBackground } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
@@ -6,12 +5,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Slot, useRouter } from 'expo-router';
 
-import { AuthContext } from '@context/authContext';
+import { useAuth } from '@context/authContext';
 
 import bgImage from '@assets/images/auth-bg.png';
 
 export default function AuthLayout() {
-  const { isAuthenticated, isInitializing } = useContext(AuthContext);
+  const { isAuthenticated, isInitializing } = useAuth();
 
   const router = useRouter();
 

@@ -103,6 +103,7 @@ export default function LoginOverlay({ setMode }: LoginOverlayProps) {
         bounces={false}
         className="z-30 min-h-full w-[90vw]"
         contentContainerClassName="items-center gap-8 py-12"
+        keyboardShouldPersistTaps="handled"
       >
         <View className="flex flex-row items-center gap-2 sm:gap-3">
           <Image

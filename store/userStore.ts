@@ -16,6 +16,7 @@ export type UserState = {
   aitPlaygroundMessages: string[];
   playgroundLimitReachedDate: number | null;
   userPlaygroundMessages: string[];
+  authenticatedSessionCount: number;
   askedNotificationPermission: boolean;
   subscriptionManagementURL: string | null;
   referralCode: string;
@@ -33,6 +34,7 @@ export type UserActions = {
   receiveUserPlaygroundMessage: (messageId: string) => void;
   setPlaygroundLimitReached: (limitReached: number) => void;
   clearPlaygroundMessages: () => void;
+  increaseAuthenticatedSessionCount: () => void;
   setAskedNotificationStatus: (asked: boolean) => void;
   setSubscriptionManagementURL: (
     subscriptionManagementURL: string | null,
@@ -52,6 +54,7 @@ export type UserStore = UserState & UserActions;
 export const initialState: UserState = {
   aitPlaygroundMessages: [],
   userPlaygroundMessages: [],
+  authenticatedSessionCount: 0,
   askedNotificationPermission: false,
   playgroundLimitReachedDate: null,
   subscriptionManagementURL: '',
@@ -85,6 +88,10 @@ export const useUserStore = create<UserStore>()(
         set(() => ({ aitPlaygroundMessages: [], userPlaygroundMessages: [] })),
       setPlaygroundLimitReached: (playgroundLimitReachedDate: number) =>
         set(() => ({ playgroundLimitReachedDate })),
+      increaseAuthenticatedSessionCount: () =>
+        set(state => ({
+          authenticatedSessionCount: state.authenticatedSessionCount + 1,
+        })),
       setAskedNotificationStatus: (askedNotificationPermission: boolean) =>
         set(() => ({ askedNotificationPermission })),
       setSubscriptionManagementURL: (

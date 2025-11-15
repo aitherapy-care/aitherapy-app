@@ -39,7 +39,7 @@ function FailureContent() {
           No Purchases Found
         </Text>
       </View>
-      <Text className="text-pretty font-poppins text-base">
+      <Text className="text-pretty text-center font-poppins text-base">
         No previous purchase found to restore. If you think this is an error,
         please contact us at{' '}
         <Text className="font-poppins-semibold">support@aitherapy.care</Text>

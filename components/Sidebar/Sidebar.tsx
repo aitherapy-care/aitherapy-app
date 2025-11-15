@@ -1,4 +1,3 @@
-import { useContext } from 'react';
 import {
   Dimensions,
   Image,
@@ -20,7 +19,7 @@ import { Link } from 'expo-router';
 
 import { useQuery } from 'convex/react';
 
-import { AuthContext } from '@context/authContext';
+import { useAuth } from '@context/authContext';
 import * as ExpoGoogleAuthentication from '@heartbot/expo-google-authentication';
 import aitLogo from '@images/ait-logo.png';
 import {
@@ -49,7 +48,7 @@ export default function Sidebar({
   isOpen = false,
   closeSidebar,
 }: SidebarProps) {
-  const { isUserPremium, user } = useContext(AuthContext);
+  const { isUserPremium, user } = useAuth();
 
   const {
     subscriptionManagementURL,

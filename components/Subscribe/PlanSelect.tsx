@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -16,7 +16,7 @@ import Toast from 'react-native-toast-message';
 
 import { useRouter } from 'expo-router';
 
-import { AuthContext } from '@context/authContext';
+import { useAuth } from '@context/authContext';
 
 import { paywallCopy } from './config';
 
@@ -33,7 +33,7 @@ export default function PlanSelect({ subscriptionRequired }: PlanSelectProps) {
   const [isInitializing, setIsInitializing] = useState(true);
   const [offering, setOffering] = useState<PurchasesOffering | null>(null);
 
-  const { refreshUserSubscribed, isUserPremium } = useContext(AuthContext);
+  const { refreshUserSubscribed, isUserPremium } = useAuth();
 
   const router = useRouter();
 

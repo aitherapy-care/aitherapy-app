@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Platform,
+  Pressable,
+  Text,
+  View,
+} from 'react-native';
 
 import { useAction } from 'convex/react';
 
@@ -15,6 +21,8 @@ import { api } from '@/convex/_generated/api';
 export default function ConfirmationModalContent() {
   const [errorText, setErrorText] = useState('');
   const [isPending, setIsPending] = useState(false);
+
+  const storeName = Platform.OS === 'android' ? 'Play Store' : 'App Store';
 
   const {
     setMainChatThreadId,
@@ -73,9 +81,9 @@ export default function ConfirmationModalContent() {
       </Text>
       <Text className="text-pretty py-4 text-center font-poppins text-base">
         This will permanently delete your Aitherapy account, including all your
-        chat history and personal data. If you are a Premium member, your
-        subscription will be automatically canceled. Once deleted, your account
-        cannot be recovered.
+        chat history and personal data. If you are a Premium member and you did
+        not use the website to subscribe, you need to cancel your subscription
+        inside {storeName}. Once deleted, your account cannot be recovered.
       </Text>
       <View className="flex flex-row justify-center gap-8">
         <Pressable

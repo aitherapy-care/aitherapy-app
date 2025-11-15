@@ -25,12 +25,12 @@ export default function Index() {
   const [mode, setMode] = useState<Mode>('signup');
   const [isPending, setIsPending] = useState(false);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
-  const [isFirstSession, setIsFirstSession] = useState(false);
 
   const { user, isUserPremium, isInitializing } = useAuth();
 
   const {
     aitPlaygroundMessages,
+    increaseAuthenticatedSessionCount,
     playgroundLimitReachedDate,
     setPlaygroundLimitReached,
     clearPlaygroundMessages,
@@ -106,6 +106,7 @@ export default function Index() {
   useEffect(() => {
     if (user) {
       getMainChatThreadIdAndSet();
+      increaseAuthenticatedSessionCount();
       return;
     }
 
@@ -117,12 +118,7 @@ export default function Index() {
   useEffect(() => {
     if (!usageStats || !usageStats?.lastDayMessages) return;
 
-    setIsFirstSession(
-      !!(
-        usageStats.totalMessages < 2 ||
-        (usageStats.totalMessages < 6 && usageStats.playgroundMessages)
-      ),
-    );
+    console.log('usageStats.totalMessages :>> ', usageStats.totalMessages);
 
     if (
       !user ||
@@ -160,6 +156,11 @@ export default function Index() {
     setReferralCode(referralCode.code);
   }, [referralCode?.code]);
 
+  console.log(
+    'aitPlaygroundMessages.length :>> ',
+    aitPlaygroundMessages.length,
+  );
+
   const showSignupOverlay =
     !isInitializing &&
     !user &&
@@ -182,7 +183,6 @@ export default function Index() {
         <Chat
           isSubscriptionRequired={subscriptionRequired}
           mainChatThreadId={mainChatThreadId}
-          isFirstSession={isFirstSession}
           isScrollEnabled={!showSignupOverlay}
           hasFreePremiumDays={hasFreePremiumDays}
         />
@@ -191,7 +191,6 @@ export default function Index() {
       {!user && playgroundThreadId.trim().length ? (
         <Chat
           isSignupRequired={showSignupOverlay}
-          isFirstSession={false}
           isPlayground
           playgroundThreadId={playgroundThreadId}
           isScrollEnabled={!showSignupOverlay}
