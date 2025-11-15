@@ -46,7 +46,7 @@ export default function Header() {
             className="rounded-full bg-primary px-4 py-1"
             onPress={() => setIsInviteModalOpen(true)}
           >
-            <Text className="text-center font-poppins-semibold text-base text-white sm:text-lg">
+            <Text className="text-center font-poppins-semibold text-sm text-white sm:text-base">
               Share
             </Text>
           </Pressable>
@@ -56,7 +56,7 @@ export default function Header() {
               asChild
               className="rounded-full bg-primary px-4 py-1"
             >
-              <Text className="text-center font-poppins-semibold text-base text-white sm:text-lg">
+              <Text className="text-center font-poppins-semibold text-sm text-white sm:text-base">
                 Upgrade
               </Text>
             </Link>

@@ -591,7 +591,7 @@ export default function Chat({
                 CBT techniques
               </Link>{' '}
               to help you manage thoughts and emotions. Your chats are private
-              and protected with
+              and protected with{' '}
               <Link
                 href="https://www.aitherapy.care/data-privacy"
                 className="underline"
