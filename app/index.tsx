@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Keyboard } from 'react-native';
 
+import { getLocales } from 'expo-localization';
 import { useRouter } from 'expo-router';
 
 import { useMutation, useQuery } from 'convex/react';
@@ -26,7 +27,7 @@ export default function Index() {
   const [isPending, setIsPending] = useState(false);
   const [subscriptionRequired, setSubscriptionRequired] = useState(false);
 
-  const { user, isUserPremium, isInitializing } = useAuth();
+  const { user, isUserPremium, isInitializing, nameInDb } = useAuth();
 
   const {
     aitPlaygroundMessages,
@@ -46,8 +47,12 @@ export default function Index() {
   const router = useRouter();
 
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user?.uid });
-  const createPlaygroundThread = useMutation(api.chat.createPlaygroundThread);
-  const createOrGetMainChatThread = useMutation(api.chat.createOrGetUserThread);
+  const createPlaygroundThread = useMutation(
+    api.v2.chat.createPlaygroundThread,
+  );
+  const createOrGetMainChatThread = useMutation(
+    api.v2.chat.createOrGetUserThread,
+  );
   const referralCode = useQuery(api.referralCodes.getReferralCodeOfUser, {
     userId: user?.uid,
   });
@@ -59,10 +64,17 @@ export default function Index() {
   const hasFreePremiumDays =
     (freePremiumData?.remainingFreePremiumDayCount ?? 0) > 0;
 
+  const deviceLanguage = getLocales()[0].languageCode;
+
+  const userTimezoneOffset = new Date().getTimezoneOffset() / 60;
+
   const getMainChatThreadIdAndSet = async () => {
     setIsPending(true);
     const { threadId } = await createOrGetMainChatThread({
       playgroundThreadId,
+      userTimezoneOffset,
+      userLanguage: deviceLanguage,
+      userName: nameInDb,
     });
     setMainChatThreadId(threadId);
     setIsPending(false);
@@ -74,7 +86,10 @@ export default function Index() {
 
     if (playgroundThreadId.length && !playgroundLimitReachedDate) return;
 
-    const { threadId } = await createPlaygroundThread();
+    const { threadId } = await createPlaygroundThread({
+      userTimezoneOffset,
+      userLanguage: deviceLanguage,
+    });
     setPlaygroundThreadId(threadId);
     setIsPending(false);
   };
@@ -118,7 +133,7 @@ export default function Index() {
   useEffect(() => {
     if (!usageStats || !usageStats?.lastDayMessages) return;
 
-    console.log('usageStats.totalMessages :>> ', usageStats.totalMessages);
+    console.log('usageStats.lastDayMessages :>> ', usageStats.lastDayMessages);
 
     if (
       !user ||

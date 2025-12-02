@@ -142,7 +142,7 @@ export default function AuthProvider({
 
     const userSnapshot = await getUserDocumentByUserId(user.uid);
 
-    const name = userSnapshot.data()?.name;
+    const name = userSnapshot.data()?.name || user.displayName;
     setNameInDb(name || '');
   };
 

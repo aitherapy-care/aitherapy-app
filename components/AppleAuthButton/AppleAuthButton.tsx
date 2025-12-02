@@ -64,9 +64,7 @@ export default function AppleAuthButton({
           email,
           lastLogin: serverTimestamp(),
           signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
-          signupMethods: userSnapshot.exists()
-            ? arrayUnion('apple')
-            : ['apple'],
+          signupMethods: arrayUnion('apple'),
           playgroundThreadId,
         });
 
@@ -77,7 +75,7 @@ export default function AppleAuthButton({
         email,
         lastLogin: serverTimestamp(),
         signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
-        signupMethods: userSnapshot.exists() ? arrayUnion('apple') : ['apple'],
+        signupMethods: ['apple'],
         playgroundThreadId,
       });
 

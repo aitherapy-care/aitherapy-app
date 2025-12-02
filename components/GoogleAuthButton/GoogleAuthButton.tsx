@@ -65,9 +65,7 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
           email,
           lastLogin: serverTimestamp(),
           signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
-          signupMethods: userSnapshot.exists()
-            ? arrayUnion('google')
-            : ['google'],
+          signupMethods: arrayUnion('google'),
           playgroundThreadId,
         });
 
@@ -76,11 +74,10 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
       setUserDocument(uid, {
         email,
+        name: user.displayName || '',
         lastLogin: serverTimestamp(),
-        signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
-        signupMethods: userSnapshot.exists()
-          ? arrayUnion('google')
-          : ['google'],
+        signupDate: serverTimestamp(),
+        signupMethods: ['google'],
         playgroundThreadId,
       });
 
