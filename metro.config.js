@@ -23,7 +23,13 @@ module.exports = wrapWithReanimatedMetroConfig(
         sourceExts: [...resolver.sourceExts, 'svg', 'json'],
         resolverMainFields: ['react-native', 'browser', 'main'],
         unstable_enablePackageExports: true,
-        unstable_conditionNames: ['browser', 'react-native', 'import', 'require', 'default'],
+        unstable_conditionNames: [
+          'browser',
+          'react-native',
+          'import',
+          'require',
+          'default',
+        ],
       };
 
       return config;

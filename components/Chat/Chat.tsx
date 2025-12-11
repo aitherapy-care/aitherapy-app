@@ -556,10 +556,7 @@ export default function Chat({
               }, 100);
             }}
           />
-          {lastMessage?.status === 'pending' ||
-          lastMessage?.status === 'streaming' ? (
-            <TypingIndicator />
-          ) : null}
+          {lastMessage?.status === 'streaming' ? <TypingIndicator /> : null}
           <View
             className={`mx-6 my-1 flex h-auto flex-row items-center ${isSubscriptionRequired ? 'justify-center' : 'justify-start'} gap-4`}
           >

@@ -21,17 +21,25 @@ export default function Message({ message, ...props }: MessageProps) {
 
   return (
     <View
-      className={`${message.role === 'user' ? 'self-end bg-white' : 'self-start bg-primary-light'} w-fit gap-1 rounded-lg px-4 py-3 sm:max-w-[70%] ${props.className || ''}`}
+      className={`${message.role === 'user' ? 'self-end bg-white' : 'self-start bg-primary-light'} ${message.role === 'assistant' && message.status === 'pending' ? 'animate-pulse' : ''} w-fit gap-1 rounded-lg px-4 py-3 sm:max-w-[70%] ${props.className || ''}`}
     >
       <Markdown
         style={{
-          body: { fontFamily: 'Poppins-Medium', fontSize: 14, lineHeight: 22 },
+          body: {
+            fontFamily: 'Poppins-Medium',
+            fontSize: 14,
+            lineHeight: 22,
+          },
           strong: {
             fontWeight: '600',
             fontFamily: 'Poppins-Bold',
           },
+          em: {
+            fontFamily: 'Poppins-Bold',
+            fontWeight: '600',
+          },
         }}
-        mergeStyle
+        mergeStyle={false}
       >
         {visibleText.toString()}
       </Markdown>
