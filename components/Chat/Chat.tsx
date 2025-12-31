@@ -19,13 +19,13 @@ import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { getLocales } from 'expo-localization';
 import { Link, useRootNavigationState } from 'expo-router';
 
-import { useAction, useMutation } from 'convex/react';
+import { useMutation } from 'convex/react';
 
 import { useAuth } from '@context/authContext';
 import {
+  optimisticallySendMessage,
   toUIMessages,
   type UIMessage,
   useThreadMessages,
@@ -41,7 +41,6 @@ import { useUserStore } from '@store/userStore';
 import useNotifications from '@hooks/useNotifications';
 
 import Message from '@components/Message/Message';
-import TypingIndicator from '@components/TypingIndicator/TypingIndicator';
 
 import { ChatConfig } from './config';
 
@@ -53,7 +52,6 @@ type ChatProps =
       mainChatThreadId: string;
       isSubscriptionRequired?: boolean;
       isScrollEnabled: boolean;
-      hasFreePremiumDays: boolean;
       isPlayground?: never;
       isSignupRequired?: never;
       playgroundThreadId?: never;
@@ -62,7 +60,6 @@ type ChatProps =
       isPlayground: boolean;
       isSignupRequired: boolean;
       isScrollEnabled: boolean;
-      hasFreePremiumDays?: never;
       playgroundThreadId: string;
       userName?: never;
       userHistory?: never;
@@ -79,7 +76,6 @@ export default function Chat({
   mainChatThreadId,
   playgroundThreadId,
   isScrollEnabled = true,
-  hasFreePremiumDays = false,
 }: ChatProps) {
   const [inputText, setInputText] = useState('');
   const [isAitMessageLoading, setIsAitMessageLoading] = useState(true);
@@ -92,8 +88,6 @@ export default function Chat({
   const { routes } = useRootNavigationState();
   const isTopScreen = routes.length === 1;
 
-  const deviceLanguage = getLocales()[0].languageCode;
-
   const messagesRef = useRef<FlatList>(null);
   const dateHighlighterVisibilityTimeoutRef = useRef<ReturnType<
     typeof setTimeout
@@ -103,8 +97,6 @@ export default function Chat({
   const isUserTouchingRef = useRef(false); // used to prevent automatical scrolling when the user is touching and holding
   const lastContentLength = useRef(0);
   const isLoadingMoreRef = useRef(false);
-
-  const userTimezoneOffset = new Date().getTimezoneOffset() / 60;
 
   const {
     aitPlaygroundMessages,
@@ -119,25 +111,38 @@ export default function Chat({
   const { setNotificationsDismissedCount, notificationsDismissedCount } =
     useNotificationStore();
 
-  const { isInitializing, isUserPremium, nameInDb } = useAuth();
-
-  const hasPremiumAccess = isUserPremium || hasFreePremiumDays;
+  const { isInitializing, isUserPremium } = useAuth();
 
   const { scheduleInactivityNotification, cancelAllScheduledNotifications } =
     useNotifications();
 
-  const sendMessage = useMutation(api.chat.sendMessage);
-  const sendPlaygroundMessage = useAction(api.chat.sendPlaygroundMessage);
+  const sendMessage = useMutation(api.v2.chat.sendMessage).withOptimisticUpdate(
+    (store, args) => {
+      optimisticallySendMessage(api.v2.chat.listChatMessages)(store, {
+        threadId: args.threadId,
+        prompt: args.message,
+      });
+    },
+  );
+
+  const sendPlaygroundMessage = useMutation(
+    api.v2.chat.sendPlaygroundMessage,
+  ).withOptimisticUpdate((store, args) => {
+    optimisticallySendMessage(api.v2.chat.listPlaygroundChatMessages)(store, {
+      threadId: args.threadId,
+      prompt: args.message,
+    });
+  });
 
   const threadConfig = useMemo(
     () => ({
       listingApi: isPlayground
-        ? api.chat.listPlaygroundChatMessages
-        : api.chat.listChatMessages,
+        ? api.v2.chat.listPlaygroundChatMessages
+        : api.v2.chat.listChatMessages,
       threadId: isPlayground ? playgroundThreadId : mainChatThreadId,
       initialNumItems: isPlayground
         ? ChatConfig.messageCountPerPage
-        : hasPremiumAccess || isFirstSession
+        : isUserPremium || isFirstSession
           ? ChatConfig.messageCountPerPage
           : sessionMessageCount,
     }),
@@ -145,7 +150,7 @@ export default function Chat({
       isPlayground,
       playgroundThreadId,
       mainChatThreadId,
-      hasPremiumAccess,
+      isUserPremium,
       isFirstSession,
       sessionMessageCount,
     ],
@@ -171,18 +176,14 @@ export default function Chat({
   };
 
   const handleLoadMore = useCallback(async () => {
-    if (
-      !hasPremiumAccess ||
-      status !== 'CanLoadMore' ||
-      isLoadingMoreRef.current
-    )
+    if (!isUserPremium || status !== 'CanLoadMore' || isLoadingMoreRef.current)
       return;
 
     isLoadingMoreRef.current = true;
 
     loadMore(ChatConfig.messageCountPerPage);
     isLoadingMoreRef.current = false;
-  }, [hasPremiumAccess, loadMore, status]);
+  }, [isUserPremium, loadMore, status]);
 
   useEffect(() => {
     setIsAitMessageLoading(isLoading);
@@ -193,12 +194,12 @@ export default function Chat({
     if (isPlayground) return;
 
     if (
-      !hasPremiumAccess &&
+      !isUserPremium &&
       sessionMessageCount >= ChatConfig.freemiumMessageCount
     ) {
       loadMore(sessionMessageCount - uiMessages.length);
     }
-  }, [sessionMessageCount, isPlayground, hasPremiumAccess, uiMessages.length]);
+  }, [sessionMessageCount, isPlayground, isUserPremium, uiMessages.length]);
 
   const canSendMessage =
     !isInitializing &&
@@ -229,10 +230,7 @@ export default function Chat({
       sendMessage({
         threadId: threadConfig.threadId,
         message: '',
-        userName: nameInDb,
-        userTimezoneOffset,
         isFirstSession,
-        userLanguage: deviceLanguage,
       });
     }
     scrollToBottom();
@@ -338,6 +336,12 @@ export default function Chat({
           key={message.key}
           message={message}
           data-message-id={message.key}
+          {...(idx === 0
+            ? {
+                className:
+                  message.status === 'pending' ? 'animate-slide-up' : '',
+              }
+            : {})}
         />
       );
     }
@@ -356,6 +360,12 @@ export default function Chat({
           key={message.key}
           message={message}
           data-message-id={message.key}
+          {...(idx === 0
+            ? {
+                className:
+                  message.status === 'pending' ? 'animate-slide-up' : '',
+              }
+            : {})}
         />
       </View>
     );
@@ -402,15 +412,13 @@ export default function Chat({
       }
 
       const canLoadMore =
-        hasPremiumAccess &&
-        status === 'CanLoadMore' &&
-        !isLoadingMoreRef.current;
+        isUserPremium && status === 'CanLoadMore' && !isLoadingMoreRef.current;
 
       if (distanceFromTop < ChatConfig.flatListVerticalOffset && canLoadMore) {
         handleLoadMore();
       }
     },
-    [handleLoadMore, hasPremiumAccess, status],
+    [handleLoadMore, isUserPremium, status],
   );
 
   const handleContentSizeChange = useCallback(() => {
@@ -439,16 +447,13 @@ export default function Chat({
         message: inputText,
       });
     } else {
-      if (!hasPremiumAccess) {
+      if (!isUserPremium) {
         setSessionMessageCount(prev => prev + 2);
       }
 
       sendMessage({
         message: inputText,
         threadId: threadConfig.threadId,
-        userName: nameInDb,
-        userTimezoneOffset,
-        userLanguage: deviceLanguage,
       });
     }
 
@@ -475,7 +480,7 @@ export default function Chat({
 
   const showUnlockHistory =
     !isPlayground &&
-    !hasPremiumAccess &&
+    !isUserPremium &&
     !isFirstSession &&
     reversed.length >= ChatConfig.freemiumMessageCount - 1;
 
@@ -539,10 +544,6 @@ export default function Chat({
               }, 100);
             }}
           />
-          {lastMessage?.status === 'pending' ||
-          lastMessage?.status === 'streaming' ? (
-            <TypingIndicator />
-          ) : null}
           <View
             className={`mx-6 my-1 flex h-auto flex-row items-center ${isSubscriptionRequired ? 'justify-center' : 'justify-start'} gap-4`}
           >

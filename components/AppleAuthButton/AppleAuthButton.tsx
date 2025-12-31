@@ -13,7 +13,7 @@ import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
 import {
   checkAndSetMissingReferralCodeForUser,
-  rewardReferral,
+  handleSignupWithReferral,
 } from '@lib/firebase/auth';
 import {
   getUserDocumentByUserId,
@@ -33,6 +33,7 @@ export default function AppleAuthButton({
   whiteText = false,
 }: AppleAuthButtonProps) {
   const { inviterReferralCode, playgroundThreadId } = useUserStore();
+
   const handlePress = async () => {
     try {
       const appleAuthResult = await AppleAuthentication.signInAsync({
@@ -54,7 +55,7 @@ export default function AppleAuthButton({
 
       const idToken = (await getIdTokenResult(user)).token || '';
 
-      await checkAndSetMissingReferralCodeForUser(uid, idToken);
+      await checkAndSetMissingReferralCodeForUser({ email, idToken, uid });
 
       const userSnapshot = await getUserDocumentByUserId(uid);
       const userData = userSnapshot.data();
@@ -64,9 +65,7 @@ export default function AppleAuthButton({
           email,
           lastLogin: serverTimestamp(),
           signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
-          signupMethods: userSnapshot.exists()
-            ? arrayUnion('apple')
-            : ['apple'],
+          signupMethods: arrayUnion('apple'),
           playgroundThreadId,
         });
 
@@ -77,7 +76,7 @@ export default function AppleAuthButton({
         email,
         lastLogin: serverTimestamp(),
         signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
-        signupMethods: userSnapshot.exists() ? arrayUnion('apple') : ['apple'],
+        signupMethods: ['apple'],
         playgroundThreadId,
       });
 
@@ -85,9 +84,12 @@ export default function AppleAuthButton({
         return;
       }
 
-      const referralClaimedAtUTCHour = new Date().getUTCHours();
-
-      await rewardReferral(inviterReferralCode, referralClaimedAtUTCHour);
+      handleSignupWithReferral({
+        idToken,
+        usedReferralCode: inviterReferralCode,
+        userEmail: email,
+        userId: uid,
+      });
     } catch (err: unknown) {
       if (
         !['ERR_REQUEST_CANCELED', 'ERR_REQUEST_UNKNOWN'].includes(

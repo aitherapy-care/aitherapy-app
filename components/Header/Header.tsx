@@ -5,8 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Link } from 'expo-router';
 
 import { useAuth } from '@context/authContext';
-import Ionicons from '@expo/vector-icons/Ionicons';
 import aitLogo from '@images/ait-logo.png';
+import { Menu } from 'lucide-react-native';
 
 import Sidebar from '../Sidebar/Sidebar';
 import InviteModal from './InviteModal/InviteModal';
@@ -62,7 +62,7 @@ export default function Header() {
             </Link>
           ) : null}
           <Pressable onPress={openSidebar}>
-            <Ionicons name="menu" size={32} color="#3664FD" />
+            <Menu size={24} color="#3664FD" />
           </Pressable>
           <View>
             <Sidebar isOpen={isSidebarOpen} closeSidebar={closeSidebar} />

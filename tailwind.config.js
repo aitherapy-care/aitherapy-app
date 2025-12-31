@@ -31,9 +31,18 @@ module.exports = {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
+        'enter-slide-up': {
+          '0%': {
+            transform: 'translate(0px, 60px)',
+          },
+          '100%': {
+            transform: 'translate(0px, 0px)',
+          },
+        },
       },
       animation: {
         'fade-in': 'fade-in 0.3s ease-in-out',
+        'slide-up': 'enter-slide-up 0.3s ease-in-out',
       },
     },
   },

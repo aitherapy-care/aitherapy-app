@@ -41,10 +41,15 @@ export const auth = initializeAuth(firebaseApp, {
 });
 const convexClient = new ConvexHttpClient(process.env.EXPO_PUBLIC_CONVEX_URL!);
 
-export async function checkAndSetMissingReferralCodeForUser(
-  uid: string,
-  idToken: string,
-) {
+export async function checkAndSetMissingReferralCodeForUser({
+  email,
+  idToken,
+  uid,
+}: {
+  uid: string;
+  idToken: string;
+  email: string;
+}) {
   convexClient.setAuth(idToken);
 
   const userReferralCodeData = await convexClient.query(
@@ -56,33 +61,29 @@ export async function checkAndSetMissingReferralCodeForUser(
     await convexClient.mutation(api.referralCodes.createUniqueReferralCode, {
       userId: uid,
       fingerprint: '',
+      userEmail: email,
     });
   }
 }
 
-export async function rewardReferral(
-  inviterReferralCode: string,
-  referralClaimedAtUTCHour: number,
-) {
-  const referralCodeData = await convexClient.query(
-    api.referralCodes.getReferralCodeData,
-    { referralCode: inviterReferralCode },
-  );
+export async function handleSignupWithReferral({
+  idToken,
+  usedReferralCode,
+  userEmail,
+  userId,
+}: {
+  idToken: string;
+  userId: string;
+  userEmail: string;
+  usedReferralCode: string;
+}) {
+  convexClient.setAuth(idToken);
 
-  if (!referralCodeData) {
-    console.error('No user found to reward with this referral code');
-
-    return;
-  }
-
-  await convexClient.mutation(
-    api.freePremiumDays.rewardUserWithAFreePremiumDay,
-    {
-      fingerprint: '',
-      userId: referralCodeData.userId,
-      utcHourForFreePremiumExpiration: referralClaimedAtUTCHour,
-    },
-  );
+  await convexClient.mutation(api.referrals.addNewReferral, {
+    usedReferralCode,
+    userEmail,
+    userId,
+  });
 }
 
 export async function signInUserWithEmailAndPassword({
@@ -100,7 +101,7 @@ export async function signInUserWithEmailAndPassword({
     const { uid } = auth.currentUser;
     const idToken = await auth.currentUser?.getIdToken();
 
-    await checkAndSetMissingReferralCodeForUser(uid, idToken);
+    await checkAndSetMissingReferralCodeForUser({ email, idToken, uid });
 
     await setUserDocument(uid, { lastLogin: new Date() });
 
@@ -115,13 +116,11 @@ export async function signUpUserWithEmailAndPassword({
   name,
   password,
   inviterReferralCode,
-  referralClaimedAtUTCHour,
 }: {
   email: string;
   password: string;
   name: string;
   inviterReferralCode?: string;
-  referralClaimedAtUTCHour?: number;
 }) {
   if (!email || !password) throw new Error('Email and password are required');
 
@@ -148,15 +147,16 @@ export async function signUpUserWithEmailAndPassword({
       signupMethods: arrayUnion('emailAndPassword'),
     });
 
-    if (
-      !inviterReferralCode ||
-      !inviterReferralCode?.length ||
-      referralClaimedAtUTCHour === undefined
-    ) {
+    if (!inviterReferralCode || !inviterReferralCode?.length) {
       return idToken;
     }
 
-    await rewardReferral(inviterReferralCode, referralClaimedAtUTCHour);
+    await handleSignupWithReferral({
+      idToken,
+      usedReferralCode: inviterReferralCode,
+      userEmail: email,
+      userId: user.uid,
+    });
 
     return idToken;
   } catch (error) {

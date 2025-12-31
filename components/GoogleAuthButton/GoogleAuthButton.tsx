@@ -7,7 +7,7 @@ import { arrayUnion, serverTimestamp } from 'firebase/firestore';
 
 import {
   checkAndSetMissingReferralCodeForUser,
-  rewardReferral,
+  handleSignupWithReferral,
   signInUserWithCredential,
 } from '@lib/firebase/auth';
 import {
@@ -55,7 +55,7 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
       const idToken = (await getIdTokenResult(user)).token || '';
 
-      await checkAndSetMissingReferralCodeForUser(uid, idToken);
+      await checkAndSetMissingReferralCodeForUser({ email, idToken, uid });
 
       const userSnapshot = await getUserDocumentByUserId(uid);
       const userData = userSnapshot.data();
@@ -65,9 +65,7 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
           email,
           lastLogin: serverTimestamp(),
           signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
-          signupMethods: userSnapshot.exists()
-            ? arrayUnion('google')
-            : ['google'],
+          signupMethods: arrayUnion('google'),
           playgroundThreadId,
         });
 
@@ -76,11 +74,10 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
 
       setUserDocument(uid, {
         email,
+        name: user.displayName || '',
         lastLogin: serverTimestamp(),
-        signupDate: userSnapshot.data()?.lastLogin || serverTimestamp(),
-        signupMethods: userSnapshot.exists()
-          ? arrayUnion('google')
-          : ['google'],
+        signupDate: serverTimestamp(),
+        signupMethods: ['google'],
         playgroundThreadId,
       });
 
@@ -88,9 +85,12 @@ export default function GoogleAuthButton({ whiteText }: GoogleAuthButtonProps) {
         return;
       }
 
-      const referralClaimedAtUTCHour = new Date().getUTCHours();
-
-      await rewardReferral(inviterReferralCode, referralClaimedAtUTCHour);
+      handleSignupWithReferral({
+        idToken,
+        usedReferralCode: inviterReferralCode,
+        userEmail: email,
+        userId: uid,
+      });
     } catch (error: unknown) {
       const { code, message } = error as { code: string; message: string };
 

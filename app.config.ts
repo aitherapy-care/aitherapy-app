@@ -71,7 +71,7 @@ const config: AppJSONConfig = {
           data: [
             {
               scheme: 'https',
-              host: '*.aitherapy.care',
+              host: 'www.aitherapy.care',
             },
           ],
           category: ['BROWSABLE', 'DEFAULT'],

@@ -12,12 +12,17 @@ export interface FirebaseUser {
   isSubscriptionActive: boolean;
   subscriptionEndDate: Date;
   subscriptionStartDate: Date;
+  subscriptionId: string;
+  subscriptionScheduleIds: string[];
   plan: Plan;
   signupDate: FieldValue | Date;
   lastLogin: FieldValue | Date;
   signupMethods: SignupMethod[] | FieldValue;
   playgroundThreadId: string;
   mainChatThreadId: string;
+  isInGracePeriod: boolean;
+  cancellationReason?: string;
+  cancellationFeedback?: string;
 }
 
 export interface FirebaseAdminAppParams {
