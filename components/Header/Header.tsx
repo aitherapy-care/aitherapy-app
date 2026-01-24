@@ -42,14 +42,6 @@ export default function Header() {
     <View className="my-2 flex flex-1 flex-row items-center justify-end gap-2">
       {!!user ? (
         <>
-          <Pressable
-            className="rounded-full bg-primary px-4 py-1"
-            onPress={() => setIsInviteModalOpen(true)}
-          >
-            <Text className="text-center font-poppins-semibold text-sm text-white sm:text-base">
-              Share
-            </Text>
-          </Pressable>
           {!isUserPremium ? (
             <Link
               href="/subscribe"
@@ -97,7 +89,7 @@ export default function Header() {
         setIsOpen={setIsInviteModalOpen}
       />
       <SafeAreaView
-        className={`absolute left-0 right-0 top-0 flex w-full flex-row justify-between bg-white px-4 py-1`}
+        className={`flex w-full flex-row justify-between bg-white px-4 py-1`}
         edges={['left', 'right', 'top']}
       >
         {HeaderLeft}

@@ -3,23 +3,23 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>762372011562-n0isb53ndeem1hhs7od1nd75lf1teplv.apps.googleusercontent.com</string>
+	<string>257035617369-c2cp2f2f5q21a9jpb3c3qr0841o90i3l.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.762372011562-n0isb53ndeem1hhs7od1nd75lf1teplv</string>
+	<string>com.googleusercontent.apps.257035617369-c2cp2f2f5q21a9jpb3c3qr0841o90i3l</string>
 	<key>ANDROID_CLIENT_ID</key>
-	<string>762372011562-bqsvbb8voem2urmig3c7o8lv1vui9b9d.apps.googleusercontent.com</string>
+	<string>257035617369-hvo94ada5nvpgl2t1ukp7v01fm2g01o7.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
-	<string>AIzaSyDmlZ0BAeFH-XeSo_87yj9vFoUElDVUPnE</string>
+	<string>AIzaSyBg3ObfHGnemR_OyXXzo1NapAk6I5HCCZg</string>
 	<key>GCM_SENDER_ID</key>
-	<string>762372011562</string>
+	<string>257035617369</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.aitherapy.aitherapy-ios-staging</string>
+	<string>com.aitherapy.aitherapy-ios</string>
 	<key>PROJECT_ID</key>
-	<string>aitherapy-staging</string>
+	<string>aitherapy-prod</string>
 	<key>STORAGE_BUCKET</key>
-	<string>aitherapy-staging.firebasestorage.app</string>
+	<string>aitherapy-prod.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -31,8 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:762372011562:ios:9635bb0a121f4c7db6f553</string>
-	<key>DATABASE_URL</key>
-	<string>https://aitherapy-staging-default-rtdb.firebaseio.com</string>
+	<string>1:257035617369:ios:f80752effe3232bea89d48</string>
 </dict>
 </plist>

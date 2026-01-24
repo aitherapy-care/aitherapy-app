@@ -26,10 +26,7 @@ import {
 import { useAppDataStore } from '@store/appDataStore';
 import { type LoginMethod, useUserStore } from '@store/userStore';
 
-type AuthContextProps = {
-  isInitializing: boolean;
-  setIsInitializing: Dispatch<SetStateAction<boolean>>;
-} & PropsWithChildren;
+type AuthContextProps = PropsWithChildren;
 
 export type AuthContextType = {
   user: User | null;
@@ -57,18 +54,18 @@ export const AuthContext = createContext<AuthContextType>({
 
 export const useAuth = () => useContext(AuthContext);
 
-export default function AuthProvider({
-  children,
-  isInitializing,
-  setIsInitializing,
-}: AuthContextProps) {
+export default function AuthProvider({ children }: AuthContextProps) {
   const [user, setUser] = useState<User | null>(null);
   const [isUserPremium, setIsUserPremium] = useState(false);
   const [chatHistory, setChatHistory] = useState('');
   const [nameInDb, setNameInDb] = useState('');
 
   const { setSubscriptionManagementURL, setLoginMethods } = useUserStore();
-  const { setHasAlreadyRedirectedToSubscribe } = useAppDataStore();
+  const {
+    setHasAlreadyRedirectedToSubscribe,
+    isInitializing,
+    setIsInitializing,
+  } = useAppDataStore();
 
   const clean = () => {
     setIsUserPremium(false);

@@ -126,8 +126,6 @@ export default function Index() {
   useEffect(() => {
     if (!usageStats || !usageStats?.lastDayMessages) return;
 
-    console.log('usageStats.lastDayMessages :>> ', usageStats.lastDayMessages);
-
     if (
       !user ||
       isUserPremium ||
@@ -157,11 +155,6 @@ export default function Index() {
 
     setReferralCode(referralCode.code);
   }, [referralCode?.code]);
-
-  console.log(
-    'aitPlaygroundMessages.length :>> ',
-    aitPlaygroundMessages.length,
-  );
 
   const showSignupOverlay =
     !isInitializing &&

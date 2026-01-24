@@ -1,41 +1,22 @@
-import {
-  Dimensions,
-  Image,
-  Modal,
-  Platform,
-  Pressable,
-  Share,
-  Text,
-  View,
-} from 'react-native';
+import { Dimensions, Image, Modal, Pressable, Text, View } from 'react-native';
 import Animated, { SlideInRight, SlideOutRight } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Toast from 'react-native-toast-message';
 
 import { fetch as expoFetch } from 'expo/fetch';
-import * as Clipboard from 'expo-clipboard';
 import * as Linking from 'expo-linking';
 import { Link } from 'expo-router';
-
-import { useQuery } from 'convex/react';
 
 import { useAuth } from '@context/authContext';
 import * as ExpoGoogleAuthentication from '@heartbot/expo-google-authentication';
 import aitLogo from '@images/ait-logo.png';
-import {
-  Copy,
-  MessageSquareHeart,
-  Share2,
-  UserCog,
-  UserMinus,
-} from 'lucide-react-native';
+import { MessageSquareHeart, UserCog, UserMinus } from 'lucide-react-native';
 
 import { signoutUser } from '@lib/firebase/auth';
 
 import { useUserStore } from '@store/userStore';
 
 import DeleteAccountModal from './DeleteAccountModal/DeleteAccountModal';
-import { api } from '@/convex/_generated/api';
 
 type SidebarProps = {
   isOpen?: boolean;
@@ -55,18 +36,7 @@ export default function Sidebar({
     loginMethods,
     setMainChatThreadId,
     setDeleteAccountModalStep,
-    referralCode,
   } = useUserStore();
-
-  const inviteLink = `https://invite.aitherapy.care/pQsR/refer?ref=${referralCode}`;
-
-  const freePremiumData = useQuery(
-    api.freePremiumDays.getFreePremiumDaysOfUser,
-    { userId: user?.uid },
-  );
-
-  const remainingFreePremiumDayCount =
-    freePremiumData?.remainingFreePremiumDayCount ?? 0;
 
   const insets = useSafeAreaInsets();
 
@@ -93,24 +63,6 @@ export default function Sidebar({
     await Linking.openURL(portalUrl);
   };
 
-  const handleSharePress = async () => {
-    try {
-      await Share.share({
-        message:
-          Platform.OS === 'ios'
-            ? 'Aitherapy cares for me and I think it could care for you too.'
-            : `Aitherapy cares for me and I think it could care for you too. ${inviteLink}`,
-        url: inviteLink,
-        title: 'Share the care',
-      });
-    } catch (error: any) {
-      Toast.show({
-        type: 'error',
-        text1: error,
-      });
-    }
-  };
-
   const handleDeleteAccountPress = () => {
     setDeleteAccountModalStep('reauthentication');
   };
@@ -124,28 +76,6 @@ export default function Sidebar({
     }
 
     signoutUser();
-  };
-
-  const copyToClipboard = async () => {
-    if (Platform.OS === 'ios') {
-      await Clipboard.setUrlAsync(inviteLink);
-
-      Toast.show({
-        type: 'success',
-        text1: 'Invitation link copied successfully!',
-        topOffset: 64,
-      });
-
-      return;
-    }
-
-    await Clipboard.setStringAsync(inviteLink);
-
-    Toast.show({
-      type: 'success',
-      text1: 'Invitation link copied successfully!',
-    });
-    console.log('toast shown');
   };
 
   const handleRequestClose = () => {
@@ -192,40 +122,6 @@ export default function Sidebar({
             >
               {user?.email}
             </Text>
-            <View className="w-full gap-4 self-center px-2">
-              <Text className="text-center font-poppins-bold text-lg text-black sm:text-xl">
-                Free Premium Days: {remainingFreePremiumDayCount}
-              </Text>
-              <Text className="text-center font-poppins text-sm sm:text-base">
-                Share your link and get one free day of Aitherapy Premium for
-                every friend who joins with your link.
-              </Text>
-              <Pressable onPress={copyToClipboard}>
-                <Text className="rounded-md bg-slate-100 px-4 py-2 font-poppins text-xs sm:text-sm">
-                  {inviteLink.split('//')[1]}
-                </Text>
-              </Pressable>
-              <View className="flex flex-row justify-center gap-8">
-                <Pressable
-                  className="flex flex-row items-center justify-center gap-2 rounded-full bg-primary px-4 py-2"
-                  onPress={handleSharePress}
-                >
-                  <Share2 size={14} color="#ffffff" />
-                  <Text className="font-poppins-semibold text-sm text-white">
-                    Share
-                  </Text>
-                </Pressable>
-                <Pressable
-                  className="flex flex-row items-center justify-center gap-2 rounded-full bg-primary px-4 py-2"
-                  onPress={copyToClipboard}
-                >
-                  <Copy size={14} color="#ffffff" />
-                  <Text className="font-poppins-semibold text-sm text-white">
-                    Copy Link
-                  </Text>
-                </Pressable>
-              </View>
-            </View>
             <View className="w-full">
               {isUserPremium ? (
                 <Pressable
@@ -269,9 +165,7 @@ export default function Sidebar({
                   Log Out
                 </Text>
               </Pressable>
-              <Text className="mt-2 font-poppins-bold text-base text-black sm:text-lg">
-                Anytime, Anywhere
-              </Text>
+
               <View className="flex flex-row items-center gap-1">
                 <Image
                   source={aitLogo}

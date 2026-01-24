@@ -18,8 +18,8 @@
       "@context/*": ["context/*"],
       "@store/*": ["store/*"],
       "@lib/*": ["lib/*"],
+      "@providers/*": ["providers/*"],
       "@utils": ["lib/utils.ts"],
-      "@providers": ["providers/*"],
       "@firebase/auth": ["./node_modules/firebase/node_modules/@firebase/auth/dist/index.rn.d.ts"],
     }
   },

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { ActivityIndicator } from 'react-native';
 import appsFlyer from 'react-native-appsflyer';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -16,12 +16,15 @@ import { StatusBar } from 'expo-status-bar';
 
 import AuthProvider from '@context/authContext';
 
+import { ConvexClientProvider } from '@providers/ConvexClientProvider';
+
+import { useUserStore } from '@store/userStore';
+
 import Header from '@components/Header/Header';
 
 import './global.css';
 import '../globals';
-import { ConvexClientProvider } from '@/providers/ConvexClientProvider';
-import { useUserStore } from '@/store/userStore';
+import { useAppDataStore } from '@/store/appDataStore';
 
 if (__DEV__) {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -32,9 +35,8 @@ SplashScreen.setOptions({ fade: true, duration: 500 });
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [isInitializing, setIsInitializing] = useState(true);
-
   const { setInviterReferralCode } = useUserStore();
+  const { isInitializing } = useAppDataStore();
 
   const [fontsLoaded, error] = useFonts({
     'Poppins-Bold': require('../assets/fonts/Poppins-Bold.ttf'),
@@ -91,10 +93,7 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView>
       <KeyboardProvider statusBarTranslucent>
-        <AuthProvider
-          isInitializing={isInitializing}
-          setIsInitializing={setIsInitializing}
-        >
+        <AuthProvider>
           <ConvexClientProvider>
             <SafeAreaProvider initialMetrics={initialWindowMetrics}>
               <StatusBar style="dark" backgroundColor="#fff" />

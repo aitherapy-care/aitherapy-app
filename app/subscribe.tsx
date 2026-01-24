@@ -99,9 +99,6 @@ export default function Subscribe() {
               source={aitLogo}
               className="h-[24px] w-[30px] sm:h-[36px] sm:w-[50px]"
             />
-            <Text className="font-poppins-bold text-2xl sm:text-3xl">
-              <Text className="color-primary">ai</Text>therapy
-            </Text>
           </View>
           <View className="flex flex-col gap-2">
             <Text className="text-pretty text-center font-poppins-semibold text-lg text-black sm:text-xl">
@@ -114,13 +111,13 @@ export default function Subscribe() {
               <View className="flex flex-row items-center gap-2">
                 <Infinity size={20} color="#3664FD" />
                 <Text className="text-left font-poppins-medium text-sm text-black sm:text-base">
-                  Unlimited access to your AI CBT coach
+                  Unlimited access to your AI self-care companion
                 </Text>
               </View>
               <View className="flex flex-row items-center gap-2">
                 <History size={20} color="#3664FD" />
                 <Text className="text-left font-poppins-medium text-sm text-black sm:text-base">
-                  Full history of your past conversations to track your progress
+                  Full history of your past conversations
                 </Text>
               </View>
             </View>

@@ -1,25 +1,19 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  FlatList,
   type GestureResponderEvent,
   Image,
   ImageBackground,
-  Keyboard,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
   Platform,
   Text,
   TextInput,
   TouchableOpacity,
   View,
-  type ViewToken,
 } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
-import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Link, useRootNavigationState } from 'expo-router';
+import { Link } from 'expo-router';
 
 import { useMutation } from 'convex/react';
 
@@ -27,23 +21,20 @@ import { useAuth } from '@context/authContext';
 import {
   optimisticallySendMessage,
   toUIMessages,
-  type UIMessage,
   useThreadMessages,
 } from '@convex-dev/agent/react';
 import bgImage from '@images/chat-bg.png';
 import chatSendIcon from '@images/chat-send-icon.png';
 import chatSendIconDisabled from '@images/chat-send-icon-disabled.png';
-import { formatDate } from '@utils';
 
 import { useNotificationStore } from '@store/notificationStore';
 import { useUserStore } from '@store/userStore';
 
 import useNotifications from '@hooks/useNotifications';
 
-import Message from '@components/Message/Message';
-
 import { ChatConfig } from './config';
 
+import MessageList from './MessageList';
 import UpgradeButton from './UpgradeButton';
 import { api } from '@/convex/_generated/api';
 
@@ -78,33 +69,13 @@ export default function Chat({
   isScrollEnabled = true,
 }: ChatProps) {
   const [inputText, setInputText] = useState('');
-  const [isAitMessageLoading, setIsAitMessageLoading] = useState(true);
-  const [visibleDate, setVisibleDate] = useState('');
-  const [isDateVisible, setIsDateVisible] = useState(false);
   const [sessionMessageCount, setSessionMessageCount] = useState(
     ChatConfig.freemiumMessageCount,
   );
 
-  const { routes } = useRootNavigationState();
-  const isTopScreen = routes.length === 1;
-
-  const messagesRef = useRef<FlatList>(null);
-  const dateHighlighterVisibilityTimeoutRef = useRef<ReturnType<
-    typeof setTimeout
-  > | null>(null);
   const isInitialLoadRef = useRef(true);
-  const isUserScrollingRef = useRef(false); // used to prevent automatical scrolling when the user is scrolling
-  const isUserTouchingRef = useRef(false); // used to prevent automatical scrolling when the user is touching and holding
-  const lastContentLength = useRef(0);
-  const isLoadingMoreRef = useRef(false);
 
-  const {
-    aitPlaygroundMessages,
-    authenticatedSessionCount,
-    userPlaygroundMessages,
-    receiveAitPlaygroundMessage,
-    receiveUserPlaygroundMessage,
-  } = useUserStore();
+  const { authenticatedSessionCount } = useUserStore();
 
   const isFirstSession = authenticatedSessionCount === 0;
 
@@ -163,31 +134,7 @@ export default function Chat({
   );
 
   const uiMessages = toUIMessages(results);
-  const reversed = uiMessages.toReversed();
   const lastMessage = uiMessages.at(-1);
-
-  const scrollToBottom = (animated: boolean = false) => {
-    if (!messagesRef.current) return;
-
-    messagesRef.current.scrollToOffset({
-      offset: 0,
-      animated,
-    });
-  };
-
-  const handleLoadMore = useCallback(async () => {
-    if (!isUserPremium || status !== 'CanLoadMore' || isLoadingMoreRef.current)
-      return;
-
-    isLoadingMoreRef.current = true;
-
-    loadMore(ChatConfig.messageCountPerPage);
-    isLoadingMoreRef.current = false;
-  }, [isUserPremium, loadMore, status]);
-
-  useEffect(() => {
-    setIsAitMessageLoading(isLoading);
-  }, [isLoading]);
 
   // Update the query when sessionMessageCount changes for non-subscribers
   useEffect(() => {
@@ -211,7 +158,8 @@ export default function Chat({
     if (
       !canSendMessage ||
       status === 'LoadingFirstPage' ||
-      !isInitialLoadRef.current
+      !isInitialLoadRef.current ||
+      (!!lastMessage && lastMessage.status !== 'success')
     )
       return;
 
@@ -233,204 +181,9 @@ export default function Chat({
         isFirstSession,
       });
     }
-    scrollToBottom();
+
     isInitialLoadRef.current = false;
   }, [status, lastMessage]);
-
-  useEffect(() => {
-    if (!lastMessage) return;
-
-    if (
-      isPlayground &&
-      uiMessages.length >
-        aitPlaygroundMessages.length + userPlaygroundMessages.length
-    ) {
-      if (lastMessage?.role === 'assistant') {
-        receiveAitPlaygroundMessage(lastMessage.key);
-      } else if (lastMessage?.role === 'user') {
-        receiveUserPlaygroundMessage(lastMessage.key);
-      }
-    }
-
-    if (lastMessage.role !== 'assistant') return;
-
-    if (
-      !isLoading ||
-      !uiMessages.length ||
-      !messagesRef.current ||
-      isUserScrollingRef.current ||
-      isUserTouchingRef.current
-    )
-      return;
-
-    const currentLength = lastMessage.text.length;
-
-    // Only scroll if content is actually growing (streaming)
-    if (currentLength > lastContentLength.current) {
-      scrollToBottom(false);
-
-      lastContentLength.current = currentLength;
-    }
-  }, [uiMessages.length]);
-
-  useEffect(() => {
-    const keyboardShownListener = Keyboard.addListener(
-      'keyboardDidShow',
-      () => {
-        if (!isUserScrollingRef.current && isScrollEnabled && isTopScreen) {
-          scrollToBottom(false);
-        }
-      },
-    );
-
-    const keyboardWillShowListener = Keyboard.addListener(
-      'keyboardWillShow',
-      () => {
-        if (!isUserScrollingRef.current && isScrollEnabled && isTopScreen) {
-          scrollToBottom(false);
-        }
-      },
-    );
-
-    return () => {
-      keyboardShownListener.remove();
-      keyboardWillShowListener.remove();
-    };
-  }, []);
-
-  const mapMessageToUI = (message: UIMessage, idx: number) => {
-    // since the flatlist is inverted, last message is at index 0 and the first message is at the last index
-    const isFirstMessage = idx === uiMessages.length - 1;
-    const prevMessage = reversed[idx + 1] ?? null;
-
-    if (showUnlockHistory) {
-      if (isFirstMessage) {
-        return (
-          <View className="flex items-center justify-center">
-            <Message
-              className="opacity-5"
-              key={message.key}
-              message={message}
-              data-message-id={message.key}
-            />
-            <View className="absolute z-10 flex flex-col items-center justify-center gap-6 py-12">
-              <Text className="font-poppins-medium text-2xl">
-                Unlock full chat history.
-              </Text>
-              <UpgradeButton />
-            </View>
-          </View>
-        );
-      }
-    }
-
-    const addDayIndicator =
-      isFirstMessage ||
-      (prevMessage &&
-        new Date(message._creationTime).toLocaleDateString() !==
-          new Date(prevMessage._creationTime).toLocaleDateString());
-
-    if (!addDayIndicator) {
-      return (
-        <Message
-          key={message.key}
-          message={message}
-          data-message-id={message.key}
-          {...(idx === 0
-            ? {
-                className:
-                  message.status === 'pending' ? 'animate-slide-up' : '',
-              }
-            : {})}
-        />
-      );
-    }
-
-    const formattedDate = formatDate(new Date(message._creationTime));
-
-    return (
-      <View className="gap-2" key={`${formattedDate}-indicator-container`}>
-        <Text
-          key={`${formattedDate}-indicator`}
-          className="backdrop-blur-xs max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 font-poppins-semibold text-sm text-neutral-700 transition-opacity duration-300 sm:text-sm"
-        >
-          {formattedDate}
-        </Text>
-        <Message
-          key={message.key}
-          message={message}
-          data-message-id={message.key}
-          {...(idx === 0
-            ? {
-                className:
-                  message.status === 'pending' ? 'animate-slide-up' : '',
-              }
-            : {})}
-        />
-      </View>
-    );
-  };
-
-  const handleViewableItemsChanged = useCallback(
-    ({ viewableItems }: { viewableItems: ViewToken[] }) => {
-      if (viewableItems.length > 0) {
-        // Get the first (topmost) visible message
-        const topMessage = viewableItems[viewableItems.length - 1].item;
-        const date = formatDate(new Date(topMessage._creationTime));
-        setVisibleDate(date);
-        setIsDateVisible(true);
-
-        if (dateHighlighterVisibilityTimeoutRef.current) {
-          clearTimeout(dateHighlighterVisibilityTimeoutRef.current);
-        }
-
-        dateHighlighterVisibilityTimeoutRef.current = setTimeout(() => {
-          setIsDateVisible(false);
-        }, ChatConfig.dateHighlighterVisibleMs);
-      }
-    },
-    [],
-  );
-
-  const viewabilityConfig = useRef({
-    itemVisiblePercentThreshold: 10,
-    minimumViewTime: 50,
-  }).current;
-
-  const handleScroll = useCallback(
-    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-      const { layoutMeasurement, contentOffset, contentSize } =
-        event.nativeEvent;
-
-      const distanceFromTop =
-        contentSize.height - (contentOffset.y + layoutMeasurement.height);
-
-      if (contentOffset.y > ChatConfig.flatListVerticalOffset) {
-        isUserScrollingRef.current = true;
-      } else {
-        isUserScrollingRef.current = false;
-      }
-
-      const canLoadMore =
-        isUserPremium && status === 'CanLoadMore' && !isLoadingMoreRef.current;
-
-      if (distanceFromTop < ChatConfig.flatListVerticalOffset && canLoadMore) {
-        handleLoadMore();
-      }
-    },
-    [handleLoadMore, isUserPremium, status],
-  );
-
-  const handleContentSizeChange = useCallback(() => {
-    // If we're not in user-controlled scrolling mode, scroll to bottom
-    if (
-      !isUserScrollingRef.current &&
-      !isUserTouchingRef.current &&
-      uiMessages.length > 0
-    ) {
-      scrollToBottom(false);
-    }
-  }, []);
 
   const handleMessageSubmit = (event: GestureResponderEvent) => {
     event.preventDefault();
@@ -471,87 +224,49 @@ export default function Chat({
         "It's been a while. If you ever need to talk, I'm just one tap away.",
       );
     }
-
-    setTimeout(() => scrollToBottom(true), 100);
   };
 
   const isSendButtonDisabled =
-    isLoading || !inputText.trim().length || isSignupRequired;
-
-  const showUnlockHistory =
-    !isPlayground &&
-    !isUserPremium &&
-    !isFirstSession &&
-    reversed.length >= ChatConfig.freemiumMessageCount - 1;
+    isLoading ||
+    !inputText.trim().length ||
+    isSignupRequired ||
+    lastMessage?.status === 'pending' ||
+    lastMessage?.status === 'streaming';
 
   return (
     <SafeAreaView
-      edges={['top', 'bottom', 'left', 'right']}
-      className="flex w-full flex-1 items-center pb-1 pt-8"
+      edges={['bottom', 'left', 'right']}
+      className="flex w-full flex-1 flex-col items-center justify-start pb-1"
     >
       <ImageBackground
         resizeMode="cover"
-        className="flex w-full flex-1 flex-col"
+        className="flex h-full w-full flex-1 flex-col"
         source={bgImage}
       >
-        {isDateVisible ? (
-          <Animated.Text
-            entering={FadeIn.duration(300)}
-            exiting={FadeOut.duration(300)}
-            className="backdrop-blur-xs absolute top-12 z-20 w-fit self-center justify-self-center rounded-full bg-primary-light/90 px-3 py-1 font-poppins-semibold text-sm text-neutral-700"
-          >
-            {visibleDate}
-          </Animated.Text>
-        ) : null}
         <KeyboardAvoidingView
           className="grow-[1]"
-          behavior={
-            Platform.OS === 'ios' ? 'padding' : 'translate-with-padding'
-          }
-          keyboardVerticalOffset={Platform.OS === 'ios' ? 96 : 64}
+          behavior="padding"
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 96 : 72}
           enabled={isScrollEnabled}
         >
-          <FlatList
-            className="flex-1"
-            contentContainerClassName="flex-col px-6 gap-4 min-h-full py-4 justify-start"
-            ListFooterComponent={() => <View className="h-px" />}
-            data={reversed}
-            inverted
-            scrollEnabled={isScrollEnabled}
-            renderItem={({ index, item }) => mapMessageToUI(item, index)}
-            keyExtractor={item => item.key}
-            viewabilityConfig={viewabilityConfig}
-            onViewableItemsChanged={handleViewableItemsChanged}
-            ref={messagesRef}
-            onScroll={handleScroll}
-            keyboardShouldPersistTaps="handled"
-            onContentSizeChange={handleContentSizeChange}
-            onTouchStart={() => {
-              isUserTouchingRef.current = true;
-            }}
-            onTouchEnd={() => {
-              isUserTouchingRef.current = false;
-
-              // Small delay to prevent immediate scroll after touch
-              setTimeout(() => {
-                if (
-                  !isUserScrollingRef.current &&
-                  reversed.length > 0 &&
-                  isLoading
-                ) {
-                  scrollToBottom(false);
-                }
-              }, 100);
-            }}
+          <MessageList
+            data={uiMessages}
+            isFirstSession={isFirstSession}
+            isLoading={isLoading}
+            isPlayground={!!isPlayground}
+            isScrollEnabled={isScrollEnabled}
+            isUserPremium={isUserPremium}
+            loadMore={loadMore}
+            status={status}
           />
           <View
-            className={`mx-6 my-1 flex h-auto flex-row items-center ${isSubscriptionRequired ? 'justify-center' : 'justify-start'} gap-4`}
+            className={`mx-2 my-1 flex h-auto flex-row items-center ${isSubscriptionRequired ? 'justify-center' : 'justify-start'} gap-2`}
           >
             {!isSubscriptionRequired ? (
               <>
                 <TextInput
-                  className="h-auto max-h-32 min-h-12 flex-1 rounded-xl border border-slate-400 bg-white px-4 py-2 text-lg focus:border-primary"
-                  placeholder="Message Aitherapy..."
+                  className="h-auto max-h-32 min-h-12 flex-1 rounded-xl border border-slate-400 bg-white px-4 py-2 text-lg leading-normal focus:border-primary"
+                  placeholder="Talk about anything"
                   placeholderTextColor="#706E81"
                   multiline
                   disableFullscreenUI
@@ -587,15 +302,7 @@ export default function Chat({
             <Text
               className={`mx-6 text-pretty text-center font-poppins text-[9px] leading-3 ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} sm:text-sm`}
             >
-              Aitherapy uses{' '}
-              <Link
-                href="https://www.aitherapy.care/how-aitherapy-works"
-                className="underline"
-              >
-                CBT techniques
-              </Link>{' '}
-              to help you manage thoughts and emotions. Your chats are private
-              and protected with{' '}
+              Your chats with Aitherapy are private and protected with{' '}
               <Link
                 href="https://www.aitherapy.care/data-privacy"
                 className="underline"

@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, View } from 'react-native';
+import React, { useEffect, useMemo, useRef } from 'react';
+import { Animated, Easing, StyleSheet, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
@@ -16,26 +16,52 @@ export default function WaterRippleLoader({
   const ripple1 = useRef(new Animated.Value(0)).current;
   const ripple2 = useRef(new Animated.Value(0)).current;
 
+  const ripple1Data = useMemo(() => {
+    const radius = ripple1.interpolate({
+      inputRange: [0, 1],
+      outputRange: [1, 20],
+    });
+
+    const opacity = ripple1.interpolate({
+      inputRange: [0, 1],
+      outputRange: [1, 0],
+    });
+
+    return { radius, opacity };
+  }, [ripple1]);
+
+  const ripple2Data = useMemo(() => {
+    const radius = ripple2.interpolate({
+      inputRange: [0, 1],
+      outputRange: [1, 20],
+    });
+
+    const opacity = ripple2.interpolate({
+      inputRange: [0, 1],
+      outputRange: [1, 0],
+    });
+
+    return { radius, opacity };
+  }, [ripple2]);
+
   useEffect(() => {
     const createRippleAnimation = (
-      animatedValue: Animated.Value | Animated.ValueXY,
+      animatedValue: Animated.Value,
       delay = 0,
     ) => {
       return Animated.loop(
         Animated.sequence([
           Animated.delay(delay),
-          Animated.parallel([
-            Animated.timing(animatedValue, {
-              toValue: 1,
-              duration: 1800,
-              easing: Easing.bezier(0.165, 0.84, 0.44, 1),
-              useNativeDriver: true,
-            }),
-          ]),
+          Animated.timing(animatedValue, {
+            toValue: 1,
+            duration: 1800,
+            easing: Easing.bezier(0.165, 0.84, 0.44, 1),
+            useNativeDriver: false,
+          }),
           Animated.timing(animatedValue, {
             toValue: 0,
             duration: 0,
-            useNativeDriver: true,
+            useNativeDriver: false,
           }),
         ]),
       );
@@ -51,28 +77,10 @@ export default function WaterRippleLoader({
       anim1.stop();
       anim2.stop();
     };
-  }, []);
-
-  const createInterpolations = (animatedValue: Animated.Value) => {
-    const radius = animatedValue.interpolate({
-      inputRange: [0, 1],
-      outputRange: [1, 20],
-    });
-
-    const opacity = animatedValue.interpolate({
-      inputRange: [0, 1],
-      outputRange: [1, 0],
-      extrapolate: 'clamp',
-    });
-
-    return { radius, opacity };
-  };
-
-  const ripple1Data = createInterpolations(ripple1);
-  const ripple2Data = createInterpolations(ripple2);
+  }, [ripple1, ripple2]);
 
   return (
-    <View className={`items-center justify-center w-[${size}px] h-[${size}px]`}>
+    <View style={[styles.container, { width: size, height: size }]}>
       <Svg width={size} height={size} viewBox="0 0 44 44">
         <AnimatedCircle
           cx="22"
@@ -96,3 +104,10 @@ export default function WaterRippleLoader({
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+});

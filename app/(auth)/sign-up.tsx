@@ -70,7 +70,6 @@ export default function Signup() {
         password: passwordValue,
         name: nameValue,
         inviterReferralCode,
-        referralClaimedAtUTCHour: new Date().getUTCHours(),
       });
     } catch (error: any) {
       const errorValue = `${error.message}`
