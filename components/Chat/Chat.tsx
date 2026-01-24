@@ -246,7 +246,7 @@ export default function Chat({
         <KeyboardAvoidingView
           className="grow-[1]"
           behavior="padding"
-          keyboardVerticalOffset={Platform.OS === 'ios' ? 96 : 72}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 96 : 64}
           enabled={isScrollEnabled}
         >
           <MessageList

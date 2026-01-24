@@ -242,7 +242,7 @@ export default function MessageList({
     if (!messagesRef.current || !data.length || !data[data.length - 1]) return;
 
     messagesRef.current.scrollToIndex({
-      animated: false,
+      animated: true,
       index: data.length - 1,
       viewPosition: 0,
       viewOffset: 16,
@@ -464,7 +464,7 @@ export default function MessageList({
         ref={messagesRef}
         onScroll={handleScroll}
         onScrollToIndexFailed={() => {
-          messagesRef.current?.scrollToEnd({ animated: false });
+          messagesRef.current?.scrollToEnd({ animated: true });
         }}
         onContentSizeChange={handleContentSizeChange}
         keyboardShouldPersistTaps="handled"
