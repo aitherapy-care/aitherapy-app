@@ -109,7 +109,7 @@ export default function Signup() {
                 Sign Up
               </Text>
               <Text className="font-poppins-medium text-lg leading-6 text-white sm:text-xl">
-                It's Free, Forever
+                Feel better, your way
               </Text>
             </View>
           </View>

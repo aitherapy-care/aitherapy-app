@@ -57,7 +57,7 @@ const HEADER_HEIGHT = 48;
 function ScrollDownButton({ onPress, isVisible }: ScrollDownButtonProps) {
   return (
     <Pressable
-      className={`absolute bottom-32 left-[50%] z-30 -translate-x-[50%] rounded-full bg-primary/80 p-4 transition-all active:bg-primary/100 ${isVisible ? 'animate-fade-in' : 'animate-fade-out'}`}
+      className={`absolute bottom-32 left-[50%] z-30 -translate-x-[50%] rounded-full bg-primary/80 p-4 transition-all ${isVisible ? 'animate-fade-in' : 'animate-fade-out'}`}
       onPress={onPress}
     >
       <ArrowDown size={20} color="#fff" />
@@ -337,7 +337,7 @@ export default function MessageList({
     scrollPosition: number;
     screenSize: number;
   }) => {
-    const spacerHeight = animatedBottomSpacerHeight.value;
+    const spacerHeight = animatedBottomSpacerHeight.get();
 
     const contentHeight = scrollHeight - spacerHeight;
 
@@ -364,6 +364,8 @@ export default function MessageList({
       setIsUserScrolling(false);
     }
   };
+
+  console.log('isScrollDownButtonVisible :>> ', isScrollDownButtonVisible);
 
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
@@ -425,6 +427,10 @@ export default function MessageList({
     if (!messagesRef.current) return;
 
     messagesRef.current.scrollToEnd({ animated: true });
+    if (scrollDownButtonVisibilityTimeoutRef.current) {
+      clearTimeout(scrollDownButtonVisibilityTimeoutRef.current);
+    }
+    setIsScrollDownButtonVisible(false);
   }, []);
 
   const showDayIndicator = isDateVisible && initialScrollRef.current;
