@@ -17,8 +17,6 @@ import {
 } from 'react-native';
 import { KeyboardEvents } from 'react-native-keyboard-controller';
 import Animated, {
-  FadeIn,
-  FadeOut,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
@@ -365,9 +363,9 @@ export default function MessageList({
     }
   };
 
-  console.log('isScrollDownButtonVisible :>> ', isScrollDownButtonVisible);
-
   const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (initialScrollRef.current) return;
+
     const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
 
     decideUserScrolling({

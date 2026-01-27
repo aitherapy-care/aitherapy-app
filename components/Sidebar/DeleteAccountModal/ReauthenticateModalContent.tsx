@@ -151,6 +151,8 @@ export default function ReauthenticateModalContent() {
               secureTextEntry
               autoComplete="password"
               textContentType="password"
+              className="text-black"
+              placeholderTextColor="#706E81"
             />
           </>
         ) : null}
