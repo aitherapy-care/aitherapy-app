@@ -1,13 +1,16 @@
 import {
+  memo,
   useCallback,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
 import {
   ActivityIndicator,
   FlatList,
+  LayoutChangeEvent,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
   Pressable,
@@ -52,16 +55,121 @@ type ScrollDownButtonProps = {
 
 const HEADER_HEIGHT = 48;
 
-function ScrollDownButton({ onPress, isVisible }: ScrollDownButtonProps) {
-  return (
+const ScrollDownButton = memo(
+  ({ onPress, isVisible }: ScrollDownButtonProps) => (
     <Pressable
-      className={`absolute bottom-32 left-[50%] z-30 -translate-x-[50%] rounded-full bg-primary/80 p-4 transition-all ${isVisible ? 'animate-fade-in' : 'animate-fade-out'}`}
+      className={`absolute bottom-32 left-[50%] z-30 -translate-x-[50%] rounded-full bg-primary/80 p-4 transition-all ${
+        isVisible ? 'animate-fade-in' : 'animate-fade-out'
+      }`}
       onPress={onPress}
     >
       <ArrowDown size={20} color="#fff" />
     </Pressable>
-  );
-}
+  ),
+);
+
+ScrollDownButton.displayName = 'ScrollDownButton';
+
+/**
+ * OPTIMIZATION 1: Extracted and Memoized List Item
+ * This prevents the entire list from re-rendering when a new token arrives.
+ * Only the changing message will re-render.
+ */
+const MessageListItem = memo(
+  ({
+    message,
+    prevMessage,
+    isFirstMessage,
+    isLastMessage,
+    showUnlockHistory,
+    onLayout,
+  }: {
+    message: UIMessage;
+    prevMessage: UIMessage | null;
+    isFirstMessage: boolean;
+    isLastMessage: boolean;
+    showUnlockHistory: boolean;
+    onLayout?: (event: LayoutChangeEvent) => void;
+  }) => {
+    const isPendingUserMessage =
+      message.role === 'user' && message.status !== 'success';
+    const isEmptyUserMessage = message.role === 'user' && !message.text.length;
+
+    if (isPendingUserMessage || isEmptyUserMessage) {
+      return <View style={{ width: 0, height: 0 }} />;
+    }
+
+    if (showUnlockHistory && isFirstMessage) {
+      return (
+        <View className="flex items-center justify-center" onLayout={onLayout}>
+          <Message
+            className="opacity-5"
+            message={message}
+            data-message-id={message.key}
+          />
+          <View className="absolute z-10 flex flex-col items-center justify-center gap-6 py-12">
+            <Text className="font-poppins-medium text-2xl">
+              Unlock full chat history.
+            </Text>
+            <UpgradeButton />
+          </View>
+        </View>
+      );
+    }
+
+    const shouldAddDayIndicator =
+      isFirstMessage ||
+      (prevMessage &&
+        new Date(message._creationTime).toLocaleDateString() !==
+          new Date(prevMessage._creationTime).toLocaleDateString());
+
+    if (!shouldAddDayIndicator) {
+      return (
+        <View onLayout={isLastMessage ? onLayout : undefined}>
+          <Message
+            message={message}
+            data-message-id={message.key}
+            className={
+              isLastMessage && message.status === 'pending'
+                ? 'animate-slide-up'
+                : ''
+            }
+          />
+        </View>
+      );
+    }
+
+    const formattedDate = formatDate(new Date(message._creationTime));
+
+    return (
+      <View className="gap-2" onLayout={isLastMessage ? onLayout : undefined}>
+        <Text className="backdrop-blur-xs max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 font-poppins-semibold text-sm text-neutral-700 transition-opacity duration-300 sm:text-sm">
+          {formattedDate}
+        </Text>
+        <Message
+          message={message}
+          data-message-id={message.key}
+          className={
+            isLastMessage && message.status === 'pending'
+              ? 'animate-slide-up'
+              : ''
+          }
+        />
+      </View>
+    );
+  },
+  (prev, next) => {
+    return (
+      prev.message === next.message &&
+      prev.prevMessage === next.prevMessage &&
+      prev.isLastMessage === next.isLastMessage &&
+      prev.isFirstMessage === next.isFirstMessage &&
+      prev.showUnlockHistory === next.showUnlockHistory
+    );
+  },
+);
+
+MessageListItem.displayName = 'MessageListItem';
 
 export default function MessageList({
   data,
@@ -77,29 +185,21 @@ export default function MessageList({
   const [isUserScrolling, setIsUserScrolling] = useState(false);
   const [isScrollDownButtonVisible, setIsScrollDownButtonVisible] =
     useState(false);
+
   const [lastMessageHeight, setLastMessageHeight] = useState(0);
   const [viewportHeight, setViewportHeight] = useState(0);
 
   const messagesRef = useRef<FlatList>(null);
-  const lastMessageKeyRef = useRef<string>(null);
+  const lastMessageKeyRef = useRef<string | null>(null);
 
-  // behavior tracking
-  const dateHighlighterVisibilityTimeoutRef = useRef<ReturnType<
-    typeof setTimeout
-  > | null>(null);
-  const scrollDownButtonVisibilityTimeoutRef = useRef<ReturnType<
-    typeof setTimeout
-  > | null>(null);
+  // Behavior tracking refs
+  const dateHighlighterVisibilityTimeoutRef = useRef<number | null>(null);
+  const scrollDownButtonVisibilityTimeoutRef = useRef<number | null>(null);
   const isLoadingMoreRef = useRef(false);
   const isUserTouchingRef = useRef(false);
   const initialScrollRef = useRef(false);
 
   const animatedBottomSpacerHeight = useSharedValue(0);
-
-  const animatedBottomSpacerStyle = useAnimatedStyle(() => ({
-    height: animatedBottomSpacerHeight.value,
-    width: 1, // non-zero width to force layout engine to calculate this
-  }));
 
   const {
     aitPlaygroundMessages,
@@ -119,6 +219,18 @@ export default function MessageList({
     !isFirstSession &&
     data.length >= ChatConfig.freemiumMessageCount - 1;
 
+  const animatedBottomSpacerStyle = useAnimatedStyle(() => ({
+    height: animatedBottomSpacerHeight.value,
+    width: 1,
+  }));
+
+  const handleLastMessageLayout = useCallback((event: LayoutChangeEvent) => {
+    const newHeight = event.nativeEvent.layout.height;
+    setLastMessageHeight(prev =>
+      Math.abs(prev - newHeight) > 1 ? newHeight : prev,
+    );
+  }, []);
+
   const handleLoadMore = useCallback(async () => {
     if (
       !isUserPremium ||
@@ -129,115 +241,30 @@ export default function MessageList({
       return;
 
     isLoadingMoreRef.current = true;
-
     loadMore(ChatConfig.messageCountPerPage);
     isLoadingMoreRef.current = false;
   }, [isUserPremium, loadMore, status]);
 
-  const mapMessageToUI = useCallback(
-    ({ index, item: message }: { item: UIMessage; index: number }) => {
-      const isPendingUserMessage =
-        message.role === 'user' && message.status !== 'success';
-      const isEmptyUserMessage =
-        message.role === 'user' && !message.text.length;
-
-      if (isPendingUserMessage || isEmptyUserMessage) {
-        return <View style={{ width: 0, height: 0 }} />;
-      }
-
-      const isFirstMessage = index === 0;
-      const isLastMessage = index === data.length - 1;
-      const prevMessage = data[index - 1] ?? null;
-
-      if (showUnlockHistory && isFirstMessage) {
-        return (
-          <View
-            key={message.key}
-            className="flex items-center justify-center"
-            onLayout={
-              isLastMessage
-                ? e => setLastMessageHeight(e.nativeEvent.layout.height)
-                : undefined
-            }
-          >
-            <Message
-              className="opacity-5"
-              message={message}
-              data-message-id={message.key}
-            />
-            <View className="absolute z-10 flex flex-col items-center justify-center gap-6 py-12">
-              <Text className="font-poppins-medium text-2xl">
-                Unlock full chat history.
-              </Text>
-              <UpgradeButton />
-            </View>
-          </View>
-        );
-      }
-
-      const addDayIndicator =
-        isFirstMessage ||
-        (prevMessage &&
-          new Date(message._creationTime).toLocaleDateString() !==
-            new Date(prevMessage._creationTime).toLocaleDateString());
-
-      if (!addDayIndicator) {
-        return (
-          <View
-            key={message.key}
-            {...(isLastMessage
-              ? {
-                  onLayout: e =>
-                    setLastMessageHeight(e.nativeEvent.layout.height),
-                }
-              : {})}
-          >
-            <Message
-              message={message}
-              data-message-id={message.key}
-              className={
-                isLastMessage && message.status === 'pending'
-                  ? 'animate-slide-up'
-                  : ''
-              }
-            />
-          </View>
-        );
-      }
-
-      const formattedDate = formatDate(new Date(message._creationTime));
-
+  const renderItem = useCallback(
+    ({ index, item }: { item: UIMessage; index: number }) => {
       return (
-        <View
-          key={message.key}
-          className="gap-2"
-          {...(isLastMessage
-            ? {
-                onLayout: e =>
-                  setLastMessageHeight(e.nativeEvent.layout.height),
-              }
-            : {})}
-        >
-          <Text className="backdrop-blur-xs max-w-fit self-center rounded-full bg-neutral-50 px-3 py-1 font-poppins-semibold text-sm text-neutral-700 transition-opacity duration-300 sm:text-sm">
-            {formattedDate}
-          </Text>
-          <Message
-            message={message}
-            data-message-id={message.key}
-            className={
-              isLastMessage && message.status === 'pending'
-                ? 'animate-slide-up'
-                : ''
-            }
-          />
-        </View>
+        <MessageListItem
+          message={item}
+          prevMessage={data[index - 1] ?? null}
+          isFirstMessage={index === 0}
+          isLastMessage={index === data.length - 1}
+          showUnlockHistory={showUnlockHistory}
+          onLayout={
+            index === data.length - 1 ? handleLastMessageLayout : undefined
+          }
+        />
       );
     },
-    [showUnlockHistory, data],
+    [data, showUnlockHistory, handleLastMessageLayout],
   );
 
   const scrollToLastMessage = useCallback(() => {
-    if (!messagesRef.current || !data.length || !data[data.length - 1]) return;
+    if (!messagesRef.current || !data.length) return;
 
     messagesRef.current.scrollToIndex({
       animated: true,
@@ -245,30 +272,25 @@ export default function MessageList({
       viewPosition: 0,
       viewOffset: 16,
     });
-  }, [data]);
+  }, [data.length]);
 
   const handleKeyboardWillOpen = useCallback(() => {
     if (isUserScrolling) return;
-
     scrollToLastMessage();
   }, [isUserScrolling, scrollToLastMessage]);
 
   useEffect(() => {
-    const keyboardWillShowListener = KeyboardEvents.addListener(
+    const keyboardListener = KeyboardEvents.addListener(
       'keyboardWillShow',
       handleKeyboardWillOpen,
     );
-
-    return () => {
-      keyboardWillShowListener.remove();
-    };
-  }, [handleKeyboardWillOpen, scrollToLastMessage]);
+    return () => keyboardListener.remove();
+  }, [handleKeyboardWillOpen]);
 
   useLayoutEffect(() => {
     if (lastMessage?.role === 'user') return;
 
     let targetHeight;
-
     if (isStreaming) {
       targetHeight = Math.max(0, viewportHeight - 54);
     } else {
@@ -281,7 +303,7 @@ export default function MessageList({
     animatedBottomSpacerHeight.value = withTiming(targetHeight, {
       duration: 200,
     });
-  }, [isStreaming, lastMessageHeight, lastMessage?.role]);
+  }, [isStreaming, lastMessageHeight, lastMessage?.role, viewportHeight]);
 
   useEffect(() => {
     if (!lastMessage || !isPlayground) return;
@@ -296,13 +318,13 @@ export default function MessageList({
         receiveUserPlaygroundMessage(lastMessage.key);
       }
     }
-  }, [data.length]);
+  }, [data.length, isPlayground]);
 
   const handleViewableItemsChanged = useCallback(
     ({ viewableItems }: { viewableItems: ViewToken[] }) => {
       if (viewableItems.length > 0) {
-        const bottomMessage = viewableItems[viewableItems.length - 1].item;
-
+        const bottomMessage = viewableItems[viewableItems.length - 1]
+          .item as UIMessage;
         if (!bottomMessage) return;
 
         const date = formatDate(new Date(bottomMessage._creationTime));
@@ -312,7 +334,6 @@ export default function MessageList({
         if (dateHighlighterVisibilityTimeoutRef.current) {
           clearTimeout(dateHighlighterVisibilityTimeoutRef.current);
         }
-
         dateHighlighterVisibilityTimeoutRef.current = setTimeout(() => {
           setIsDateVisible(false);
         }, ChatConfig.dateHighlighterVisibleMs);
@@ -321,78 +342,69 @@ export default function MessageList({
     [],
   );
 
-  const viewabilityConfig = useRef({
-    itemVisiblePercentThreshold: 10,
-    minimumViewTime: 50,
-  }).current;
+  const viewabilityConfig = useMemo(
+    () => ({
+      itemVisiblePercentThreshold: 10,
+      minimumViewTime: 50,
+    }),
+    [],
+  );
 
-  const decideUserScrolling = ({
-    screenSize,
-    scrollHeight,
-    scrollPosition,
-  }: {
-    scrollHeight: number;
-    scrollPosition: number;
-    screenSize: number;
-  }) => {
-    const spacerHeight = animatedBottomSpacerHeight.get();
+  const decideUserScrolling = useCallback(
+    (
+      contentOffset: number,
+      contentSizeHeight: number,
+      layoutMeasurementHeight: number,
+    ) => {
+      const spacerHeight = animatedBottomSpacerHeight.get();
+      const contentHeight = contentSizeHeight - spacerHeight;
+      const distanceFromBottom =
+        contentHeight - (contentOffset + layoutMeasurementHeight);
 
-    const contentHeight = scrollHeight - spacerHeight;
+      setIsScrollDownButtonVisible(false);
 
-    const distanceFromBottom = contentHeight - (scrollPosition + screenSize);
-
-    setIsScrollDownButtonVisible(false);
-
-    if (scrollDownButtonVisibilityTimeoutRef.current) {
-      clearTimeout(scrollDownButtonVisibilityTimeoutRef.current);
-    }
-
-    if (distanceFromBottom > ChatConfig.flatListVerticalOffset) {
-      if (!isUserScrolling) {
-        setIsUserScrolling(true);
+      if (scrollDownButtonVisibilityTimeoutRef.current) {
+        clearTimeout(scrollDownButtonVisibilityTimeoutRef.current);
       }
 
-      scrollDownButtonVisibilityTimeoutRef.current = setTimeout(() => {
-        setIsScrollDownButtonVisible(true);
-      }, 1000);
-    } else if (
-      distanceFromBottom <= ChatConfig.flatListVerticalOffset &&
-      isUserScrolling
-    ) {
-      setIsUserScrolling(false);
-    }
-  };
+      if (distanceFromBottom > ChatConfig.flatListVerticalOffset) {
+        if (!isUserScrolling) setIsUserScrolling(true);
 
-  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    if (initialScrollRef.current) return;
+        scrollDownButtonVisibilityTimeoutRef.current = setTimeout(() => {
+          setIsScrollDownButtonVisible(true);
+        }, 1000);
+      } else if (
+        distanceFromBottom <= ChatConfig.flatListVerticalOffset &&
+        isUserScrolling
+      ) {
+        setIsUserScrolling(false);
+      }
+    },
+    [isUserScrolling, animatedBottomSpacerHeight],
+  );
 
-    const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
+  const handleScroll = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      if (!initialScrollRef.current) return;
 
-    decideUserScrolling({
-      screenSize: layoutMeasurement.height,
-      scrollHeight: contentSize.height,
-      scrollPosition: contentOffset.y,
-    });
+      const { layoutMeasurement, contentOffset, contentSize } =
+        event.nativeEvent;
 
-    const canLoadMore =
-      isUserPremium && status === 'CanLoadMore' && !isLoadingMoreRef.current;
+      decideUserScrolling(
+        contentOffset.y,
+        contentSize.height,
+        layoutMeasurement.height,
+      );
 
-    if (contentOffset.y < ChatConfig.flatListVerticalOffset && canLoadMore) {
-      handleLoadMore();
-    }
-  };
+      const canLoadMore =
+        isUserPremium && status === 'CanLoadMore' && !isLoadingMoreRef.current;
 
-  const handleMomentumScrollEnd = (
-    event: NativeSyntheticEvent<NativeScrollEvent>,
-  ) => {
-    const { layoutMeasurement, contentOffset, contentSize } = event.nativeEvent;
-
-    decideUserScrolling({
-      screenSize: layoutMeasurement.height,
-      scrollHeight: contentSize.height,
-      scrollPosition: contentOffset.y,
-    });
-  };
+      if (contentOffset.y < ChatConfig.flatListVerticalOffset && canLoadMore) {
+        handleLoadMore();
+      }
+    },
+    [decideUserScrolling, handleLoadMore, isUserPremium, status],
+  );
 
   const handleContentSizeChange = () => {
     if (!data.length) return;
@@ -401,30 +413,27 @@ export default function MessageList({
       setTimeout(() => {
         scrollToLastMessage();
         initialScrollRef.current = true;
-      }, 150);
+      }, 100);
       return;
     }
 
     if (!lastMessage) return;
 
-    const isNewMessage = lastMessage?.key !== lastMessageKeyRef.current;
+    if (lastMessage.key !== lastMessageKeyRef.current) {
+      lastMessageKeyRef.current = lastMessage.key;
+      const shouldScrollToBottom =
+        !isUserScrolling || (isStreaming && !isUserScrolling);
 
-    lastMessageKeyRef.current = lastMessage.key;
-
-    const shouldScrollToBottom =
-      (isNewMessage && !isUserScrolling) || (isStreaming && !isUserScrolling);
-
-    if (shouldScrollToBottom) {
-      requestAnimationFrame(() => {
-        scrollToLastMessage();
-      });
+      if (shouldScrollToBottom) {
+        requestAnimationFrame(() => {
+          scrollToLastMessage();
+        });
+      }
     }
   };
 
   const handleScrollDownButtonPress = useCallback(() => {
-    if (!messagesRef.current) return;
-
-    messagesRef.current.scrollToEnd({ animated: true });
+    messagesRef.current?.scrollToEnd({ animated: true });
     if (scrollDownButtonVisibilityTimeoutRef.current) {
       clearTimeout(scrollDownButtonVisibilityTimeoutRef.current);
     }
@@ -433,10 +442,29 @@ export default function MessageList({
 
   const showDayIndicator = isDateVisible && initialScrollRef.current;
 
+  const ListFooterComponent = useMemo(
+    () => <Animated.View style={animatedBottomSpacerStyle} />,
+    [animatedBottomSpacerStyle],
+  );
+
+  const ListHeaderComponent = useMemo(
+    () =>
+      isLoadingMoreRef.current ? (
+        <ActivityIndicator className="self-center justify-self-center" />
+      ) : (
+        <View style={{ width: 0, height: 0 }} />
+      ),
+    [isLoadingMoreRef.current],
+  );
+
+  const keyExtractor = useCallback((item: UIMessage) => item?.key, []);
+
   return (
     <>
       <Text
-        className={`backdrop-blur-xs absolute top-6 z-20 w-fit self-center ${showDayIndicator ? 'animate-fade-in' : 'animate-fade-out'} justify-self-center rounded-full bg-primary-light/90 px-3 py-1 font-poppins-semibold text-sm text-neutral-700`}
+        className={`backdrop-blur-xs absolute top-6 z-20 w-fit self-center ${
+          showDayIndicator ? 'animate-fade-in' : 'animate-fade-out'
+        } justify-self-center rounded-full bg-primary-light/90 px-3 py-1 font-poppins-semibold text-sm text-neutral-700`}
       >
         {visibleDate}
       </Text>
@@ -446,44 +474,37 @@ export default function MessageList({
       />
 
       <FlatList
+        ref={messagesRef}
+        data={data}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
+        removeClippedSubviews={true}
+        maxToRenderPerBatch={10}
+        windowSize={5}
+        initialNumToRender={15}
         className="relative flex-1"
         contentContainerClassName="flex-col px-6 gap-4 py-4 justify-start"
-        ListFooterComponent={
-          <Animated.View style={animatedBottomSpacerStyle} />
-        }
-        ListHeaderComponent={
-          isLoadingMoreRef.current ? (
-            <ActivityIndicator className="self-center justify-self-center" />
-          ) : (
-            <View style={{ width: 0, height: 0 }} />
-          )
-        }
-        data={data}
+        ListFooterComponent={ListFooterComponent}
+        ListHeaderComponent={ListHeaderComponent}
         scrollEnabled={isScrollEnabled}
-        renderItem={mapMessageToUI}
-        keyExtractor={item => item?.key}
         viewabilityConfig={viewabilityConfig}
         onViewableItemsChanged={handleViewableItemsChanged}
         maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
-        ref={messagesRef}
         onScroll={handleScroll}
-        onScrollToIndexFailed={() => {
-          messagesRef.current?.scrollToEnd({ animated: true });
-        }}
+        onScrollToIndexFailed={() =>
+          messagesRef.current?.scrollToEnd({ animated: true })
+        }
         onContentSizeChange={handleContentSizeChange}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
-        onLayout={e => {
-          setViewportHeight(e.nativeEvent.layout.height);
-        }}
+        onLayout={e => setViewportHeight(e.nativeEvent.layout.height)}
         onScrollBeginDrag={() => {
           isUserTouchingRef.current = true;
         }}
         onScrollEndDrag={() => {
           isUserTouchingRef.current = false;
         }}
-        onMomentumScrollEnd={handleMomentumScrollEnd}
-        scrollEventThrottle={16}
+        scrollEventThrottle={16} // 16ms = 60fps
       />
     </>
   );
