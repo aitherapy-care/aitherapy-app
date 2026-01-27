@@ -7,28 +7,28 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		034685B5B4020A563AADE602 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 050900C2D6E6A31E0277A4FB /* PrivacyInfo.xcprivacy */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		2D35A3F6506EAF23AB5D6991 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 4FDC45861E9FA481733E2012 /* PrivacyInfo.xcprivacy */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		5A05DE75199799B61DB8C34F /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC89A520842C9100791E8937 /* ExpoModulesProvider.swift */; };
-		8EE29C42E46E4474BAAD17BF /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 7CB06D4E3815426F8A8655A5 /* GoogleService-Info.plist */; };
+		565F7112C3EDE18F5749CA9A /* Pods_Aitherapy.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AB3B4A1C3D2DA55CE05C11D4 /* Pods_Aitherapy.framework */; };
+		AB42D3360702470DADCCC27A /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 125A4B67B63246F5854E646E /* GoogleService-Info.plist */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
-		BFA8FE911F9197CF06D8CB74 /* Pods_Aitherapy.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7D6408525FDB9E83DB8E8FB4 /* Pods_Aitherapy.framework */; };
+		EFCFF46249AADC933CEE4823 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0E1BFA63CFCBF941236F263 /* ExpoModulesProvider.swift */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		050900C2D6E6A31E0277A4FB /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Aitherapy/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		125A4B67B63246F5854E646E /* GoogleService-Info.plist */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Aitherapy/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* Aitherapy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aitherapy.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Aitherapy/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Aitherapy/Info.plist; sourceTree = "<group>"; };
-		4FCA39A82FDA0ED338AEC6DF /* Pods-Aitherapy.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Aitherapy.debug.xcconfig"; path = "Target Support Files/Pods-Aitherapy/Pods-Aitherapy.debug.xcconfig"; sourceTree = "<group>"; };
-		7CB06D4E3815426F8A8655A5 /* GoogleService-Info.plist */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Aitherapy/GoogleService-Info.plist"; sourceTree = "<group>"; };
-		7D6408525FDB9E83DB8E8FB4 /* Pods_Aitherapy.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Aitherapy.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		4FDC45861E9FA481733E2012 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Aitherapy/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		6628B78498204ADA161C6D0D /* Pods-Aitherapy.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Aitherapy.release.xcconfig"; path = "Target Support Files/Pods-Aitherapy/Pods-Aitherapy.release.xcconfig"; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = Aitherapy/SplashScreen.storyboard; sourceTree = "<group>"; };
+		AB3B4A1C3D2DA55CE05C11D4 /* Pods_Aitherapy.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Aitherapy.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA53602A8145A93643A3A7FD /* Pods-Aitherapy.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Aitherapy.debug.xcconfig"; path = "Target Support Files/Pods-Aitherapy/Pods-Aitherapy.debug.xcconfig"; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
-		CC89A520842C9100791E8937 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Aitherapy/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
-		EAF22E8FD03DFA7176A7CA15 /* Pods-Aitherapy.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Aitherapy.release.xcconfig"; path = "Target Support Files/Pods-Aitherapy/Pods-Aitherapy.release.xcconfig"; sourceTree = "<group>"; };
+		D0E1BFA63CFCBF941236F263 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Aitherapy/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Aitherapy/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9 /* Aitherapy-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "Aitherapy-Bridging-Header.h"; path = "Aitherapy/Aitherapy-Bridging-Header.h"; sourceTree = "<group>"; };
@@ -39,7 +39,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BFA8FE911F9197CF06D8CB74 /* Pods_Aitherapy.framework in Frameworks */,
+				565F7112C3EDE18F5749CA9A /* Pods_Aitherapy.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -55,8 +55,8 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
-				7CB06D4E3815426F8A8655A5 /* GoogleService-Info.plist */,
-				050900C2D6E6A31E0277A4FB /* PrivacyInfo.xcprivacy */,
+				125A4B67B63246F5854E646E /* GoogleService-Info.plist */,
+				4FDC45861E9FA481733E2012 /* PrivacyInfo.xcprivacy */,
 			);
 			name = Aitherapy;
 			sourceTree = "<group>";
@@ -65,19 +65,9 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				7D6408525FDB9E83DB8E8FB4 /* Pods_Aitherapy.framework */,
+				AB3B4A1C3D2DA55CE05C11D4 /* Pods_Aitherapy.framework */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		3E4DDDBEA01E53637586753F /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				4FCA39A82FDA0ED338AEC6DF /* Pods-Aitherapy.debug.xcconfig */,
-				EAF22E8FD03DFA7176A7CA15 /* Pods-Aitherapy.release.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -94,8 +84,8 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				3E4DDDBEA01E53637586753F /* Pods */,
-				AC81CC50B7F3F443A515A295 /* ExpoModulesProviders */,
+				D64924514A0E7F86C6217DBF /* Pods */,
+				B5FBE870979ACB7CD151DE9A /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -110,10 +100,18 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		AC81CC50B7F3F443A515A295 /* ExpoModulesProviders */ = {
+		96C74AC22A5E20DB2FCA8FCE /* Aitherapy */ = {
 			isa = PBXGroup;
 			children = (
-				DE0C1F34CB4D59C60BB25496 /* Aitherapy */,
+				D0E1BFA63CFCBF941236F263 /* ExpoModulesProvider.swift */,
+			);
+			name = Aitherapy;
+			sourceTree = "<group>";
+		};
+		B5FBE870979ACB7CD151DE9A /* ExpoModulesProviders */ = {
+			isa = PBXGroup;
+			children = (
+				96C74AC22A5E20DB2FCA8FCE /* Aitherapy */,
 			);
 			name = ExpoModulesProviders;
 			sourceTree = "<group>";
@@ -127,12 +125,14 @@
 			path = Aitherapy/Supporting;
 			sourceTree = "<group>";
 		};
-		DE0C1F34CB4D59C60BB25496 /* Aitherapy */ = {
+		D64924514A0E7F86C6217DBF /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				CC89A520842C9100791E8937 /* ExpoModulesProvider.swift */,
+				BA53602A8145A93643A3A7FD /* Pods-Aitherapy.debug.xcconfig */,
+				6628B78498204ADA161C6D0D /* Pods-Aitherapy.release.xcconfig */,
 			);
-			name = Aitherapy;
+			name = Pods;
+			path = Pods;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -143,13 +143,13 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Aitherapy" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
-				9B5A356DAB49979518190D4C /* [Expo] Configure project */,
+				73D9A646491F5FE8DE6A6A72 /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
-				40806FCAAA069DB76C635B78 /* [CP] Embed Pods Frameworks */,
+				258A7EF1ABFFDACC01CA1C15 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -199,8 +199,8 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
-				8EE29C42E46E4474BAAD17BF /* GoogleService-Info.plist in Resources */,
-				034685B5B4020A563AADE602 /* PrivacyInfo.xcprivacy in Resources */,
+				AB42D3360702470DADCCC27A /* GoogleService-Info.plist in Resources */,
+				2D35A3F6506EAF23AB5D6991 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -246,7 +246,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		40806FCAAA069DB76C635B78 /* [CP] Embed Pods Frameworks */ = {
+		258A7EF1ABFFDACC01CA1C15 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -267,6 +267,30 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Aitherapy/Pods-Aitherapy-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		73D9A646491F5FE8DE6A6A72 /* [Expo] Configure project */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env",
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/Aitherapy/Aitherapy.entitlements",
+				"$(SRCROOT)/Pods/Target Support Files/Pods-Aitherapy/expo-configure-project.sh",
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Pods/Target Support Files/Pods-Aitherapy/ExpoModulesProvider.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Aitherapy/expo-configure-project.sh\"\n";
 		};
 		800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -330,30 +354,6 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Aitherapy/Pods-Aitherapy-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		9B5A356DAB49979518190D4C /* [Expo] Configure project */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/.xcode.env",
-				"$(SRCROOT)/.xcode.env.local",
-				"$(SRCROOT)/Aitherapy/Aitherapy.entitlements",
-				"$(SRCROOT)/Pods/Target Support Files/Pods-Aitherapy/expo-configure-project.sh",
-			);
-			name = "[Expo] Configure project";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(SRCROOT)/Pods/Target Support Files/Pods-Aitherapy/ExpoModulesProvider.swift",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Aitherapy/expo-configure-project.sh\"\n";
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -362,7 +362,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
-				5A05DE75199799B61DB8C34F /* ExpoModulesProvider.swift in Sources */,
+				EFCFF46249AADC933CEE4823 /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -371,7 +371,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 4FCA39A82FDA0ED338AEC6DF /* Pods-Aitherapy.debug.xcconfig */;
+			baseConfigurationReference = BA53602A8145A93643A3A7FD /* Pods-Aitherapy.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -408,7 +408,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = EAF22E8FD03DFA7176A7CA15 /* Pods-Aitherapy.release.xcconfig */;
+			baseConfigurationReference = 6628B78498204ADA161C6D0D /* Pods-Aitherapy.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
