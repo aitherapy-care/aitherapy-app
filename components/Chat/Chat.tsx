@@ -1,15 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  type GestureResponderEvent,
-  Image,
-  ImageBackground,
-  Platform,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ImageBackground, Text, View } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -24,8 +15,6 @@ import {
   useThreadMessages,
 } from '@convex-dev/agent/react';
 import bgImage from '@images/chat-bg.png';
-import chatSendIcon from '@images/chat-send-icon.png';
-import chatSendIconDisabled from '@images/chat-send-icon-disabled.png';
 
 import { useNotificationStore } from '@store/notificationStore';
 import { useUserStore } from '@store/userStore';
@@ -36,6 +25,7 @@ import { ChatConfig } from './config';
 
 import MessageList from './MessageList';
 import UpgradeButton from './UpgradeButton';
+import UserInput from './UserInput';
 import { api } from '@/convex/_generated/api';
 
 type ChatProps =
@@ -77,24 +67,24 @@ export default function Chat({
 
   const { authenticatedSessionCount } = useUserStore();
 
-  const isFirstSession = authenticatedSessionCount === 0;
-
   const { setNotificationsDismissedCount, notificationsDismissedCount } =
     useNotificationStore();
-
-  const { isInitializing, isUserPremium } = useAuth();
 
   const { scheduleInactivityNotification, cancelAllScheduledNotifications } =
     useNotifications();
 
-  const sendMessage = useMutation(api.v2.chat.sendMessage).withOptimisticUpdate(
-    (store, args) => {
-      optimisticallySendMessage(api.v2.chat.listChatMessages)(store, {
-        threadId: args.threadId,
-        prompt: args.message,
-      });
-    },
-  );
+  const isFirstSession = authenticatedSessionCount === 0;
+
+  const { isInitializing, isUserPremium } = useAuth();
+
+  const sendAitMessage = useMutation(
+    api.v2.chat.sendMessage,
+  ).withOptimisticUpdate((store, args) => {
+    optimisticallySendMessage(api.v2.chat.listChatMessages)(store, {
+      threadId: args.threadId,
+      prompt: args.message,
+    });
+  });
 
   const sendPlaygroundMessage = useMutation(
     api.v2.chat.sendPlaygroundMessage,
@@ -136,6 +126,49 @@ export default function Chat({
   const uiMessages = toUIMessages(results);
   const lastMessage = uiMessages.at(-1);
 
+  const isSendButtonDisabled =
+    isLoading ||
+    isSignupRequired ||
+    lastMessage?.status === 'pending' ||
+    lastMessage?.status === 'streaming';
+
+  const sendMessage = () => {
+    cancelAllScheduledNotifications();
+    setNotificationsDismissedCount(0);
+    setInputText('');
+
+    if (isPlayground) {
+      sendPlaygroundMessage({
+        threadId: threadConfig.threadId,
+        message: inputText,
+      });
+    } else {
+      if (!isUserPremium) {
+        setSessionMessageCount(prev => prev + 2);
+      }
+
+      sendAitMessage({
+        message: inputText,
+        threadId: threadConfig.threadId,
+      });
+    }
+
+    if (notificationsDismissedCount < 3) {
+      scheduleInactivityNotification(
+        3,
+        "Remember, I'm always here when you need to talk.",
+      );
+      scheduleInactivityNotification(
+        5,
+        "Haven't checked in for a while. Let's chat whenever you're ready.",
+      );
+      scheduleInactivityNotification(
+        15,
+        "It's been a while. If you ever need to talk, I'm just one tap away.",
+      );
+    }
+  };
+
   // Update the query when sessionMessageCount changes for non-subscribers
   useEffect(() => {
     if (isPlayground) return;
@@ -175,7 +208,7 @@ export default function Chat({
     if (isPlayground) {
       sendPlaygroundMessage({ threadId: threadConfig.threadId, message: '' });
     } else {
-      sendMessage({
+      sendAitMessage({
         threadId: threadConfig.threadId,
         message: '',
         isFirstSession,
@@ -184,54 +217,6 @@ export default function Chat({
 
     isInitialLoadRef.current = false;
   }, [status, lastMessage]);
-
-  const handleMessageSubmit = (event: GestureResponderEvent) => {
-    event.preventDefault();
-
-    if (isSendButtonDisabled) return;
-
-    cancelAllScheduledNotifications();
-    setNotificationsDismissedCount(0);
-    setInputText('');
-
-    if (isPlayground) {
-      sendPlaygroundMessage({
-        threadId: threadConfig.threadId,
-        message: inputText,
-      });
-    } else {
-      if (!isUserPremium) {
-        setSessionMessageCount(prev => prev + 2);
-      }
-
-      sendMessage({
-        message: inputText,
-        threadId: threadConfig.threadId,
-      });
-    }
-
-    if (notificationsDismissedCount < 3) {
-      scheduleInactivityNotification(
-        3,
-        "Remember, I'm always here when you need to talk.",
-      );
-      scheduleInactivityNotification(
-        5,
-        "Haven't checked in for a while. Let's chat whenever you're ready.",
-      );
-      scheduleInactivityNotification(
-        15,
-        "It's been a while. If you ever need to talk, I'm just one tap away.",
-      );
-    }
-  };
-
-  const isSendButtonDisabled =
-    isLoading ||
-    !inputText.trim().length ||
-    isSignupRequired ||
-    lastMessage?.status === 'pending' ||
-    lastMessage?.status === 'streaming';
 
   return (
     <SafeAreaView
@@ -263,35 +248,10 @@ export default function Chat({
             className={`mx-2 my-1 flex h-auto flex-row items-center ${isSubscriptionRequired ? 'justify-center' : 'justify-start'} gap-2`}
           >
             {!isSubscriptionRequired ? (
-              <>
-                <TextInput
-                  className="h-auto max-h-32 min-h-12 flex-1 rounded-xl border border-slate-400 bg-white px-4 py-2 text-lg leading-normal focus:border-primary"
-                  placeholder="Talk about anything"
-                  placeholderTextColor="#706E81"
-                  multiline
-                  disableFullscreenUI
-                  textAlignVertical="center"
-                  editable={
-                    !isLoading && !isSignupRequired && !isSubscriptionRequired
-                  }
-                  value={inputText}
-                  onChange={e => {
-                    setInputText(e.nativeEvent.text);
-                  }}
-                />
-                <TouchableOpacity
-                  className="flex h-12 w-12 items-center justify-center self-end rounded-full bg-white pl-1 shadow-sm shadow-slate-200"
-                  disabled={isSendButtonDisabled}
-                  onPress={handleMessageSubmit}
-                >
-                  <Image
-                    source={
-                      isSendButtonDisabled ? chatSendIconDisabled : chatSendIcon
-                    }
-                    className="h-6 w-6"
-                  />
-                </TouchableOpacity>
-              </>
+              <UserInput
+                isDisabled={isSendButtonDisabled}
+                sendMessage={sendMessage}
+              />
             ) : (
               <UpgradeButton />
             )}

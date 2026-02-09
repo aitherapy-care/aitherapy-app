@@ -15,16 +15,17 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 
 import AuthProvider from '@context/authContext';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { ConvexClientProvider } from '@providers/ConvexClientProvider';
 
+import { useAppDataStore } from '@store/appDataStore';
 import { useUserStore } from '@store/userStore';
 
 import Header from '@components/Header/Header';
 
 import './global.css';
 import '../globals';
-import { useAppDataStore } from '@/store/appDataStore';
 
 if (__DEV__) {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -88,37 +89,44 @@ export default function RootLayout() {
     };
   }, []);
 
+  const queryClient = new QueryClient();
+
   if (!fontsLoaded && !error) return <ActivityIndicator />;
 
   return (
     <GestureHandlerRootView>
       <KeyboardProvider statusBarTranslucent>
-        <AuthProvider>
-          <ConvexClientProvider>
-            <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-              <StatusBar style="dark" backgroundColor="#fff" />
-              <Stack>
-                <Stack.Screen
-                  options={{
-                    header: () => <Header />,
-                    headerTitle: '',
-                    orientation: 'all',
-                  }}
-                  name="index"
-                />
-                <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-                <Stack.Screen
-                  name="subscribe"
-                  options={{
-                    headerShown: false,
-                    presentation: 'transparentModal',
-                  }}
-                />
-              </Stack>
-            </SafeAreaProvider>
-            <Toast />
-          </ConvexClientProvider>
-        </AuthProvider>
+        <QueryClientProvider client={queryClient}>
+          <AuthProvider>
+            <ConvexClientProvider>
+              <SafeAreaProvider initialMetrics={initialWindowMetrics}>
+                <StatusBar style="dark" backgroundColor="#fff" />
+                <Stack>
+                  <Stack.Screen
+                    options={{
+                      header: () => <Header />,
+                      headerTitle: '',
+                      orientation: 'all',
+                    }}
+                    name="index"
+                  />
+                  <Stack.Screen
+                    name="(auth)"
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="subscribe"
+                    options={{
+                      headerShown: false,
+                      presentation: 'transparentModal',
+                    }}
+                  />
+                </Stack>
+              </SafeAreaProvider>
+              <Toast />
+            </ConvexClientProvider>
+          </AuthProvider>
+        </QueryClientProvider>
       </KeyboardProvider>
     </GestureHandlerRootView>
   );

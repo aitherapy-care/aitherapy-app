@@ -106,6 +106,7 @@ const config: AppJSONConfig = {
       'expo-router',
       'expo-apple-authentication',
       'expo-localization',
+      'expo-speech-recognition',
       [
         '@heartbot/expo-google-authentication',
         {

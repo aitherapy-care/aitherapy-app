@@ -9,7 +9,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleDisplayName</key>
-    <string>Aitherapy</string>
+    <string>Aitherapy (Dev)</string>
     <key>CFBundleExecutable</key>
     <string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key>
@@ -36,13 +36,19 @@
       <dict>
         <key>CFBundleURLSchemes</key>
         <array>
-          <string>com.googleusercontent.apps.257035617369-c2cp2f2f5q21a9jpb3c3qr0841o90i3l</string>
+          <string>com.googleusercontent.apps.762372011562-n0isb53ndeem1hhs7od1nd75lf1teplv</string>
         </array>
       </dict>
       <dict>
         <key>CFBundleURLSchemes</key>
         <array>
           <string>exp+aitherapy</string>
+        </array>
+      </dict>
+      <dict>
+        <key>CFBundleURLSchemes</key>
+        <array>
+          <string>com.googleusercontent.apps.762372011562-887vg4d0uo81s0ga3qnbk46h7a3869ld</string>
         </array>
       </dict>
     </array>

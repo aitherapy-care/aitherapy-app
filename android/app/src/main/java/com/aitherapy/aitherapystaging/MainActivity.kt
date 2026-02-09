@@ -1,4 +1,4 @@
-package com.aitherapy.aitherapy
+package com.aitherapy.aitherapystaging
 import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build
