@@ -194,16 +194,16 @@ export default function Signup() {
           </Text>
         </Pressable>
         <Text className="self-center text-balance font-poppins-medium text-sm text-white sm:text-base">
-          By signing up, you agree to Aitherapy&apos;s&nbsp;
+          By signing up, you agree to Faye&apos;s&nbsp;
           <Link
             className="underline"
-            href="https://www.aitherapy.care/privacy-policy"
+            href="https://www.talktofayeai.com/privacy-policy"
           >
             Privacy Policy
           </Link>
           &nbsp; and&nbsp;
           <Link
-            href="https://www.aitherapy.care/terms-and-conditions"
+            href="https://www.talktofayeai.com/terms-and-conditions"
             className="underline"
           >
             Terms and Conditions

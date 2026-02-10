@@ -99,8 +99,8 @@ export default function Subscribe() {
               source={aitLogo}
               className="h-[24px] w-[30px] sm:h-[36px] sm:w-[50px]"
             />
-            <Text className="font-poppins-bold text-2xl sm:text-3xl">
-              <Text className="color-primary">ai</Text>therapy
+            <Text className="font-poppins-bold text-2xl color-primary sm:text-3xl">
+              Faye
             </Text>
           </View>
           <View className="flex flex-col gap-2">

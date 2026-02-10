@@ -70,11 +70,6 @@ const ScrollDownButton = memo(
 
 ScrollDownButton.displayName = 'ScrollDownButton';
 
-/**
- * OPTIMIZATION 1: Extracted and Memoized List Item
- * This prevents the entire list from re-rendering when a new token arrives.
- * Only the changing message will re-render.
- */
 const MessageListItem = memo(
   ({
     message,

@@ -29,11 +29,10 @@ export default function Header() {
     <View className="flex flex-1 flex-row items-center gap-2">
       <Image source={aitLogo} className="h-6 w-[1.875rem] sm:h-8 sm:w-10" />
       <Text
-        className="grow font-poppins-bold text-xl leading-loose sm:text-2xl"
+        className="grow font-poppins-bold text-xl leading-loose color-primary sm:text-2xl"
         style={{ fontWeight: 'semibold' }}
       >
-        <Text className="color-primary">ai</Text>
-        therapy
+        Faye
       </Text>
     </View>
   );

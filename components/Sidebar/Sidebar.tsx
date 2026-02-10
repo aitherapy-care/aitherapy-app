@@ -171,8 +171,8 @@ export default function Sidebar({
                   source={aitLogo}
                   className="h-[16px] w-[20px] sm:h-[24px] sm:w-[30px]"
                 />
-                <Text className="font-poppins-bold text-base text-black sm:text-lg">
-                  <Text className="text-primary">ai</Text>therapy
+                <Text className="font-poppins-bold text-base text-primary sm:text-lg">
+                  Faye
                 </Text>
               </View>
             </View>

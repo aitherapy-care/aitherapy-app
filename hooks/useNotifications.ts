@@ -55,7 +55,7 @@ export default function useNotifications() {
 
     await notifee.createTriggerNotification(
       {
-        title: 'Aitherapy',
+        title: 'Faye',
         body: message,
         id: `${days}-reminder`,
         android: {

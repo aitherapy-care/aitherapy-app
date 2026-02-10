@@ -302,9 +302,9 @@ export default function Chat({
             <Text
               className={`mx-6 text-pretty text-center font-poppins text-[9px] leading-3 ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} sm:text-sm`}
             >
-              Your chats with Aitherapy are private and protected with{' '}
+              Your chats with Faye are private and protected with{' '}
               <Link
-                href="https://www.aitherapy.care/data-privacy"
+                href="https://www.talktofayeai.com/data-privacy"
                 className="underline"
               >
                 HIPAA safeguards

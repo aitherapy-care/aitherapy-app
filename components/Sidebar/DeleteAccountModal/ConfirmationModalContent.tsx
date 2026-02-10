@@ -80,8 +80,8 @@ export default function ConfirmationModalContent() {
         Delete Your Account?
       </Text>
       <Text className="text-pretty py-4 text-center font-poppins text-base">
-        This will permanently delete your Aitherapy account, including all your
-        chat history and personal data. If you are a Premium member and you did
+        This will permanently delete your Faye account, including all your
+        history and personal data. If you are a Premium member and you did not
         not use the website to subscribe, you need to cancel your subscription
         inside {storeName}. Once deleted, your account cannot be recovered.
       </Text>
