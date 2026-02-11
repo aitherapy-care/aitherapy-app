@@ -21,6 +21,7 @@ import type * as stripe from "../stripe.js";
 import type * as summary from "../summary.js";
 import type * as utils from "../utils.js";
 import type * as v2_chat from "../v2/chat.js";
+import type * as v3_chat from "../v3/chat.js";
 
 import type {
   ApiFromModules,
@@ -50,6 +51,7 @@ declare const fullApi: ApiFromModules<{
   summary: typeof summary;
   utils: typeof utils;
   "v2/chat": typeof v2_chat;
+  "v3/chat": typeof v3_chat;
 }>;
 declare const fullApiWithMounts: typeof fullApi;
 

@@ -48,10 +48,10 @@ export default function Index() {
 
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user?.uid });
   const createPlaygroundThread = useMutation(
-    api.v2.chat.createPlaygroundThread,
+    api.v3.chat.createPlaygroundThread,
   );
   const createOrGetMainChatThread = useMutation(
-    api.v2.chat.createOrGetUserThread,
+    api.v3.chat.createOrGetUserThread,
   );
   const referralCode = useQuery(api.referralCodes.getReferralCodeOfUser, {
     userId: user?.uid,

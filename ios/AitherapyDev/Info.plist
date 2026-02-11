@@ -9,7 +9,11 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>$(DEVELOPMENT_LANGUAGE)</string>
     <key>CFBundleDisplayName</key>
+<<<<<<<< HEAD:ios/AitherapyDev/Info.plist
     <string>Aitherapy (Dev)</string>
+========
+    <string>Faye (Dev)</string>
+>>>>>>>> main:ios/FayeDev/Info.plist
     <key>CFBundleExecutable</key>
     <string>$(EXECUTABLE_NAME)</string>
     <key>CFBundleIdentifier</key>
@@ -53,7 +57,7 @@
       </dict>
     </array>
     <key>CFBundleVersion</key>
-    <string>1401</string>
+    <string>2000</string>
     <key>ITSAppUsesNonExemptEncryption</key>
     <false/>
     <key>LSMinimumSystemVersion</key>

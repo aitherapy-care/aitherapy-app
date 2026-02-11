@@ -36,7 +36,7 @@ export default function SubscribeFooter() {
     <>
       <View className="flex w-full max-w-md flex-row items-center justify-center gap-2 self-end">
         <Link
-          href="https://www.aitherapy.care/terms-and-conditions"
+          href="https://www.talktofayeai.com/terms-and-conditions"
           className="font-poppins text-xs text-slate-600"
         >
           Terms and Conditions
@@ -45,7 +45,7 @@ export default function SubscribeFooter() {
           {'\u2B24'}
         </Text>
         <Link
-          href="https://www.aitherapy.care/privacy-policy"
+          href="https://www.talktofayeai.com/privacy-policy"
           className="font-poppins text-xs text-slate-600"
         >
           Privacy Policy

@@ -15,9 +15,15 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
+<<<<<<<< HEAD:ios/AitherapyDev.xcodeproj/xcshareddata/xcschemes/AitherapyDev.xcscheme
                BuildableName = "AitherapyDev.app"
                BlueprintName = "AitherapyDev"
                ReferencedContainer = "container:AitherapyDev.xcodeproj">
+========
+               BuildableName = "FayeDev.app"
+               BlueprintName = "FayeDev"
+               ReferencedContainer = "container:FayeDev.xcodeproj">
+>>>>>>>> main:ios/FayeDev.xcodeproj/xcshareddata/xcschemes/FayeDev.xcscheme
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +39,15 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
+<<<<<<<< HEAD:ios/AitherapyDev.xcodeproj/xcshareddata/xcschemes/AitherapyDev.xcscheme
                BuildableName = "AitherapyDevTests.xctest"
                BlueprintName = "AitherapyDevTests"
                ReferencedContainer = "container:AitherapyDev.xcodeproj">
+========
+               BuildableName = "FayeDevTests.xctest"
+               BlueprintName = "FayeDevTests"
+               ReferencedContainer = "container:FayeDev.xcodeproj">
+>>>>>>>> main:ios/FayeDev.xcodeproj/xcshareddata/xcschemes/FayeDev.xcscheme
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +67,15 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
+<<<<<<<< HEAD:ios/AitherapyDev.xcodeproj/xcshareddata/xcschemes/AitherapyDev.xcscheme
             BuildableName = "AitherapyDev.app"
             BlueprintName = "AitherapyDev"
             ReferencedContainer = "container:AitherapyDev.xcodeproj">
+========
+            BuildableName = "FayeDev.app"
+            BlueprintName = "FayeDev"
+            ReferencedContainer = "container:FayeDev.xcodeproj">
+>>>>>>>> main:ios/FayeDev.xcodeproj/xcshareddata/xcschemes/FayeDev.xcscheme
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +90,15 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
+<<<<<<<< HEAD:ios/AitherapyDev.xcodeproj/xcshareddata/xcschemes/AitherapyDev.xcscheme
             BuildableName = "AitherapyDev.app"
             BlueprintName = "AitherapyDev"
             ReferencedContainer = "container:AitherapyDev.xcodeproj">
+========
+            BuildableName = "FayeDev.app"
+            BlueprintName = "FayeDev"
+            ReferencedContainer = "container:FayeDev.xcodeproj">
+>>>>>>>> main:ios/FayeDev.xcodeproj/xcshareddata/xcschemes/FayeDev.xcscheme
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

@@ -115,8 +115,8 @@ export default function SignupOverlay({ setMode }: SignupOverlayProps) {
             source={aitLogo}
             className="h-[24px] w-[30px] sm:h-[40px] sm:w-[50px]"
           />
-          <Text className="font-poppins-bold text-2xl sm:text-3xl">
-            <Text className="color-primary">ai</Text>therapy
+          <Text className="font-poppins-bold text-2xl color-primary sm:text-3xl">
+            Faye
           </Text>
         </View>
         <View className="flex flex-col gap-2">
@@ -204,16 +204,16 @@ export default function SignupOverlay({ setMode }: SignupOverlayProps) {
             </Text>
           </Pressable>
           <Text className="self-start font-poppins text-sm text-slate-500 sm:self-center">
-            By signing up, you agree to Aitherapy&apos;s&nbsp;
+            By signing up, you agree to Faye&apos;s&nbsp;
             <Link
-              href="https://www.aitherapy.care/privacy-policy"
+              href="https://www.talktofayeai.com/privacy-policy"
               className="underline"
             >
               Privacy Policy
             </Link>
             &nbsp;and&nbsp;
             <Link
-              href="https://www.aitherapy.care/terms-and-conditions"
+              href="https://www.talktofayeai.com/terms-and-conditions"
               className="underline"
             >
               Terms and Conditions

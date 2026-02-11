@@ -156,7 +156,7 @@ export default function Sidebar({
                 </Text>
               </Pressable>
             </View>
-            <View className="flex flex-1 flex-col items-center justify-end gap-2 self-center justify-self-end py-12">
+            <View className="flex flex-1 flex-col items-center justify-end gap-4 self-center justify-self-end py-6">
               <Pressable
                 className="w-full rounded-md border border-primary bg-white"
                 onPress={handleLogoutPress}
@@ -171,8 +171,8 @@ export default function Sidebar({
                   source={aitLogo}
                   className="h-[16px] w-[20px] sm:h-[24px] sm:w-[30px]"
                 />
-                <Text className="font-poppins-bold text-base text-black sm:text-lg">
-                  <Text className="text-primary">ai</Text>therapy
+                <Text className="font-poppins-bold text-base text-primary sm:text-lg">
+                  Faye
                 </Text>
               </View>
             </View>

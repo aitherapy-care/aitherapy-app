@@ -78,18 +78,18 @@ export default function Chat({
   const { isInitializing, isUserPremium } = useAuth();
 
   const sendAitMessage = useMutation(
-    api.v2.chat.sendMessage,
+    api.v3.chat.sendMessage,
   ).withOptimisticUpdate((store, args) => {
-    optimisticallySendMessage(api.v2.chat.listChatMessages)(store, {
+    optimisticallySendMessage(api.v3.chat.listChatMessages)(store, {
       threadId: args.threadId,
       prompt: args.message,
     });
   });
 
   const sendPlaygroundMessage = useMutation(
-    api.v2.chat.sendPlaygroundMessage,
+    api.v3.chat.sendPlaygroundMessage,
   ).withOptimisticUpdate((store, args) => {
-    optimisticallySendMessage(api.v2.chat.listPlaygroundChatMessages)(store, {
+    optimisticallySendMessage(api.v3.chat.listPlaygroundChatMessages)(store, {
       threadId: args.threadId,
       prompt: args.message,
     });
@@ -98,8 +98,8 @@ export default function Chat({
   const threadConfig = useMemo(
     () => ({
       listingApi: isPlayground
-        ? api.v2.chat.listPlaygroundChatMessages
-        : api.v2.chat.listChatMessages,
+        ? api.v3.chat.listPlaygroundChatMessages
+        : api.v3.chat.listChatMessages,
       threadId: isPlayground ? playgroundThreadId : mainChatThreadId,
       initialNumItems: isPlayground
         ? ChatConfig.messageCountPerPage
@@ -262,9 +262,9 @@ export default function Chat({
             <Text
               className={`mx-6 text-pretty text-center font-poppins text-[9px] leading-3 ${isFirstSession ? 'text-slate-500' : 'text-slate-400'} sm:text-sm`}
             >
-              Your chats with Aitherapy are private and protected with{' '}
+              Your chats with Faye are private and protected with{' '}
               <Link
-                href="https://www.aitherapy.care/data-privacy"
+                href="https://www.talktofayeai.com/data-privacy"
                 className="underline"
               >
                 HIPAA safeguards

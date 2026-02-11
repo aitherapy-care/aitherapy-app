@@ -23,21 +23,21 @@ const getUniqueIdentifier = (platform?: string) => {
 
 const getAppName = () => {
   if (IS_DEV) {
-    return 'Aitherapy (Dev)';
+    return 'Faye (Dev)';
   }
 
   if (IS_PREVIEW) {
-    return 'Aitherapy (Preview)';
+    return 'Faye (Preview)';
   }
 
-  return 'Aitherapy';
+  return 'Faye';
 };
 
 const config: AppJSONConfig = {
   expo: {
     name: getAppName(),
     slug: 'aitherapy',
-    version: '1.4.1',
+    version: '2.0.0',
     orientation: 'portrait',
     icon: './assets/images/icon.png',
     scheme: 'aitherapy',
@@ -48,20 +48,25 @@ const config: AppJSONConfig = {
     },
     runtimeVersion: '1.0.0',
     ios: {
-      buildNumber: '1401',
+      buildNumber: '2000',
       supportsTablet: true,
       bundleIdentifier: getUniqueIdentifier('ios'),
       googleServicesFile:
         process.env.GOOGLE_SERVICE_INFO ?? './GoogleService-Info.plist',
       usesAppleSignIn: true,
-      associatedDomains: ['applinks:aitherapy.care'],
+      associatedDomains: [
+        'applinks:aitherapy.care',
+        'applinks:www.aitherapy.care',
+        'applinks:www.talktofayeai.com',
+        'applinks:talktofayeai.com',
+      ],
       appleTeamId: '67Z5MZN84H',
       config: {
         usesNonExemptEncryption: false,
       },
     },
     android: {
-      versionCode: 46,
+      versionCode: 47,
       adaptiveIcon: {
         foregroundImage: './assets/images/adaptive-icon.png',
         backgroundColor: '#ffffff',
@@ -76,6 +81,10 @@ const config: AppJSONConfig = {
             {
               scheme: 'https',
               host: 'www.aitherapy.care',
+            },
+            {
+              scheme: 'https',
+              host: 'www.talktofayeai.com',
             },
           ],
           category: ['BROWSABLE', 'DEFAULT'],

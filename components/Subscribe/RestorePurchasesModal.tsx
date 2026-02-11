@@ -24,7 +24,7 @@ function FailureContent() {
   const { setRestorePurchasesModalState } = useUserStore();
 
   const handleSendEmailPress = () => {
-    Linking.openURL('mailto:support@aitherapy.care');
+    Linking.openURL('mailto:support@talktofayeai.com');
   };
 
   const handleCancelPress = () => {
@@ -42,7 +42,7 @@ function FailureContent() {
       <Text className="text-pretty text-center font-poppins text-base">
         No previous purchase found to restore. If you think this is an error,
         please contact us at{' '}
-        <Text className="font-poppins-semibold">support@aitherapy.care</Text>
+        <Text className="font-poppins-semibold">support@talktofayeai.com</Text>
       </Text>
       <View className="flex flex-row gap-4">
         <Pressable
