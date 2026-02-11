@@ -9,6 +9,9 @@
     <key>com.apple.developer.associated-domains</key>
     <array>
       <string>applinks:aitherapy.care</string>
+      <string>applinks:www.aitherapy.care</string>
+      <string>applinks:www.talktofayeai.com</string>
+      <string>applinks:talktofayeai.com</string>
     </array>
   </dict>
 </plist>

@@ -156,7 +156,7 @@ export default function Sidebar({
                 </Text>
               </Pressable>
             </View>
-            <View className="flex flex-1 flex-col items-center justify-end gap-2 self-center justify-self-end py-12">
+            <View className="flex flex-1 flex-col items-center justify-end gap-4 self-center justify-self-end py-6">
               <Pressable
                 className="w-full rounded-md border border-primary bg-white"
                 onPress={handleLogoutPress}

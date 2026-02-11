@@ -87,9 +87,9 @@ export default function Chat({
   const { scheduleInactivityNotification, cancelAllScheduledNotifications } =
     useNotifications();
 
-  const sendMessage = useMutation(api.v2.chat.sendMessage).withOptimisticUpdate(
+  const sendMessage = useMutation(api.v3.chat.sendMessage).withOptimisticUpdate(
     (store, args) => {
-      optimisticallySendMessage(api.v2.chat.listChatMessages)(store, {
+      optimisticallySendMessage(api.v3.chat.listChatMessages)(store, {
         threadId: args.threadId,
         prompt: args.message,
       });
@@ -97,9 +97,9 @@ export default function Chat({
   );
 
   const sendPlaygroundMessage = useMutation(
-    api.v2.chat.sendPlaygroundMessage,
+    api.v3.chat.sendPlaygroundMessage,
   ).withOptimisticUpdate((store, args) => {
-    optimisticallySendMessage(api.v2.chat.listPlaygroundChatMessages)(store, {
+    optimisticallySendMessage(api.v3.chat.listPlaygroundChatMessages)(store, {
       threadId: args.threadId,
       prompt: args.message,
     });
@@ -108,8 +108,8 @@ export default function Chat({
   const threadConfig = useMemo(
     () => ({
       listingApi: isPlayground
-        ? api.v2.chat.listPlaygroundChatMessages
-        : api.v2.chat.listChatMessages,
+        ? api.v3.chat.listPlaygroundChatMessages
+        : api.v3.chat.listChatMessages,
       threadId: isPlayground ? playgroundThreadId : mainChatThreadId,
       initialNumItems: isPlayground
         ? ChatConfig.messageCountPerPage

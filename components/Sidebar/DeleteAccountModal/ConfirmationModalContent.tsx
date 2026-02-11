@@ -35,7 +35,7 @@ export default function ConfirmationModalContent() {
   const { user } = useAuth();
 
   const deleteAllForUserAndCancelSubscription = useAction(
-    api.v2.chat.deleteAllForUserAndCancelSubscription,
+    api.v3.chat.deleteAllForUserAndCancelSubscription,
   );
 
   const deleteAndSignOutUser = async (userEmail: string) => {
