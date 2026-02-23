@@ -34,9 +34,12 @@ export default function ConfirmationModalContent() {
   } = useUserStore();
   const { user } = useAuth();
 
-  const deleteAllForUserAndCancelSubscription = useAction(
-    api.v3.chat.deleteAllForUserAndCancelSubscription,
-  );
+  const deleteAction =
+    Platform.OS === 'ios'
+      ? api.ios.chat.deleteAllForUserAndCancelSubscription
+      : api.v4.chat.deleteAllForUserAndCancelSubscription;
+
+  const deleteAllForUserAndCancelSubscription = useAction(deleteAction);
 
   const deleteAndSignOutUser = async (userEmail: string) => {
     clearPlaygroundMessages();

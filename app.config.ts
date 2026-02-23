@@ -5,18 +5,18 @@ const IS_PREVIEW = process.env.APP_VARIANT === 'preview';
 
 const getUniqueIdentifier = (platform?: string) => {
   if (IS_DEV) {
-    if (platform === 'ios') return 'com.aitherapy.aitherapy-ios';
+    if (platform === 'ios') return 'com.aitherapy.faye-ios';
 
     return 'com.aitherapy.aitherapystaging';
   }
 
   if (IS_PREVIEW) {
-    if (platform === 'ios') return 'com.aitherapy.aitherapy-ios';
+    if (platform === 'ios') return 'com.aitherapy.faye-ios';
 
     return 'com.aitherapy.aitherapystaging';
   }
 
-  if (platform === 'ios') return 'com.aitherapy.aitherapy-ios';
+  if (platform === 'ios') return 'com.aitherapy.faye-ios';
 
   return 'com.aitherapy.aitherapy';
 };

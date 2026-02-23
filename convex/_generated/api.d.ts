@@ -13,6 +13,7 @@ import type * as createReferralCode from "../createReferralCode.js";
 import type * as crons from "../crons.js";
 import type * as deletedUsers from "../deletedUsers.js";
 import type * as freePremiumDays from "../freePremiumDays.js";
+import type * as ios_chat from "../ios/chat.js";
 import type * as prompts from "../prompts.js";
 import type * as referralCodes from "../referralCodes.js";
 import type * as referrals from "../referrals.js";
@@ -22,6 +23,7 @@ import type * as summary from "../summary.js";
 import type * as utils from "../utils.js";
 import type * as v2_chat from "../v2/chat.js";
 import type * as v3_chat from "../v3/chat.js";
+import type * as v4_chat from "../v4/chat.js";
 
 import type {
   ApiFromModules,
@@ -29,20 +31,13 @@ import type {
   FunctionReference,
 } from "convex/server";
 
-/**
- * A utility for referencing Convex functions in your app's API.
- *
- * Usage:
- * ```js
- * const myFunctionReference = api.myModule.myFunction;
- * ```
- */
 declare const fullApi: ApiFromModules<{
   chat: typeof chat;
   createReferralCode: typeof createReferralCode;
   crons: typeof crons;
   deletedUsers: typeof deletedUsers;
   freePremiumDays: typeof freePremiumDays;
+  "ios/chat": typeof ios_chat;
   prompts: typeof prompts;
   referralCodes: typeof referralCodes;
   referrals: typeof referrals;
@@ -52,15 +47,32 @@ declare const fullApi: ApiFromModules<{
   utils: typeof utils;
   "v2/chat": typeof v2_chat;
   "v3/chat": typeof v3_chat;
+  "v4/chat": typeof v4_chat;
 }>;
-declare const fullApiWithMounts: typeof fullApi;
 
+/**
+ * A utility for referencing Convex functions in your app's public API.
+ *
+ * Usage:
+ * ```js
+ * const myFunctionReference = api.myModule.myFunction;
+ * ```
+ */
 export declare const api: FilterApi<
-  typeof fullApiWithMounts,
+  typeof fullApi,
   FunctionReference<any, "public">
 >;
+
+/**
+ * A utility for referencing Convex functions in your app's internal API.
+ *
+ * Usage:
+ * ```js
+ * const myFunctionReference = internal.myModule.myFunction;
+ * ```
+ */
 export declare const internal: FilterApi<
-  typeof fullApiWithMounts,
+  typeof fullApi,
   FunctionReference<any, "internal">
 >;
 
@@ -185,6 +197,7 @@ export declare const components: {
             vectors: Array<Array<number> | null>;
           };
           failPendingSteps?: boolean;
+          hideFromUserIdSearch?: boolean;
           messages: Array<{
             error?: string;
             fileIds?: Array<string>;
@@ -788,6 +801,22 @@ export declare const components: {
           }>;
         }
       >;
+      cloneThread: FunctionReference<
+        "action",
+        "internal",
+        {
+          batchSize?: number;
+          copyUserIdForVectorSearch?: boolean;
+          excludeToolMessages?: boolean;
+          insertAtOrder?: number;
+          limit?: number;
+          sourceThreadId: string;
+          statuses?: Array<"pending" | "success" | "failed">;
+          targetThreadId: string;
+          upToAndIncludingMessageId?: string;
+        },
+        number
+      >;
       deleteByIds: FunctionReference<
         "mutation",
         "internal",
@@ -814,12 +843,6 @@ export declare const components: {
           result: { status: "success" } | { error: string; status: "failed" };
         },
         null
-      >;
-      getMessageSearchFields: FunctionReference<
-        "query",
-        "internal",
-        { messageId: string },
-        { embedding?: Array<number>; embeddingModel?: string; text?: string }
       >;
       getMessagesByIds: FunctionReference<
         "query",
@@ -1087,6 +1110,12 @@ export declare const components: {
             | { message: string; type: "other" }
           >;
         }>
+      >;
+      getMessageSearchFields: FunctionReference<
+        "query",
+        "internal",
+        { messageId: string },
+        { embedding?: Array<number>; embeddingModel?: string; text?: string }
       >;
       listMessagesByThreadId: FunctionReference<
         "query",

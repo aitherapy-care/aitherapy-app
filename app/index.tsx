@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Keyboard } from 'react-native';
+import { ActivityIndicator, Keyboard, Platform } from 'react-native';
 
 import { getLocales } from 'expo-localization';
 import { useRouter } from 'expo-router';
@@ -47,12 +47,19 @@ export default function Index() {
   const router = useRouter();
 
   const usageStats = useQuery(api.stats.queryUserStats, { userId: user?.uid });
-  const createPlaygroundThread = useMutation(
-    api.v3.chat.createPlaygroundThread,
-  );
-  const createOrGetMainChatThread = useMutation(
-    api.v3.chat.createOrGetUserThread,
-  );
+
+  const createPlaygroundThreadMutation =
+    Platform.OS === 'ios'
+      ? api.ios.chat.createPlaygroundThread
+      : api.v4.chat.createPlaygroundThread;
+
+  const createUserThreadMutation =
+    Platform.OS === 'ios'
+      ? api.ios.chat.createOrGetUserThread
+      : api.v4.chat.createOrGetUserThread;
+
+  const createPlaygroundThread = useMutation(createPlaygroundThreadMutation);
+  const createOrGetMainChatThread = useMutation(createUserThreadMutation);
   const referralCode = useQuery(api.referralCodes.getReferralCodeOfUser, {
     userId: user?.uid,
   });

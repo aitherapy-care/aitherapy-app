@@ -7,31 +7,31 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0FED6CC11C4249F9A93C7294 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = D07D8D20CC494DCF92294A83 /* GoogleService-Info.plist */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		2CA0F45EBB40CCA6F799299A /* Pods_Faye.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CF25A7D9729E20BBB38CD119 /* Pods_Faye.framework */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
-		823D6100121CCCE26D84FCB0 /* Pods_FayeDev.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7DAE0AF0E9C31463C493255D /* Pods_FayeDev.framework */; };
-		9E7539E727A5CA43337C7DC8 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0916DC82935E6DC935B37B9 /* ExpoModulesProvider.swift */; };
+		42FC264E8EC70E9CBC99511C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C6999857EEA65BD0E7E143F5 /* PrivacyInfo.xcprivacy */; };
+		55AD812A8C7CFA5A839FE404 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1A6B3D7C01430C625BB6C1 /* ExpoModulesProvider.swift */; };
+		88FCF81C73EB4E949CEF0BC7 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D567A1418C249DCAA5DDA2A /* GoogleService-Info.plist */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
-		C5CD4B4CD9F165E9674C50CE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 427DE5CFA2A41BD20A2EE247 /* PrivacyInfo.xcprivacy */; };
 		F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 /* AppDelegate.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		13B07F961A680F5B00A75B9A /* FayeDev.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FayeDev.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = FayeDev/Images.xcassets; sourceTree = "<group>"; };
-		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = FayeDev/Info.plist; sourceTree = "<group>"; };
-		252651D89C2BEA0A1BEA3B82 /* Pods-FayeDev.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FayeDev.release.xcconfig"; path = "Target Support Files/Pods-FayeDev/Pods-FayeDev.release.xcconfig"; sourceTree = "<group>"; };
-		427DE5CFA2A41BD20A2EE247 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = FayeDev/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		7DAE0AF0E9C31463C493255D /* Pods_FayeDev.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_FayeDev.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		9F5636DDE7D71EAC1B0DC2C4 /* Pods-FayeDev.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FayeDev.debug.xcconfig"; path = "Target Support Files/Pods-FayeDev/Pods-FayeDev.debug.xcconfig"; sourceTree = "<group>"; };
-		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = FayeDev/SplashScreen.storyboard; sourceTree = "<group>"; };
+		13B07F961A680F5B00A75B9A /* Faye.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Faye.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = Faye/Images.xcassets; sourceTree = "<group>"; };
+		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = Faye/Info.plist; sourceTree = "<group>"; };
+		15017C5A32BF7941838D8916 /* Pods-Faye.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Faye.release.xcconfig"; path = "Target Support Files/Pods-Faye/Pods-Faye.release.xcconfig"; sourceTree = "<group>"; };
+		1D567A1418C249DCAA5DDA2A /* GoogleService-Info.plist */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "Faye/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		221A2E69C22CE2733BC65ACA /* Pods-Faye.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Faye.debug.xcconfig"; path = "Target Support Files/Pods-Faye/Pods-Faye.debug.xcconfig"; sourceTree = "<group>"; };
+		9F1A6B3D7C01430C625BB6C1 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-Faye/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = Faye/SplashScreen.storyboard; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
-		D07D8D20CC494DCF92294A83 /* GoogleService-Info.plist */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "FayeDev/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		C6999857EEA65BD0E7E143F5 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Faye/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		CF25A7D9729E20BBB38CD119 /* Pods_Faye.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Faye.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		F0916DC82935E6DC935B37B9 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-FayeDev/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
-		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = FayeDev/AppDelegate.swift; sourceTree = "<group>"; };
-		F11748442D0722820044C1D9 /* FayeDev-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "FayeDev-Bridging-Header.h"; path = "FayeDev/FayeDev-Bridging-Header.h"; sourceTree = "<group>"; };
+		F11748412D0307B40044C1D9 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = Faye/AppDelegate.swift; sourceTree = "<group>"; };
+		F11748442D0722820044C1D9 /* Faye-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "Faye-Bridging-Header.h"; path = "Faye/Faye-Bridging-Header.h"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -39,59 +39,51 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				823D6100121CCCE26D84FCB0 /* Pods_FayeDev.framework in Frameworks */,
+				2CA0F45EBB40CCA6F799299A /* Pods_Faye.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		13B07FAE1A68108700A75B9A /* FayeDev */ = {
+		13B07FAE1A68108700A75B9A /* Faye */ = {
 			isa = PBXGroup;
 			children = (
 				F11748412D0307B40044C1D9 /* AppDelegate.swift */,
-				F11748442D0722820044C1D9 /* FayeDev-Bridging-Header.h */,
+				F11748442D0722820044C1D9 /* Faye-Bridging-Header.h */,
 				BB2F792B24A3F905000567C9 /* Supporting */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
-				D07D8D20CC494DCF92294A83 /* GoogleService-Info.plist */,
-				427DE5CFA2A41BD20A2EE247 /* PrivacyInfo.xcprivacy */,
+				1D567A1418C249DCAA5DDA2A /* GoogleService-Info.plist */,
+				C6999857EEA65BD0E7E143F5 /* PrivacyInfo.xcprivacy */,
 			);
-			name = FayeDev;
-			sourceTree = "<group>";
-		};
-		273B9D1FBC14C253DC1367DC /* FayeDev */ = {
-			isa = PBXGroup;
-			children = (
-				F0916DC82935E6DC935B37B9 /* ExpoModulesProvider.swift */,
-			);
-			name = FayeDev;
+			name = Faye;
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				7DAE0AF0E9C31463C493255D /* Pods_FayeDev.framework */,
+				CF25A7D9729E20BBB38CD119 /* Pods_Faye.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		5130952E2143A83E6C7A225D /* Pods */ = {
+		40DFB8AB0332925B2A4EE86E /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				9F5636DDE7D71EAC1B0DC2C4 /* Pods-FayeDev.debug.xcconfig */,
-				252651D89C2BEA0A1BEA3B82 /* Pods-FayeDev.release.xcconfig */,
+				221A2E69C22CE2733BC65ACA /* Pods-Faye.debug.xcconfig */,
+				15017C5A32BF7941838D8916 /* Pods-Faye.release.xcconfig */,
 			);
 			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
-		7975F25BC949EA20F2C87938 /* ExpoModulesProviders */ = {
+		4C533BBCB7D4A81802A3DE52 /* ExpoModulesProviders */ = {
 			isa = PBXGroup;
 			children = (
-				273B9D1FBC14C253DC1367DC /* FayeDev */,
+				9B05FE82A3D9DC2F9C422ED0 /* Faye */,
 			);
 			name = ExpoModulesProviders;
 			sourceTree = "<group>";
@@ -106,12 +98,12 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
-				13B07FAE1A68108700A75B9A /* FayeDev */,
+				13B07FAE1A68108700A75B9A /* Faye */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				5130952E2143A83E6C7A225D /* Pods */,
-				7975F25BC949EA20F2C87938 /* ExpoModulesProviders */,
+				40DFB8AB0332925B2A4EE86E /* Pods */,
+				4C533BBCB7D4A81802A3DE52 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -121,9 +113,17 @@
 		83CBBA001A601CBA00E9B192 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				13B07F961A680F5B00A75B9A /* FayeDev.app */,
+				13B07F961A680F5B00A75B9A /* Faye.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		9B05FE82A3D9DC2F9C422ED0 /* Faye */ = {
+			isa = PBXGroup;
+			children = (
+				9F1A6B3D7C01430C625BB6C1 /* ExpoModulesProvider.swift */,
+			);
+			name = Faye;
 			sourceTree = "<group>";
 		};
 		BB2F792B24A3F905000567C9 /* Supporting */ = {
@@ -132,32 +132,32 @@
 				BB2F792C24A3F905000567C9 /* Expo.plist */,
 			);
 			name = Supporting;
-			path = FayeDev/Supporting;
+			path = Faye/Supporting;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		13B07F861A680F5B00A75B9A /* FayeDev */ = {
+		13B07F861A680F5B00A75B9A /* Faye */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "FayeDev" */;
+			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Faye" */;
 			buildPhases = (
 				08A4A3CD28434E44B6B9DE2E /* [CP] Check Pods Manifest.lock */,
-				416A79650805F25D32C9B7E2 /* [Expo] Configure project */,
+				44744A69C47B17AF5DEE14FD /* [Expo] Configure project */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
 				800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */,
-				726DE6F9D456992B88362EC0 /* [CP] Embed Pods Frameworks */,
+				28491B973433BD2FBACAB91A /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
-			name = FayeDev;
-			productName = FayeDev;
-			productReference = 13B07F961A680F5B00A75B9A /* FayeDev.app */;
+			name = Faye;
+			productName = Faye;
+			productReference = 13B07F961A680F5B00A75B9A /* Faye.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -173,7 +173,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "FayeDev" */;
+			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "Faye" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -186,7 +186,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				13B07F861A680F5B00A75B9A /* FayeDev */,
+				13B07F861A680F5B00A75B9A /* Faye */,
 			);
 		};
 /* End PBXProject section */
@@ -199,8 +199,8 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
-				0FED6CC11C4249F9A93C7294 /* GoogleService-Info.plist in Resources */,
-				C5CD4B4CD9F165E9674C50CE /* PrivacyInfo.xcprivacy in Resources */,
+				88FCF81C73EB4E949CEF0BC7 /* GoogleService-Info.plist in Resources */,
+				42FC264E8EC70E9CBC99511C /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -239,44 +239,20 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-FayeDev-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-Faye-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		416A79650805F25D32C9B7E2 /* [Expo] Configure project */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(SRCROOT)/.xcode.env",
-				"$(SRCROOT)/.xcode.env.local",
-				"$(SRCROOT)/FayeDev/FayeDev.entitlements",
-				"$(SRCROOT)/Pods/Target Support Files/Pods-FayeDev/expo-configure-project.sh",
-			);
-			name = "[Expo] Configure project";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(SRCROOT)/Pods/Target Support Files/Pods-FayeDev/ExpoModulesProvider.swift",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-FayeDev/expo-configure-project.sh\"\n";
-		};
-		726DE6F9D456992B88362EC0 /* [CP] Embed Pods Frameworks */ = {
+		28491B973433BD2FBACAB91A /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-FayeDev/Pods-FayeDev-frameworks.sh",
+				"${PODS_ROOT}/Target Support Files/Pods-Faye/Pods-Faye-frameworks.sh",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/React-Core-prebuilt/React.framework/React",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ReactNativeDependencies/ReactNativeDependencies.framework/ReactNativeDependencies",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built/hermes.framework/hermes",
@@ -289,8 +265,32 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-FayeDev/Pods-FayeDev-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Faye/Pods-Faye-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
+		};
+		44744A69C47B17AF5DEE14FD /* [Expo] Configure project */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env",
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/Faye/Faye.entitlements",
+				"$(SRCROOT)/Pods/Target Support Files/Pods-Faye/expo-configure-project.sh",
+			);
+			name = "[Expo] Configure project";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(SRCROOT)/Pods/Target Support Files/Pods-Faye/ExpoModulesProvider.swift",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Faye/expo-configure-project.sh\"\n";
 		};
 		800E24972A6A228C8D4807E9 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -298,7 +298,7 @@
 			files = (
 			);
 			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-FayeDev/Pods-FayeDev-resources.sh",
+				"${PODS_ROOT}/Target Support Files/Pods-Faye/Pods-Faye-resources.sh",
 				"${PODS_CONFIGURATION_BUILD_DIR}/AppAuth/AppAuthCore_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/AppsFlyerFramework/AppsFlyerLib_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/EXConstants.bundle",
@@ -351,7 +351,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-FayeDev/Pods-FayeDev-resources.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Faye/Pods-Faye-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -362,7 +362,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F11748422D0307B40044C1D9 /* AppDelegate.swift in Sources */,
-				9E7539E727A5CA43337C7DC8 /* ExpoModulesProvider.swift in Sources */,
+				55AD812A8C7CFA5A839FE404 /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -371,11 +371,11 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 9F5636DDE7D71EAC1B0DC2C4 /* Pods-FayeDev.debug.xcconfig */;
+			baseConfigurationReference = 221A2E69C22CE2733BC65ACA /* Pods-Faye.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = FayeDev/FayeDev.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Faye/Faye.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 67Z5MZN84H;
 				ENABLE_BITCODE = NO;
@@ -383,7 +383,7 @@
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
 				);
-				INFOPLIST_FILE = FayeDev/Info.plist;
+				INFOPLIST_FILE = Faye/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -396,9 +396,9 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.aitherapy.aitherapy-ios";
-				PRODUCT_NAME = "Faye";
-				SWIFT_OBJC_BRIDGING_HEADER = "FayeDev/FayeDev-Bridging-Header.h";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.aitherapy.faye-ios";
+				PRODUCT_NAME = Faye;
+				SWIFT_OBJC_BRIDGING_HEADER = "Faye/Faye-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -408,14 +408,14 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 252651D89C2BEA0A1BEA3B82 /* Pods-FayeDev.release.xcconfig */;
+			baseConfigurationReference = 15017C5A32BF7941838D8916 /* Pods-Faye.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_ENTITLEMENTS = FayeDev/FayeDev.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Faye/Faye.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 67Z5MZN84H;
-				INFOPLIST_FILE = FayeDev/Info.plist;
+				INFOPLIST_FILE = Faye/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -428,9 +428,9 @@
 					"-lc++",
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
-				PRODUCT_BUNDLE_IDENTIFIER = "com.aitherapy.aitherapy-ios";
-				PRODUCT_NAME = "Faye";
-				SWIFT_OBJC_BRIDGING_HEADER = "FayeDev/FayeDev-Bridging-Header.h";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.aitherapy.faye-ios";
+				PRODUCT_NAME = Faye;
+				SWIFT_OBJC_BRIDGING_HEADER = "Faye/Faye-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";
@@ -584,7 +584,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "FayeDev" */ = {
+		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "Faye" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				13B07F941A680F5B00A75B9A /* Debug */,
@@ -593,7 +593,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "FayeDev" */ = {
+		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "Faye" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				83CBBA201A601CBA00E9B192 /* Debug */,

@@ -30,7 +30,7 @@
         <key>CFBundleURLSchemes</key>
         <array>
           <string>aitherapy</string>
-          <string>com.aitherapy.aitherapy-ios</string>
+          <string>com.aitherapy.faye-ios</string>
         </array>
       </dict>
       <dict>
